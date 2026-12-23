@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Przepis na wyprawę</title>
 <meta name="description" content="Przepis na wyprawę: mapy okolicy, miejsca, legendy i plan dnia.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="wersja" content="bae266323f"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
+<meta name="wersja" content="d195c40e50"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikony/ikona-180.png"><link rel="icon" type="image/png" href="ikony/ikona-32.png">
 <style>
 @font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(czcionki/alegreya-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -121,7 +121,17 @@ body[data-w=plan] #oko{display:none}
 #got h2{font-size:clamp(32px,9vw,46px);line-height:1.05}#goh:focus{outline:0}.gl{font-weight:800;color:#23783b}.gd{margin-top:8px;font-size:19px}.gm{margin-top:18px;background:#eef3e6;border-radius:14px;overflow:hidden}.gm svg{display:block;width:100%;max-height:420px}
 .gs{list-style:none;padding:0;margin:20px 0 0}.gs li{display:flex}.gs time{flex:none;width:62px;font-weight:800;font-size:19px}.gs li>div{flex:1;min-width:0;padding-bottom:4px}.gs div>b{font-size:20px;line-height:1.25}.gs p{margin-top:4px}.gs .gj{color:#4b675a;font-size:16px;margin:8px 0 8px 24px;padding:4px 0 4px 36px;border-left:3px dotted #8fb39b}.gn{display:inline-block;min-width:26px;height:26px;line-height:26px;margin-right:8px;border-radius:13px;text-align:center;color:#fff;font-size:15px;background:#4b675a}.gn.o{background:#c42a27}.gn.r{background:#1f5fa8}.gn.z{background:#17181c}.gn.w{background:#23783b}
 .gz{background:#e4f1e4;border-radius:10px;padding:8px 12px}.gu{color:#a3221f;font-weight:700}#got a{color:inherit;display:inline-block;padding:8px 0}#got h3{font-size:22px;margin:24px 0 4px}.gc{padding-left:20px;margin:0}.gc li{margin-top:6px}.gx{margin-top:14px;font-size:15px;color:#4b675a}.gba{margin-top:20px}.gba button{display:block;width:100%;margin-top:10px;background:#e4f1e4;color:#17402f}.gba #gow{background:#17402f;color:#fff}
-@media print{body.gdr>*:not(#got){display:none!important}body.gdr{overflow:visible!important;background:#fff}#got{position:static;overflow:visible;background:#fff}.gba{display:none}.gs li,.gt li{break-inside:avoid}.gn,.gz{-webkit-print-color-adjust:exact;print-color-adjust:exact}.gm svg{max-height:300px}}
+#gorb{position:-webkit-sticky;position:sticky;bottom:0;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#fffdf7;border-top:1px solid #d9dccd}#gor{display:block;width:100%;max-width:644px;margin:auto;min-height:56px;border-radius:14px;background:#c42a27;color:#fff;font-size:21px}#gow1{padding-bottom:20px}.gba #gow{background:#e4f1e4;color:#17402f}
+#wyp{position:fixed;top:0;right:0;bottom:0;left:0;z-index:16;overflow:auto;-webkit-overflow-scrolling:touch;background:#fffdf7;color:#17402f;--act:#17402f}#wyp[hidden],#wyb[hidden],#ywyp[hidden]{display:none}.wmn{max-width:680px;margin:auto;padding:18px 18px calc(30px + env(safe-area-inset-bottom))}.whd{background:#17402f;color:#fff;padding:10px 18px 14px}
+.wt{display:flex;align-items:center;min-height:44px;max-width:644px;margin:auto}.wt p{flex:1;font-weight:700;font-size:17px;line-height:1.2}#wyi .wt button{margin-left:12px;background:#2c5e47;color:#fff}.wg{text-align:center;margin-top:2px}.wg svg{display:block;width:165px;margin:auto}.wg p{font-weight:700;margin-top:4px}
+#wyi h2{font-size:clamp(30px,8.6vw,44px);line-height:1.06;margin:2px 0 8px}#wyi h2:focus{outline:0}#wyi h3{font-size:22px;line-height:1.2}.wl{font-weight:800;color:#23783b}.wc{font-size:23px;font-weight:800;line-height:1.2}.ws{margin-top:4px;color:#4b675a}.wz{background:#e4f1e4;border-radius:12px;padding:12px 14px;margin-top:12px}.wz p{font-size:19px;line-height:1.3;margin-top:2px}.wse>p+p,.wz+p{margin-top:10px}
+.wb{display:block;width:100%;box-sizing:border-box;min-height:56px;margin-top:12px;border-radius:14px;background:#23783b;color:#fff;font-size:20px;font-weight:800;text-align:center}.wa{background:#e4f1e4;color:#17402f;text-decoration:none;line-height:40px;padding:8px 14px}.wr{text-align:center;margin-top:6px}.wr button,.wx{background:none;color:#4b675a;text-decoration:underline}.wx{display:block;margin:8px auto 0}
+.wu{background:#fbe9e4;border-radius:14px;padding:14px 16px;margin-bottom:18px}.wu button{display:block;width:100%;margin-top:8px;text-align:left;background:#fff;color:#17402f;line-height:1.25}.wp{margin-top:18px;padding-top:12px;border-top:1px solid #d9dccd;font-size:18px}.wm{margin-top:14px;background:#eef3e6;border-radius:14px;overflow:hidden}.wm svg{display:block;width:100%}.wq{display:flex;padding:8px}.wq button{flex:1;margin:0 4px;background:#fff;color:#17402f}.wq [aria-pressed=true]{background:#17402f;color:#fff}.wh{margin-top:10px;color:#4b675a;font-size:16px}
+#wyi details{margin-top:12px;border-top:1px solid #d9dccd;padding-top:4px}#wyi summary{min-height:44px;line-height:1.3;padding:11px 0;font-weight:800;cursor:pointer}.wo{list-style:none;padding:0;margin:6px 0 0}.wo li{display:flex;padding:9px 0;border-top:1px solid #e6e8dc}.wo li:first-child{border:0}.wo li>div{flex:1;min-width:0}.wo b{display:block;line-height:1.25}.wo small{display:block;font-size:15px;color:#4b675a}.wo span button{margin:6px 8px 0 0;background:#e4f1e4;color:#17402f}.wom b{text-decoration:line-through;color:#4b675a}.wn{flex:none;width:28px;height:28px;line-height:28px;margin-right:12px;border-radius:14px;color:#fff;text-align:center;font-weight:800;font-size:15px}
+#wfo label{display:block;font-weight:700}#wfo input{width:100%;box-sizing:border-box;min-height:48px;margin-top:6px;border:1px solid #4b675a;border-radius:10px;padding:6px 12px;background:#fff;color:#17402f}#wfo .wq{padding:8px 0}#wfo .wq button{background:#e4f1e4}#wfo .wq [aria-pressed=true]{background:#17402f}
+#wyb{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:13;min-height:54px;border-radius:14px;background:#c42a27;color:#fff;box-shadow:0 4px 18px #0006;line-height:1.2}#ywyp ul{padding-left:20px;margin:6px 0 0}#ywyp li{margin-top:6px}
+.wsp{animation:wsp .9s cubic-bezier(.5,0,.7,1)}@keyframes wsp{from{transform:translateY(-70px);opacity:0}30%{opacity:1}to{transform:none}}.wja{animation:wja 2s infinite}@keyframes wja{50%{opacity:.25}}.wpa{animation:wpa 2.4s infinite alternate}@keyframes wpa{to{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.wsp,.wja,.wpa{animation:none}}
+@media print{#gorb{display:none}body.gdr>*:not(#got){display:none!important}body.gdr{overflow:visible!important;background:#fff}#got{position:static;overflow:visible;background:#fff}.gba{display:none}.gs li,.gt li{break-inside:avoid}.gn,.gz{-webkit-print-color-adjust:exact;print-color-adjust:exact}.gm svg{max-height:300px}}
 body[data-w=swiat]>*:not(header):not(#swiat):not(script):not(#blad){display:none!important}body:not([data-w=swiat]) #swiat{display:none}body[data-w=swiat]{background:#17402f}body[data-w=swiat] #swp{display:none}
 header #swp{margin-left:auto;font-size:15px;line-height:1.15;max-width:150px}header #swp+#lang{margin-left:0}body[data-w=swiat] header #swp+#lang{margin-left:auto}
 #swiat{color:#fff;padding-bottom:40px}#swiat h1{font-size:clamp(28px,7.6vw,46px);line-height:1.08}#sws{margin-top:6px;min-height:1.4em}#swk{display:block;width:100%;height:min(92vw,52vh);max-height:560px;min-height:260px;margin:6px 0 10px;touch-action:none;cursor:grab;border-radius:14px}#swiat button{background:#2c5e47;color:#fff}#swd{width:100%;margin-top:12px;background:#fff!important;color:#17402f!important}#swd[hidden]{display:none}
@@ -168,7 +178,7 @@ header #swp{margin-left:auto;font-size:15px;line-height:1.15;max-width:150px}hea
 </div></main>
 <section id="smaki"><div class="wrap"><h2 id="sh">Smaki</h2><p id="ssub"></p><p id="scnt"></p><p id="sm" role="status"></p><div id="slist"></div>
 <details id="sod"><summary><b id="sot"></b></summary><form id="sown"><label><span id="sonl"></span><input id="son" maxlength="80" required></label><label><span id="sowl"></span><input id="sow" maxlength="80"></label><label><span id="sotl"></span><textarea id="sotx" rows="3" maxlength="1500"></textarea></label><button id="soa"></button></form></details><p id="spriv" class="sn"></p></div></section>
-<section id="my"><div class="wrap"><h2 data-t="my">Moje trasy</h2><p data-t="mysub"></p><div class="bar"><button id="ysave" type="button" data-t="ysave"></button><button id="yshare" type="button" data-t="yshare"></button></div><p id="ym" role="status"></p><textarea id="yp" rows="4" hidden aria-label="Plan"></textarea><div id="ylist"></div><div id="ylub" hidden></div><p id="ybyl"></p></div></section>
+<section id="my"><div class="wrap"><h2 data-t="my">Moje trasy</h2><p data-t="mysub"></p><div class="bar"><button id="ysave" type="button" data-t="ysave"></button><button id="yshare" type="button" data-t="yshare"></button></div><p id="ym" role="status"></p><textarea id="yp" rows="4" hidden aria-label="Plan"></textarea><div id="ylist"></div><div id="ywyp" hidden></div><div id="ylub" hidden></div><p id="ybyl"></p></div></section>
 <section id="more"><div class="wrap"><h2 data-t="add">Dołóż coś jeszcze</h2>
 <input id="q" type="search" data-p="find" placeholder="Szukaj miejsca" aria-label="Szukaj miejsca"><div id="list"></div>
 <form id="own"><label><span data-t="own">Własny klocek</span><input id="on" maxlength="60" required></label><label><span data-t="min">Minut</span><input id="om" type="number" min="15" max="480" step="5" value="60" required></label><button data-t="put">Dodaj</button></form>
@@ -179,7 +189,8 @@ header #swp{margin-left:auto;font-size:15px;line-height:1.15;max-width:150px}hea
 <section id="kop"><div class="wrap"><h2 data-t="kh"></h2><p data-t="ks"></p><p id="kst"></p><div class="bar"><button id="kz" type="button" data-t="kz"></button><button id="kw" type="button" data-t="kw"></button></div><input id="kf" type="file" accept=".txt,text/plain" hidden><p id="km" role="status"></p><details><summary data-t="kt"></summary><div class="bar"><button id="yback" type="button" data-t="yback"></button><button id="yrest" type="button" data-t="yrest"></button></div><textarea id="yt" rows="4" hidden aria-label="Kopia / Backup"></textarea></details></div></section>
 <footer><div class="wrap"><p data-t="n1"></p><p id="cu"></p><p data-t="n2"></p></div></footer>
 <div id="adv" role="dialog" aria-modal="true" aria-label="Przygoda" hidden><div id="ab"></div></div>
-<div id="got" role="dialog" aria-modal="true" aria-labelledby="goh" hidden><div id="gow1"><div id="gob"></div><div class="gba"><button id="gow" type="button"></button><button id="goa" type="button"></button><button id="god" type="button"></button><button id="goz" type="button"></button><p id="gom" role="status"></p></div></div></div>
+<div id="got" role="dialog" aria-modal="true" aria-labelledby="goh" hidden><div id="gow1"><div id="gob"></div><div class="gba"><button id="gow" type="button"></button><button id="goa" type="button"></button><button id="god" type="button"></button><button id="goz" type="button"></button><p id="gom" role="status"></p></div></div><div id="gorb"><button id="gor" type="button"></button></div></div>
+<div id="wyp" role="dialog" aria-modal="true" aria-label="Wyprawa / Trip" hidden><div id="wyi"></div></div><button id="wyb" type="button" hidden></button>
 <div id="big" role="dialog" aria-modal="true" aria-label="Zdjęcie / Photo" hidden><img id="bigi" alt=""><div><button id="bigx" type="button"></button><button id="bigd" type="button"></button></div></div>
 <dialog id="dlg" aria-labelledby="dt"><button id="x" type="button" aria-label="Zamknij / Close">×</button><div id="db"></div></dialog>
 <p id="blad" hidden style="position:fixed;left:10px;right:10px;bottom:10px;z-index:30;padding:12px 16px;border-radius:12px;background:#c42a27;color:#fff;font-weight:700"></p>
@@ -2236,6 +2247,8 @@ var _a, _b;
       Y.not = Object.assign({}, y.not, Y.not);
       Y.jadl = Object.assign({}, y.jadl, Y.jadl);
       Y.lubie = Object.assign({}, y.lubie, Y.lubie);
+      const hw = new Set((Y.wyp || []).map((w) => w.id));
+      Y.wyp = [...Y.wyp || [], ...(Array.isArray(y.wyp) ? y.wyp : []).filter((w) => w && !hw.has(w.id) && Array.isArray(w.n) && Array.isArray(w.s) && /^\d{4}-\d\d-\d\d$/.test(w.d)).map((w) => ({ id: +w.id, d: w.d, n: w.n.slice(0, 2).map((x) => String(x).slice(0, 80)), s: w.s.slice(0, 30), km: +w.km || 0, m: +w.m || 0 }))];
       const hs = new Set((Y.smaki || []).map((s) => s.id));
       Y.smaki = [...Y.smaki || [], ...(Array.isArray(y.smaki) ? y.smaki : []).filter((s) => s && !hs.has(s.id) && MIASTA[s.c]).map((s) => ({ id: +s.id, c: s.c, n: String(s.n).slice(0, 80), g: String(s.g || "").slice(0, 80), t: String(s.t || "").slice(0, 1500), d: /^\d{4}-\d\d-\d\d$/.test(s.d) ? s.d : ymd(/* @__PURE__ */ new Date()) }))];
       if (y.ok && typeof y.ok === "object") {
@@ -2556,7 +2569,31 @@ var _a, _b;
       return { o: hm(o.s), e: hm(o.e), ile: du(o.x.d), w: Math.round(o.w), j: o.j, n: nm(o.x), k: q ? q.k : "x", d: q ? q.d[I()] : "", z: k ? k[3][I()] : "", t: q && q.t || "", u: warn(o, sun).concat(r && r.dn && r.dn[0] === o.x.id && !r.dn[1].includes(day().getDay()) ? [L().dnz] : []) };
     }) };
   };
-  window.PNW = { gotowy, OM, PARY, dzien, zMapy, bezMapy, wyrzuc, naMiasto: (c) => {
+  const migawka = () => {
+    const r = przep(), A = lay(S.items), K = [S.start];
+    A.r.forEach((o) => {
+      if (o.to && C.P[o.to] && !K.includes(o.to)) K.push(o.to);
+    });
+    const mac = (f) => K.map((a) => K.map((b) => a === b ? 0 : f(a, b))), L0 = {}, V = {};
+    K.forEach((a, x) => K.forEach((b, y) => {
+      if (x !== y && droga(a, b)) L0[x + "-" + y] = seg(a, b)[1];
+    }));
+    if (r && r.v) {
+      let p = r.start;
+      [...r.p.map((q) => q[0]), r.start].forEach((q) => {
+        if (r.v[q] && K.includes(p) && K.includes(q)) V[K.indexOf(p) + "-" + K.indexOf(q)] = r.v[q];
+        p = q;
+      });
+    }
+    return { d: S.date, r: r ? r.id : "", n: r ? r.n : [T.pl.h1(C.gdzie[0]), T.en.h1(C.gdzie[1])], do: mn(S.to), zapas: mn(S.to) - A.end, lat: C.lat, st: M[S.start].n, p: K.map((a) => C.P[a]), geo: K.map(geo), W: mac((a, b) => Math.round(wt(a, b))), D: mac((a, b) => dist(a, b) || 0), J: mac(jz), L: L0, V, s: A.r.map((o) => {
+      const x = o.x, q = M[x.id], k = krok(x.id), h = q ? hrs(x.id) : null;
+      return { k: "u" + x.u, n: x.name ? [x.name, x.name] : q.n, r: q ? q.k : "x", m: x.d, p: o.to ? K.indexOf(o.to) : null, h: h || null, t: q && q.t || "", d: q ? q.d : ["", ""], his: q && q.o ? q.o.t : null, z: (k ? [k[3]] : []).concat(q && q.z ? q.z.map((z) => [z[1], z[2]]) : []).filter((z, j, a) => a.findIndex((y) => y[0] === z[0]) === j), y: x.id && !x.name ? yk(x.id) : "" };
+    }) };
+  };
+  window.PNW = { gotowy, migawka, odswiez: () => {
+    drawY();
+    drawList();
+  }, OM, PARY, dzien, zMapy, bezMapy, wyrzuc, naMiasto: (c) => {
     if (c !== S.miasto) act(() => zmien(c));
   }, Y: () => Y, saveY, dodaj: addPl, wlasny: addOwn, S: () => S, C: () => C, esc, plan: () => S.items.map((x) => ({ key: x.id || "u" + x.u, name: nm(x), q: krok(x.id) ? Object.assign({}, M[x.id], { z: [[0, ...krok(x.id)[3]], ...M[x.id].z || []] }) : M[x.id] })) };
   const H = (_a = window.claude) == null ? void 0 : _a.hot;
@@ -2874,6 +2911,640 @@ var _a, _b;
   addEventListener("pnw-plan", podpis);
   $("lang").addEventListener("click", podpis);
   podpis();
+}
+</script>
+<script>{
+  const $ = (i2) => document.getElementById(i2), P = window.PNW, KEY = "pnw-wyprawa-1", e = P.esc, i = () => +(P.S().lang === "en");
+  const T = [
+    {
+      rusz: "Ruszamy",
+      zast: "Masz już wyprawę w drodze. Zacząć nową?",
+      tyt: "Wyprawa",
+      zwin: "Zwiń",
+      wroc: (n) => "Wróć do wyprawy: " + n,
+      gar: (a, b) => "".concat(a, " z ").concat(b, " ").concat(b === 1 ? "składnika" : "składników", " w garnku"),
+      pusty: "Garnek czeka na pierwszy składnik",
+      dr: { p: "pieszo", a: "autem", r: "rowerem", t: "autobusem albo tramwajem" },
+      wdr: "W drodze",
+      tu: "Jesteście tutaj",
+      po: "Droga powrotna",
+      bed: (x) => "Będziecie około ".concat(x),
+      nam: "Jesteśmy na miejscu",
+      prow: "Prowadź",
+      rob: (x) => "Ruszacie dalej o ".concat(x),
+      rpo: (x) => "Ruszacie z powrotem o ".concat(x),
+      juz: "Możecie ruszać dalej, kiedy będziecie gotowi.",
+      cza: (x) => "Czas na to miejsce: ".concat(x),
+      otw: (x) => "Otwierają o ".concat(x, "."),
+      zamk: (x) => "Uwaga, zamykają o ".concat(x, "."),
+      zad: "Zadanie",
+      his: "Historia tego miejsca",
+      zro: "Zrobione, do garnka!",
+      pom: "Pomiń ten przystanek",
+      cof: "Cofnij",
+      pot: "Potem",
+      nast: (n, h) => "".concat(n, ", około ").concat(h),
+      wpo: (h) => "powrót około ".concat(h),
+      map: "Mapka",
+      odc: "Ten odcinek",
+      cal: "Cała trasa",
+      powr: (h) => "Powrót około ".concat(h, "."),
+      zap: (x) => "Macie ".concat(x, " zapasu."),
+      sp: (x) => "Macie ".concat(x, " mniej, niż zakładał plan"),
+      sp2: "Nic nie szkodzi. Co wolicie?",
+      skr: (n, m) => "Skrócić: ".concat(n, ", zostanie ").concat(m),
+      skrw: "Skrócić każdy przystanek po trochu",
+      omi: (n) => "Pominąć: ".concat(n),
+      poz: (h) => "Wrócić później, około ".concat(h),
+      ods: "Godziny liczymy od teraz.",
+      cp: "Cały przepis",
+      naj: "Najpierw to",
+      omin: "Pomiń",
+      przy: "Przywróć",
+      omn: "pominięte",
+      dor: "Dorzuć swój składnik",
+      dorn: "Co dorzucacie?",
+      dorh: "np. lody, plac zabaw, drzemka",
+      doj: "Dorzuć",
+      kon: "Zakończ wyprawę",
+      kon2: "Na pewno kończymy?",
+      dom: "Jesteśmy z powrotem",
+      start: "Start",
+      got: "Danie gotowe!",
+      got2: (n) => "Ugotowaliście: ".concat(n),
+      ile: (n, km2, t2) => "".concat(n, " ").concat(n === 1 ? "składnik" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "składniki" : "składników", ", ").concat(km2, ", ").concat(t2),
+      qu: "Quiz przy stole",
+      odp: "Pokaż odpowiedź",
+      wys: "Wyślij znajomym",
+      zam: "Zamknij",
+      nic: "Tym razem garnek został pusty. Przepis czeka na inny dzień.",
+      sko: "Skopiowane. Wklej w wiadomości.",
+      nie: "Nie udało się skopiować. Zrób zrzut ekranu.",
+      hist: "Ugotowane wyprawy",
+      nap: "Ugotowaliśmy wyprawę",
+      zd: { o: "Znajdźcie szczegół, którego nikt inny nie zauważył.", r: "Kto wymyśli najśmieszniejszy sposób przejścia dziesięciu kroków?", w: "Zamknijcie oczy na pół minuty. Ile dźwięków słyszycie?", z: "Każdy opisuje smak jednym słowem. Słowa nie mogą się powtórzyć." }
+    },
+    {
+      rusz: "Let’s go",
+      zast: "You already have a trip under way. Start a new one?",
+      tyt: "Trip",
+      zwin: "Minimise",
+      wroc: (n) => "Back to the trip: " + n,
+      gar: (a, b) => "".concat(a, " of ").concat(b, " ingredients in the pot"),
+      pusty: "The pot is waiting for its first ingredient",
+      dr: { p: "on foot", a: "by car", r: "by bike", t: "by bus or tram" },
+      wdr: "On the way",
+      tu: "You are here",
+      po: "The way back",
+      bed: (x) => "You will be there around ".concat(x),
+      nam: "We are here",
+      prow: "Directions",
+      rob: (x) => "Move on at ".concat(x),
+      rpo: (x) => "Head back at ".concat(x),
+      juz: "Move on whenever you are ready.",
+      cza: (x) => "Time for this place: ".concat(x),
+      otw: (x) => "Opens at ".concat(x, "."),
+      zamk: (x) => "Note: it closes at ".concat(x, "."),
+      zad: "Task",
+      his: "The story of this place",
+      zro: "Done, into the pot!",
+      pom: "Skip this stop",
+      cof: "Undo",
+      pot: "Next",
+      nast: (n, h) => "".concat(n, ", around ").concat(h),
+      wpo: (h) => "back around ".concat(h),
+      map: "Map",
+      odc: "This leg",
+      cal: "Whole route",
+      powr: (h) => "Back around ".concat(h, "."),
+      zap: (x) => "You have ".concat(x, " to spare."),
+      sp: (x) => "You have ".concat(x, " less than planned"),
+      sp2: "No problem. What would you prefer?",
+      skr: (n, m) => "Shorten: ".concat(n, ", leaving ").concat(m),
+      skrw: "Shorten every stop a little",
+      omi: (n) => "Skip: ".concat(n),
+      poz: (h) => "Get back later, around ".concat(h),
+      ods: "Times are counted from now.",
+      cp: "The whole recipe",
+      naj: "Do this first",
+      omin: "Skip",
+      przy: "Put back",
+      omn: "skipped",
+      dor: "Add your own ingredient",
+      dorn: "What are you adding?",
+      dorh: "e.g. ice cream, a playground, a nap",
+      doj: "Add",
+      kon: "End the trip",
+      kon2: "Really end it?",
+      dom: "We are back",
+      start: "Start",
+      got: "Dish ready!",
+      got2: (n) => "You cooked: ".concat(n),
+      ile: (n, km2, t2) => "".concat(n, " ").concat(n === 1 ? "ingredient" : "ingredients", ", ").concat(km2, ", ").concat(t2),
+      qu: "Quiz at the table",
+      odp: "Show the answer",
+      wys: "Send to friends",
+      zam: "Close",
+      nic: "The pot stayed empty this time. The recipe will wait for another day.",
+      sko: "Copied. Paste it into a message.",
+      nie: "Could not copy. Take a screenshot instead.",
+      hist: "Trips you have cooked",
+      nap: "We cooked a trip",
+      zd: { o: "Find a detail nobody else has noticed.", r: "Who can invent the funniest way to take ten steps?", w: "Close your eyes for half a minute. How many sounds do you hear?", z: "Everyone describes the taste in one word. No repeats." }
+    }
+  ];
+  const t = () => T[i()];
+  let Q = null, caly = false, spada = null, pewne = false, otwarte = {}, ost = "", mins = 30;
+  try {
+    const q = JSON.parse(localStorage.getItem(KEY));
+    if (q && q.v === 1 && Array.isArray(q.s)) Q = q;
+  } catch (x) {
+  }
+  const zapisz = () => {
+    try {
+      if (Q) localStorage.setItem(KEY, JSON.stringify(Q));
+      else localStorage.removeItem(KEY);
+    } catch (x) {
+    }
+  };
+  const teraz = () => (Date.now() - Q.d0) / 6e4, hm = (m) => {
+    m = (Math.round(m) % 1440 + 1440) % 1440;
+    return String(m / 60 | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  }, ok5 = (m) => hm(Math.round(m / 5) * 5), du = (m) => {
+    m = Math.max(0, Math.round(m));
+    const h = m / 60 | 0, r = m % 60;
+    return [h && h + " h", (r || !h) && r + " min"].filter(Boolean).join(" ");
+  };
+  const km = (m) => (m / 1e3).toFixed(m < 9950 ? 1 : 0).replace(".", i() ? "." : ",") + " km", naz = (s) => s.n[i()], akt = () => Q.s.find((s) => s.k === Q.k), reszta = () => Q.s.filter((s) => !s.st && s.k !== Q.k);
+  const W = (a, b) => b == null || a === b ? 0 : Q.W[a][b];
+  const prog = (q = Q) => {
+    const now = teraz(), o = {};
+    let c = now, p = q.g, l = [];
+    const wej = (s, x) => q.dzis && s.h && x < s.h[0] ? s.h[0] : x;
+    const dod = (s) => {
+      c += W(p, s.p);
+      if (s.p != null) p = s.p;
+      c = wej(s, c);
+      o[s.k] = { a: c, e: c + s.m };
+      c += s.m;
+    };
+    const a = q.s.find((s) => s.k === q.k);
+    if (q.f === "tu") {
+      const e0 = wej(a, q.t) + a.m;
+      o[a.k] = { a: q.t, e: e0 };
+      c = Math.max(now, e0);
+      if (a.p != null) p = a.p;
+    } else if (q.f === "dr") {
+      c = Math.max(now, q.t + W(p, a.p));
+      if (a.p != null) p = a.p;
+      c = wej(a, c);
+      o[a.k] = { a: c, e: c + a.m };
+      c += a.m;
+    } else if (q.f === "po") return { o, end: Math.max(now, q.t + W(p, 0)) };
+    q.s.filter((s) => !s.st && s.k !== q.k).forEach(dod);
+    return { o, end: c + W(p, 0) };
+  };
+  const zam = (s) => Q.dzis && s.h && s.h[1];
+  const pamietaj = () => {
+    const h = Q.hist || [];
+    Q.hist = null;
+    h.push(JSON.stringify(Q));
+    Q.hist = h.slice(-12);
+  };
+  const zrob = (f) => {
+    pamietaj();
+    f();
+    pewne = false;
+    zapisz();
+    rys(1);
+  };
+  const dalej = () => {
+    const n = Q.s.find((s) => !s.st);
+    Q.t = teraz();
+    if (!n) {
+      Q.k = null;
+      Q.f = "po";
+      return;
+    }
+    Q.k = n.k;
+    Q.f = W(Q.g, n.p) ? "dr" : "tu";
+    if (Q.f === "tu") {
+      n.a = Q.t;
+      dojazd(n.p);
+    }
+  };
+  const dojazd = (p) => {
+    if (p == null) return;
+    Q.km += Q.D[Q.g][p] || 0;
+    Q.g = p;
+  };
+  const KOL = { o: "#d0312d", r: "#1f5fa8", w: "#2e9148", z: "#23232b", x: "#7d9a88" };
+  const kaw = (k, x, y, r) => '<g transform="translate('.concat(x, " ").concat(y, ") rotate(").concat(r, ')">').concat(k === "o" ? '<rect x="-8" y="-6" width="16" height="12" rx="2.5" fill="'.concat(KOL.o, '"/><path d="M-8 0H8M0-6V0M-3 0V6" stroke="#fff" stroke-width="1.2" opacity=".6"/>') : k === "r" ? '<path d="M0-9C5-2 7 1 7 4A7 7 0 0 1-7 4C-7 1-5-2 0-9Z" fill="'.concat(KOL.r, '"/>') : k === "w" ? '<path d="M-10 0C-5-8 5-8 10 0C5 8-5 8-10 0Z" fill="'.concat(KOL.w, '"/><path d="M-10 0H7" stroke="#fff" stroke-width="1.3" opacity=".8"/>') : k === "z" ? '<circle r="7" fill="'.concat(KOL.z, '"/><circle r="2.4" cx="-2" cy="-2" fill="#fff" opacity=".5"/>') : '<path d="M0-8 2.4-2.6 8-2 3.8 2 5 8 0 5-5 8-3.8 2-8-2-2.4-2.6Z" fill="'.concat(KOL.x, '"/>'), "</g>");
+  const garnek = (z, n, para) => {
+    const f = n ? z.length / n : 0, ry = 6 + f * 13, rx = 66 + f * 20, cy = 60 - f * 8 + 6, wsp = z.map((s, j) => {
+      const a = j * 2.4 + 0.5, r = z.length < 2 ? 0 : 0.3 + 0.42 * (j % 3 / 2);
+      return [100 + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r, j * 47 % 70 - 35];
+    });
+    return '<svg viewBox="-10 0 220 172" aria-hidden="true"><ellipse cx="100" cy="160" rx="82" ry="9" fill="#0d2a1e" opacity=".35"/><path d="M12 84a15 17 0 0 0 0 34M188 84a15 17 0 0 1 0 34" fill="none" stroke="#23783b" stroke-width="9"/><path d="M10 58C12 110 14 130 22 146C26 158 174 158 178 146C186 130 188 110 190 58Z" fill="#fdfdf8"/><path d="M150 72C152 110 150 140 142 153C162 152 176 150 178 146C186 130 188 110 190 58Z" fill="#dfe9df"/>\n<ellipse cx="100" cy="58" rx="92" ry="25" fill="#23783b"/><ellipse cx="100" cy="58" rx="86" ry="20.5" fill="#c9d8cb"/><clipPath id="wgk"><ellipse cx="100" cy="58" rx="86" ry="20.5"/></clipPath><g clip-path="url(#wgk)"><ellipse cx="100" cy="'.concat(cy, '" rx="').concat(rx, '" ry="').concat(ry, '" fill="').concat(f >= 1 ? "#e07b39" : "#8fc1dc", '"/>').concat(z.map((s, j) => s.k === spada ? "" : kaw(s.r, ...wsp[j])).join(""), "</g>\n").concat(z.map((s, j) => s.k === spada ? '<g class="wsp">'.concat(kaw(s.r, ...wsp[j]), "</g>") : "").join(""), '<circle cx="100" cy="112" r="21" fill="none" stroke="#23783b" stroke-width="4"/><path d="M100 96 106 112H94Z" fill="#d0312d"/><path d="M100 128 106 112H94Z" fill="#2e9148"/>').concat(para ? '<g class="wpa" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"><path d="M70 34C62 24 78 18 70 6"/><path d="M100 30C92 20 108 14 100 2"/><path d="M130 34C122 24 138 18 130 6"/></g>' : "", "</svg>");
+  };
+  const mapka = () => {
+    const w = 340, h = 200, S = Q.s.filter((s) => s.st !== 2 && s.p != null), c = akt(), cel = Q.f === "po" ? 0 : Q.f === "tu" ? Q.g : c && c.p, skad = Q.f === "tu" ? null : Q.g, K = Math.cos(Q.lat * Math.PI / 180), q = (p) => [p[0] * K, -p[1]], od = [];
+    let a = 0;
+    for (const s of S) {
+      if (s.p !== a) od.push([a, s.p, s.st === 1 || s === c && Q.f === "tu"]);
+      a = s.p;
+    }
+    if (a !== 0) od.push([a, 0, false]);
+    const linia = (a2, b) => {
+      const l = Q.L[a2 + "-" + b];
+      if (l && l.length > 3) {
+        const o = [];
+        for (let j = 0; j < l.length; j += 2) o.push(q([l[j], l[j + 1]]));
+        return o;
+      }
+      return [q(Q.p[a2]), q(Q.p[b])];
+    };
+    let R2 = [];
+    const nb = Q.f === "tu" && cel != null ? [cel] : [skad, cel].filter((x) => x != null);
+    if (!caly && nb.length > 1 && nb[0] !== nb[1]) R2 = linia(nb[0], nb[1]);
+    else if (!caly && Q.f === "tu") {
+      const n = reszta().find((s) => s.p != null && s.p !== cel);
+      R2 = linia(cel, n ? n.p : 0);
+    } else {
+      od.forEach((o) => R2.push(...linia(o[0], o[1])));
+      R2.push(q(Q.p[0]));
+    }
+    const X = R2.map((p) => p[0]), Yy = R2.map((p) => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Yy), y1 = Math.max(...Yy), k = Math.min((w - 60) / Math.max(x1 - x0, 60), (h - 56) / Math.max(y1 - y0, 60)), f = (p) => [+((p[0] - (x0 + x1) / 2) * k + w / 2).toFixed(1), +((p[1] - (y0 + y1) / 2) * k + h / 2).toFixed(1)], sc = (l) => "M" + l.map((p) => f(p).join(" ")).join("L");
+    const ja = f(q(Q.p[Q.f === "tu" && cel != null ? cel : Q.g])), num = (s) => Q.s.filter((x) => x.st !== 2).indexOf(s) + 1;
+    return '<svg viewBox="0 0 '.concat(w, " ").concat(h, '" role="img" aria-label="').concat(e(t().map), '">').concat(od.map(([a2, b, z]) => '<path d="'.concat(sc(linia(a2, b)), '" fill="none" stroke="').concat(z ? "#a9c4b0" : "#6f9a7d", '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"').concat(Q.L[a2 + "-" + b] ? "" : ' stroke-dasharray="1 8"', "/>")).join("")).concat(Q.f !== "tu" && cel != null && cel !== Q.g ? '<path d="'.concat(sc(linia(Q.g, cel)), '" fill="none" stroke="#17402f" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"').concat(Q.L[Q.g + "-" + cel] ? "" : ' stroke-dasharray="1 10"', "/>") : "", "\n").concat(((p) => '<g><rect x="'.concat(p[0] - 11, '" y="').concat(p[1] - 11, '" width="22" height="22" rx="7" fill="#17402f"/><path d="M').concat(p[0] - 5, " ").concat(p[1] + 5, "V").concat(p[1] - 1, "L").concat(p[0], " ").concat(p[1] - 6, "L").concat(p[0] + 5, " ").concat(p[1] - 1, "V").concat(p[1] + 5, 'Z" fill="#fff"/></g>'))(f(q(Q.p[0])))).concat(S.map((s) => {
+      const p = f(q(Q.p[s.p]));
+      return '<circle cx="'.concat(p[0], '" cy="').concat(p[1], '" r="12" fill="').concat(s.st === 1 ? "#a9c4b0" : KOL[s.r], '" stroke="#fff" stroke-width="2.5"/><text x="').concat(p[0], '" y="').concat(p[1] + 4.5, '" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">').concat(s.st === 1 ? "✓" : num(s), "</text>");
+    }).join(""), '<circle class="wja" cx="').concat(ja[0], '" cy="').concat(ja[1], '" r="17" fill="none" stroke="#17402f" stroke-width="3"/></svg>');
+  };
+  const link = (a, b) => "https://www.google.com/maps/dir/?api=1&destination=".concat(Q.geo[b], "&travelmode=").concat({ p: "walking", r: "bicycling", a: "driving", t: "transit" }[Q.J[a][b]]).concat(Q.V[a + "-" + b] ? "&waypoints=" + encodeURIComponent(Q.V[a + "-" + b].join("|")) : "");
+  const wyjscia = () => {
+    const g = prog(), br = g.end - Q.do;
+    if (br < 10 || Q.f === "po") return null;
+    const c = Math.ceil(br / 5) * 5, o = [], moz = [...Q.f === "dr" ? [akt()] : [], ...reszta()], mn = (s) => Math.max(15, Math.ceil(s.m / 2 / 5) * 5), j = moz.filter((s) => s.r !== "z" && s.m - c >= mn(s)).sort((a, b) => b.m - a.m)[0];
+    if (j) o.push(["s", j.k, j.m - c, t().skr(naz(j), du(j.m - c))]);
+    else if (moz.reduce((a, s) => a + s.m - mn(s), 0) >= c) o.push(["w", "", c, t().skrw]);
+    const bez = (k) => {
+      const q = Object.assign({}, Q, { s: Q.s.map((s) => s.k === k ? Object.assign({}, s, { st: 2 }) : s) });
+      if (q.k === k) {
+        const n = q.s.find((s) => !s.st);
+        if (n) q.k = n.k;
+        else {
+          q.k = null;
+          q.f = "po";
+        }
+      }
+      return g.end - prog(q).end;
+    }, P1 = moz.filter((s) => s.r !== "z").map((s) => [s, bez(s.k)]).filter((x) => x[1] > 0), st = P1.filter((x) => x[1] >= br).sort((a, b) => a[1] - b[1])[0] || P1.sort((a, b) => b[1] - a[1])[0];
+    if (st) o.push(["p", st[0].k, 0, t().omi(naz(st[0]))]);
+    o.push(["l", "", g.end, t().poz(ok5(g.end + 4))]);
+    return { br, o };
+  };
+  const zadania = (s) => s.z.length ? s.z.slice(0, 2) : s.r === "x" ? [] : [[T[0].zd[s.r], T[1].zd[s.r]]];
+  const pas = (s, z) => '<span class="wn" style="background:'.concat(z === 1 ? "#5f8a6e" : KOL[s.r], '">').concat(z === 1 ? "✓" : Q.s.filter((x) => x.st !== 2).indexOf(s) + 1 || "–", "</span>");
+  const widok = () => {
+    const l = t(), z = Q.s.filter((s) => s.st === 1), n = Q.s.filter((s) => s.st !== 2).length;
+    let h = '<div class="whd"><div class="wt"><p>'.concat(e(Q.n[i()]), "</p>").concat(Q.f === "kon" ? "" : '<button type="button" data-w="zwin">'.concat(l.zwin, "</button>"), '</div><div class="wg">').concat(garnek(z, n, Q.f === "kon" || z.length >= n && n), "<p>").concat(z.length ? l.gar(z.length, n) : l.pusty, '</p></div></div><div class="wmn">');
+    if (Q.f === "kon") return h + koniec(z);
+    const g = prog(), c = akt(), w = wyjscia(), r = reszta();
+    if (w) h += '<div class="wse wu"><h3>'.concat(l.sp(du(Math.ceil(w.br / 5) * 5)), "</h3><p>").concat(l.sp2, "</p>").concat(w.o.map((o) => '<button type="button" data-w="opcja" data-o="'.concat(o[0], '" data-k="').concat(e(o[1]), '" data-m="').concat(o[2], '">').concat(e(o[3]), "</button>")).join(""), "</div>");
+    if (Q.f === "tu") {
+      const x = g.o[c.k], pozno = teraz() >= x.e - 0.5;
+      h += '<div class="wse"><p class="wl">'.concat(l.tu, '</p><h2 tabindex="-1">').concat(e(naz(c)), '</h2><p class="wc">').concat(pozno ? l.juz : (r.length ? l.rob : l.rpo)(ok5(x.e)), '</p><p class="ws">').concat(l.cza(du(c.m))).concat(Q.dzis && c.h && teraz() < c.h[0] ? " " + l.otw(hm(c.h[0])) : "").concat(zam(c) && x.e > c.h[1] ? " " + l.zamk(hm(c.h[1])) : "", "</p>").concat(zadania(c).map((q) => '<div class="wz"><b>'.concat(l.zad, "</b><p>").concat(e(q[i()]), "</p></div>")).join("")).concat(c.his ? '<details data-d="h"'.concat(otwarte.h ? " open" : "", "><summary>").concat(l.his, "</summary><p>").concat(e(c.his[i()]), "</p></details>") : c.d[i()] ? "<p>".concat(e(c.d[i()]), "</p>") : "").concat(c.t ? '<p>Tel. <a href="tel:'.concat(e(c.t.replace(/[^+\d]/g, "")), '">').concat(e(c.t), "</a></p>") : "", '<button type="button" class="wb" data-w="zrob">').concat(l.zro, '</button><div class="wr"><button type="button" data-w="pomin" data-k="').concat(e(c.k), '">').concat(l.pom, "</button></div></div>");
+    } else {
+      const po = Q.f === "po", cel = po ? 0 : c.p, j = Q.J[Q.g][cel], x = po ? g.end : g.o[c.k].a;
+      h += '<div class="wse"><p class="wl">'.concat(po ? l.po : l.wdr, '</p><h2 tabindex="-1">').concat(e(po ? Q.st[i()] : naz(c)), '</h2><p class="wc">').concat(l.bed(ok5(x)), "</p>").concat(cel != null && cel !== Q.g ? '<p class="ws">'.concat(l.dr[j], ", ").concat(du(W(Q.g, cel)), ", ").concat(km(Q.D[Q.g][cel])).concat(!po && zam(c) && g.o[c.k].e > c.h[1] ? ". " + l.zamk(hm(c.h[1])) : "", '</p><a class="wb wa" target="_blank" rel="noopener" href="').concat(link(Q.g, cel), '">').concat(l.prow, "</a>") : "", '<button type="button" class="wb" data-w="').concat(po ? "dom" : "jest", '">').concat(po ? l.dom : l.nam, "</button>").concat(po ? "" : '<div class="wr"><button type="button" data-w="pomin" data-k="'.concat(e(c.k), '">').concat(l.pom, "</button></div>"), "</div>");
+    }
+    if (Q.f !== "po") {
+      const x = r[0];
+      h += '<p class="wp"><b>'.concat(l.pot, ":</b> ").concat(x ? e(l.nast(naz(x), ok5(g.o[x.k].a))) : l.wpo(ok5(g.end)), "</p>");
+    }
+    h += '<div class="wse wm">'.concat(mapka(), '<div class="wq"><button type="button" data-w="map" data-c="0" aria-pressed="').concat(!caly, '">').concat(l.odc, '</button><button type="button" data-w="map" data-c="1" aria-pressed="').concat(caly, '">').concat(l.cal, '</button></div></div><p class="wh">').concat(Q.prze ? l.ods + " " : "").concat(l.powr(ok5(g.end))).concat(Q.do - g.end >= 10 ? " " + l.zap(du(Math.floor((Q.do - g.end) / 5) * 5)) : "", "</p>");
+    if (Q.hist && Q.hist.length) h += '<button type="button" class="wx" data-w="cofnij">↶ '.concat(l.cof, "</button>");
+    h += '<details data-d="c"'.concat(otwarte.c ? " open" : "", "><summary>").concat(l.cp, '</summary><ol class="wo">').concat(Q.s.map((s) => '<li class="'.concat(s.st === 2 ? "wom" : "", '">').concat(pas(s, s.st), "<div><b>").concat(e(naz(s)), "</b><small>").concat(s.st === 2 ? l.omn : s.st === 1 ? "".concat(hm(s.a), "–").concat(hm(s.e)) : "".concat(ok5(g.o[s.k].a), ", ").concat(du(s.m)), "</small>").concat(s.st === 1 || s === c ? "" : "<span>".concat(s.st === 2 ? '<button type="button" data-w="wroc" data-k="'.concat(e(s.k), '">').concat(l.przy, "</button>") : "".concat(s === r[0] && Q.f === "tu" ? "" : '<button type="button" data-w="najp" data-k="'.concat(e(s.k), '">').concat(l.naj, "</button>"), '<button type="button" data-w="pomin" data-k="').concat(e(s.k), '">').concat(l.omin, "</button>"), "</span>"), "</div></li>")).join(""), "</ol></details>");
+    if (Q.f !== "po") h += '<details data-d="d"'.concat(otwarte.d ? " open" : "", "><summary>").concat(l.dor, '</summary><form id="wfo"><label for="wfn">').concat(l.dorn, '</label><input id="wfn" maxlength="60" required placeholder="').concat(l.dorh, '"><div class="wq">').concat([15, 30, 60].map((m) => '<button type="button" data-w="min" data-m="'.concat(m, '" aria-pressed="').concat(m === mins, '">').concat(m, " min</button>")).join(""), '</div><button class="wb">').concat(l.doj, "</button></form></details>");
+    return h + '<button type="button" class="wx" data-w="koniec">'.concat(pewne ? l.kon2 : l.kon, '</button><p class="wh">© OpenStreetMap contributors</p></div>');
+  };
+  const koniec = (z) => {
+    const l = t(), r = PRZEPISY.find((r2) => r2.id === Q.r);
+    if (!z.length) return '<div class="wse"><h2 tabindex="-1">'.concat(l.nic, '</h2><button type="button" class="wb" data-w="zamknij">').concat(l.zam, "</button></div></div>");
+    return '<div class="wse"><h2 tabindex="-1">'.concat(l.got, '</h2><p class="wc">').concat(e(l.got2(Q.n[i()])), '</p><p class="ws">').concat(l.ile(z.length, km(Q.km), du(Q.t - Q.t0)), '</p><ol class="wo">').concat(z.map((s) => "<li>".concat(pas(s, 1), "<div><b>").concat(e(naz(s)), "</b><small>").concat(hm(s.a), "–").concat(hm(s.e), "</small></div></li>")).join(""), "</ol>").concat(r ? "<h3>".concat(l.qu, "</h3>").concat(r.q.map((q, k) => '<details data-d="q'.concat(k, '"').concat(otwarte["q" + k] ? " open" : "", "><summary>").concat(e(q[0][i()]), "</summary><p>").concat(e(q[1][i()]), "</p></details>")).join("")) : "", '<button type="button" class="wb" data-w="wyslij">').concat(l.wys, '</button><button type="button" class="wb wa" data-w="zamknij">').concat(l.zam, '</button><p id="wko" role="status"></p></div></div>');
+  };
+  const pasek = () => {
+    const b = $("wyb"), j = Q && Q.zw && Q.f !== "kon";
+    b.hidden = !j;
+    if (j) {
+      const c = akt();
+      b.textContent = t().wroc(c ? naz(c) : Q.st[i()]);
+    }
+  };
+  const rys = (skok) => {
+    const w = $("wyp"), v = Q && !Q.zw;
+    w.hidden = !v;
+    document.body.style.overflow = v ? "hidden" : "";
+    document.body.classList.toggle("wdr", !!v);
+    pasek();
+    if (!v) {
+      ost = "";
+      return;
+    }
+    const h = widok();
+    if (h === ost && !skok) return;
+    const f = $("wfn"), x = f && f.value, fo = f && document.activeElement === f;
+    if (!skok && fo) return;
+    ost = h;
+    $("wyi").innerHTML = h;
+    if (x && !skok) $("wfn").value = x;
+    if (skok) {
+      w.scrollTop = 0;
+      const n = w.querySelector("h2");
+      if (n) n.focus({ preventScroll: true });
+    }
+    if (spada) setTimeout(() => {
+      spada = null;
+      ost = "";
+    }, 1200);
+  };
+  const cicho = () => {
+    ost = "";
+    rys();
+  };
+  const bylo = (s, d) => {
+    if (!s.y) return;
+    const y = P.Y();
+    if (d) {
+      if (!y.byl[s.y]) {
+        y.byl[s.y] = Q.d;
+        s.nb = 1;
+      }
+    } else delete y.byl[s.y];
+    P.saveY();
+    P.odswiez();
+  };
+  const start = () => {
+    const m = P.migawka();
+    if (!m.s.length) return;
+    const d = /* @__PURE__ */ new Date(), d0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), dz = "".concat(d.getFullYear(), "-").concat(String(d.getMonth() + 1).padStart(2, "0"), "-").concat(String(d.getDate()).padStart(2, "0"));
+    Q = Object.assign(m, { v: 1, d0, dzis: m.d === dz, d: dz, g: 0, km: 0, hist: [], zw: false, prze: false });
+    Q.t = Q.t0 = teraz();
+    const f = Q.s[0];
+    Q.k = f.k;
+    Q.f = W(0, f.p) ? "dr" : "tu";
+    if (Q.f === "tu") {
+      f.a = Q.t;
+      dojazd(f.p);
+    }
+    const g = prog();
+    if (!Q.dzis || g.end - Q.do > 45) {
+      Q.dzis = Q.dzis && g.end < 1439;
+      Q.prze = true;
+      Q.do = prog().end + Math.min(30, Math.max(5, m.zapas));
+    }
+    caly = false;
+    otwarte = {};
+    zapisz();
+    rys(1);
+  };
+  const zakoncz = () => {
+    Q.t = teraz();
+    Q.f = "kon";
+    Q.k = null;
+    const z = Q.s.filter((s) => s.st === 1), y = P.Y();
+    if (z.length) {
+      y.wyp = Array.isArray(y.wyp) ? y.wyp : [];
+      y.wyp.push({ id: Date.now(), d: Q.d, n: Q.n, s: z.map((s) => s.n), km: Math.round(Q.km), m: Math.round(Q.t - Q.t0) });
+      y.wyp = y.wyp.slice(-200);
+      P.saveY();
+      hist();
+    }
+    Q.hist = [];
+  };
+  const hist = () => {
+    const y = P.Y(), w = Array.isArray(y.wyp) ? [...y.wyp].sort((a, b2) => b2.id - a.id) : [], b = $("ywyp");
+    b.hidden = !w.length;
+    b.innerHTML = w.length ? "<h3>".concat(t().hist, "</h3><ul>").concat(w.slice(0, 20).map((x) => "<li><b>".concat(e(x.n[i()]), "</b> ").concat((/* @__PURE__ */ new Date(x.d + "T12:00")).toLocaleDateString(P.S().lang), ", ").concat(t().ile(x.s.length, km(x.km), du(x.m)), "</li>")).join(""), "</ul>") : "";
+  };
+  const kop = (x) => {
+    const p = (o) => {
+      $("wko").textContent = o ? t().sko : t().nie;
+    }, z = () => {
+      const a = document.createElement("textarea");
+      a.value = x;
+      $("wyp").appendChild(a);
+      a.select();
+      let o = false;
+      try {
+        o = document.execCommand("copy");
+      } catch (q) {
+      }
+      a.remove();
+      p(o);
+    };
+    try {
+      navigator.clipboard.writeText(x).then(() => p(true), z);
+    } catch (q) {
+      z();
+    }
+  };
+  const R = {
+    zwin: () => {
+      Q.zw = true;
+      zapisz();
+      rys();
+      $("wyb").focus();
+    },
+    jest: () => zrob(() => {
+      const s = akt();
+      dojazd(s.p);
+      Q.f = "tu";
+      Q.t = s.a = teraz();
+    }),
+    zrob: () => {
+      const s = akt();
+      spada = s.k;
+      zrob(() => {
+        s.st = 1;
+        s.e = teraz();
+        if (s.a == null) s.a = Q.t;
+        dalej();
+      });
+      bylo(s, 1);
+      zapisz();
+    },
+    pomin: (d) => zrob(() => {
+      const s = Q.s.find((s2) => s2.k === d.k);
+      s.st = 2;
+      if (s.k === Q.k) {
+        const t0 = Q.t, f = Q.f;
+        dalej();
+        if (f === "dr" && Q.f === "dr") Q.t = Math.max(t0, Q.t);
+      }
+    }),
+    wroc: (d) => zrob(() => {
+      const s = Q.s.find((s2) => s2.k === d.k);
+      delete s.st;
+      if (Q.f === "po") dalej();
+    }),
+    najp: (d) => zrob(() => {
+      const j = Q.s.findIndex((s2) => s2.k === d.k), s = Q.s.splice(j, 1)[0];
+      if (Q.f === "tu") Q.s.splice(Q.s.findIndex((s2) => s2.k === Q.k) + 1, 0, s);
+      else {
+        const n = Q.s.findIndex((s2) => !s2.st);
+        Q.s.splice(n < 0 ? Q.s.length : n, 0, s);
+        dalej();
+      }
+    }),
+    cofnij: () => {
+      const h = Q.hist, a = Q.s.filter((s) => s.nb);
+      Q = JSON.parse(h.pop());
+      Q.hist = h;
+      a.filter((s) => !Q.s.find((x) => x.k === s.k && x.nb)).forEach((s) => bylo(Q.s.find((x) => x.k === s.k) || s, 0));
+      spada = null;
+      zapisz();
+      rys(1);
+    },
+    opcja: (d) => zrob(() => {
+      const s = Q.s.find((s2) => s2.k === d.k);
+      if (d.o === "s") s.m = +d.m;
+      else if (d.o === "l") Q.do = +d.m + 5;
+      else if (d.o === "w") {
+        const M = [...Q.f === "dr" ? [akt()] : [], ...reszta()], mn = (s2) => Math.max(15, Math.ceil(s2.m / 2 / 5) * 5);
+        let c = +d.m;
+        while (c > 0) {
+          const s2 = M.filter((s3) => s3.m > mn(s3)).sort((a, b) => b.m - mn(b) - (a.m - mn(a)))[0];
+          if (!s2) break;
+          s2.m -= 5;
+          c -= 5;
+        }
+      } else {
+        s.st = 2;
+        if (s.k === Q.k) dalej();
+      }
+    }),
+    map: (d) => {
+      caly = d.c === "1";
+      cicho();
+    },
+    min: (d) => {
+      mins = +d.m;
+      [...$("wfo").querySelectorAll("[data-m]")].forEach((b) => b.setAttribute("aria-pressed", +b.dataset.m === mins));
+      ost = "";
+    },
+    koniec: () => {
+      if (!pewne) {
+        pewne = true;
+        cicho();
+        $("wyi").querySelector("[data-w=koniec]").focus();
+        return;
+      }
+      pewne = false;
+      zakoncz();
+      zapisz();
+      rys(1);
+    },
+    dom: () => {
+      dojazd(0);
+      zakoncz();
+      zapisz();
+      rys(1);
+    },
+    wyslij: () => {
+      const z = Q.s.filter((s) => s.st === 1), x = "".concat(t().nap, ": ").concat(Q.n[i()], "\n").concat(t().ile(z.length, km(Q.km), du(Q.t - Q.t0)), "\n\n").concat(z.map((s) => "✓ " + naz(s)).join("\n"), "\n\n").concat(i() ? "Recipe for Adventure" : "Przepis na wyprawę", ": https://przepisnawyprawe.github.io/przepisnawyprawe/");
+      if (navigator.share) navigator.share({ text: x }).catch((q) => {
+        if (q.name !== "AbortError") kop(x);
+      });
+      else kop(x);
+    },
+    zamknij: () => {
+      Q = null;
+      zapisz();
+      rys();
+      $("gop").focus();
+    }
+  };
+  $("wyp").onclick = (x) => {
+    const b = x.target.closest("button[data-w]");
+    if (b && R[b.dataset.w]) R[b.dataset.w](b.dataset);
+  };
+  $("wyp").addEventListener("toggle", (x) => {
+    const d = x.target.dataset && x.target.dataset.d;
+    if (d) otwarte[d] = x.target.open;
+  }, true);
+  $("wyp").onsubmit = (x) => {
+    x.preventDefault();
+    const n = $("wfn").value.trim();
+    if (!n) return;
+    otwarte.d = false;
+    zrob(() => {
+      const s = { k: "w" + Date.now(), n: [n, n], r: "x", m: mins, p: null, z: [], d: ["", ""], h: null, t: "" }, j = Q.s.findIndex((s2) => s2.k === Q.k);
+      if (Q.f === "dr") {
+        Q.s.splice(j + 1, 0, s);
+      } else Q.s.splice(j + 1, 0, s);
+    });
+  };
+  $("wyp").onkeydown = (x) => {
+    if (x.key === "Escape") {
+      if (Q.f === "kon") R.zamknij();
+      else R.zwin();
+      return;
+    }
+    if (x.key === "Tab") {
+      const f = [...$("wyp").querySelectorAll("a,button,summary,input")].filter((b) => b.offsetParent), a = document.activeElement;
+      if (!f.length) return;
+      if (x.shiftKey && (a === f[0] || a.tagName === "H2")) {
+        x.preventDefault();
+        f[f.length - 1].focus();
+      } else if (!x.shiftKey && a === f[f.length - 1]) {
+        x.preventDefault();
+        f[0].focus();
+      }
+    }
+  };
+  $("wyb").onclick = () => {
+    Q.zw = false;
+    zapisz();
+    rys(1);
+  };
+  let zas = false;
+  const nap = () => {
+    zas = false;
+    $("gor").textContent = t().rusz;
+  };
+  $("gor").onclick = () => {
+    if (Q && Q.f !== "kon" && !zas) {
+      zas = true;
+      $("gor").textContent = t().zast;
+      return;
+    }
+    nap();
+    start();
+    if (Q && !Q.zw) $("goz").click();
+    rys(1);
+  };
+  addEventListener("pnw-gotowy", nap);
+  addEventListener("pnw-kopia", hist);
+  $("lang").addEventListener("click", () => {
+    nap();
+    hist();
+    cicho();
+  });
+  setInterval(() => {
+    if (Q && !Q.zw && Q.f !== "kon" && !document.hidden) rys();
+  }, 15e3);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Q) rys();
+  });
+  if (Q && (Date.now() - Q.d0 > 16e7 || Q.f === "kon")) {
+    Q = null;
+    zapisz();
+  }
+  nap();
+  hist();
+  rys();
 }
 </script>
 <script>(() => {

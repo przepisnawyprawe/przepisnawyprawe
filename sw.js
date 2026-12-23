@@ -1,4 +1,4 @@
-const W = "90d3f2a939", PLIKI = ["manifest.webmanifest", "czcionki/alegreya-400-latin-ext.woff2", "czcionki/alegreya-400-latin.woff2", "czcionki/alegreya-500-latin-ext.woff2", "czcionki/alegreya-500-latin.woff2", "czcionki/alegreya-700-latin-ext.woff2", "czcionki/alegreya-700-latin.woff2", "czcionki/alegreya-800-latin-ext.woff2", "czcionki/alegreya-800-latin.woff2", "ikony/ikona-180.png", "ikony/ikona-192.png", "ikony/ikona-32.png", "ikony/ikona-512.png", "ikony/ikona-maska-512.png"], MAPY = { "swidnicki": "dd7083952e", "leczynski": "5c27b2b1d3", "krasnostawski": "5e1a50a138", "chelmski": "3bcc1c8fdb", "lublin": "6e5f0d7a8f", "lubelski": "8129fda6a8" }, C = "pnw-strona-" + W, CM = "pnw-mapy", CK = "pnw-kafle-f99ce2d3e7";
+const W = "58a031b038", PLIKI = ["manifest.webmanifest", "czcionki/alegreya-400-latin-ext.woff2", "czcionki/alegreya-400-latin.woff2", "czcionki/alegreya-500-latin-ext.woff2", "czcionki/alegreya-500-latin.woff2", "czcionki/alegreya-700-latin-ext.woff2", "czcionki/alegreya-700-latin.woff2", "czcionki/alegreya-800-latin-ext.woff2", "czcionki/alegreya-800-latin.woff2", "ikony/ikona-180.png", "ikony/ikona-192.png", "ikony/ikona-32.png", "ikony/ikona-512.png", "ikony/ikona-maska-512.png", "ksiega/al-latin-500-normal.woff2", "ksiega/al-latin-700-italic.woff2", "ksiega/al-latin-700-normal.woff2", "ksiega/al-latin-ext-500-normal.woff2", "ksiega/al-latin-ext-700-italic.woff2", "ksiega/al-latin-ext-700-normal.woff2", "ksiega/bazyliszek1.jpg", "ksiega/bazyliszek2.jpg", "ksiega/bazyliszek3.jpg", "ksiega/bieluch1.jpg", "ksiega/bieluch2.jpg", "ksiega/bieluch3.jpg", "ksiega/katarzynka1.jpg", "ksiega/katarzynka2.jpg", "ksiega/katarzynka3.jpg", "ksiega/kozly1.jpg", "ksiega/kozly2.jpg", "ksiega/kozly3.jpg", "ksiega/lapa1.jpg", "ksiega/lapa2.jpg", "ksiega/lapa3.jpg", "ksiega/okladka.jpg", "ksiega/papier.jpg", "ksiega/popiel1.jpg", "ksiega/popiel2.jpg", "ksiega/popiel3.jpg", "ksiega/rycerze1.jpg", "ksiega/rycerze2.jpg", "ksiega/rycerze3.jpg", "ksiega/smok1.jpg", "ksiega/smok2.jpg", "ksiega/smok3.jpg"], MAPY = { "swidnicki": "dd7083952e", "leczynski": "5c27b2b1d3", "krasnostawski": "5e1a50a138", "chelmski": "3bcc1c8fdb", "lublin": "6e5f0d7a8f", "lubelski": "8129fda6a8" }, C = "pnw-strona-" + W, CM = "pnw-mapy", CK = "pnw-kafle-f99ce2d3e7", CG = "pnw-glos-c6feab41e5";
 self.addEventListener("install", (e) => e.waitUntil((async () => {
   const c = await caches.open(C);
   const r = await fetch("./?w=" + W, { cache: "reload" });
@@ -12,7 +12,7 @@ self.addEventListener("install", (e) => e.waitUntil((async () => {
   }));
 })()));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
-  for (const n of await caches.keys()) if (n.startsWith("pnw-strona-") && n !== C || n.startsWith("pnw-kafle-") && n !== CK) await caches.delete(n);
+  for (const n of await caches.keys()) if (n.startsWith("pnw-strona-") && n !== C || n.startsWith("pnw-kafle-") && n !== CK || n.startsWith("pnw-glos-") && n !== CG) await caches.delete(n);
   const c = await caches.open(CM), ok = Object.keys(MAPY).map(klucz);
   for (const q of await c.keys()) if (!ok.includes(q.url)) await c.delete(q);
   await self.clients.claim();
@@ -46,6 +46,17 @@ self.addEventListener("fetch", (e) => {
       const c = await caches.open(CK), r = await c.match(p);
       if (r) return r;
       const n = await fetch(e.request);
+      if (n.ok) e.waitUntil(c.put(p, n.clone()).catch(() => {
+      }));
+      return n;
+    })());
+    return;
+  }
+  if (/^ksiega\/[\w-]+\.m4a$/.test(p.slice(s.length)) && !e.request.headers.get("range")) {
+    e.respondWith((async () => {
+      const c = await caches.open(CG), r = await c.match(p);
+      if (r) return r;
+      const n = await fetch(p);
       if (n.ok) e.waitUntil(c.put(p, n.clone()).catch(() => {
       }));
       return n;

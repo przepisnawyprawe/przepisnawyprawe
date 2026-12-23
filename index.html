@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Przepis na wyprawę</title>
 <meta name="description" content="Przepis na wyprawę: mapy okolicy, miejsca, legendy i plan dnia.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="wersja" content="7c293ffd7b"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
+<meta name="wersja" content="90d3f2a939"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikony/ikona-180.png"><link rel="icon" type="image/png" href="ikony/ikona-32.png">
 <style>
 @font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(czcionki/alegreya-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -118,7 +118,7 @@ body[data-w=plan] #oko{display:none}
 #prz summary{min-height:44px;padding-block:10px;cursor:pointer;font-weight:700}#prz ol,#prz ul{list-style:none;padding:0;margin:0}#prz li{padding:8px 0;border-top:1px solid #d9dccd}#prz li p{color:#4b675a}#prz details details summary{min-height:0;padding:2px 0;font-weight:400;color:#4b675a}#prz .pn{margin-top:10px;font-size:15px;color:#4b675a}
 #ylub{margin-top:18px}#ylub button{display:block;width:100%;text-align:left;margin-top:8px}#ylub small{display:block;font-weight:400}#gop{display:block;width:100%;max-width:460px;margin-top:16px;background:var(--las);color:#fff}
 #got{position:fixed;top:0;right:0;bottom:0;left:0;z-index:14;overflow:auto;-webkit-overflow-scrolling:touch;background:#fffdf7;color:#17402f;--trail:#23783b;--act:#17402f;--bg:#fffdf7;--red:#c42a27;--blue:#1f5fa8;--blk:#17181c;--las:#23783b}#gow1{max-width:680px;margin:auto;padding:22px 18px 40px}
-#got h2{font-size:clamp(32px,9vw,46px);line-height:1.05}#goh:focus{outline:0}.gl{font-weight:800;color:#23783b}.gd{margin-top:8px;font-size:19px}.gm{margin-top:18px;background:#eef3e6;border-radius:14px;overflow:hidden}.gm svg{display:block;width:100%;max-height:420px}
+#got h2{font-size:clamp(32px,9vw,46px);line-height:1.05}#goh:focus{outline:0}.gl{font-weight:800;color:#23783b}.gcz{display:flex;margin:14px 0 0;background:#e4f1e4;border-radius:14px;padding:12px 4px}.gcz div{flex:1 1 auto;padding:0 10px}.gcz div+div{border-left:1px solid #b9d3bd}.gcz dt{font-size:15px;color:#4b675a}.gcz dd{margin:0;font-weight:800;font-size:20px;line-height:1.15}.gd{margin-top:12px;font-size:19px}.gm{margin-top:18px;background:#eef3e6;border-radius:14px;overflow:hidden}.gm svg{display:block;width:100%;max-height:420px}
 .gs{list-style:none;padding:0;margin:20px 0 0}.gs li{display:flex}.gs time{flex:none;width:62px;font-weight:800;font-size:19px}.gs li>div{flex:1;min-width:0;padding-bottom:4px}.gs div>b{font-size:20px;line-height:1.25}.gs p{margin-top:4px}.gs .gj{color:#4b675a;font-size:16px;margin:8px 0 8px 24px;padding:4px 0 4px 36px;border-left:3px dotted #8fb39b}.gn{display:inline-block;min-width:26px;height:26px;line-height:26px;margin-right:8px;border-radius:13px;text-align:center;color:#fff;font-size:15px;background:#4b675a}.gn.o{background:#c42a27}.gn.r{background:#1f5fa8}.gn.z{background:#17181c}.gn.w{background:#23783b}
 .gz{background:#e4f1e4;border-radius:10px;padding:8px 12px}.gu{color:#a3221f;font-weight:700}#got a{color:inherit;display:inline-block;padding:8px 0}#got h3{font-size:22px;margin:24px 0 4px}.gc{padding-left:20px;margin:0}.gc li{margin-top:6px}.gx{margin-top:14px;font-size:15px;color:#4b675a}.gba{margin-top:20px}.gba button{display:block;width:100%;margin-top:10px;background:#e4f1e4;color:#17402f}.gba #gow{background:#17402f;color:#fff}
 #gorb{position:-webkit-sticky;position:sticky;bottom:0;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:#fffdf7;border-top:1px solid #d9dccd}#gor{display:block;width:100%;max-width:644px;margin:auto;min-height:56px;border-radius:14px;background:#c42a27;color:#fff;font-size:21px}#gow1{padding-bottom:20px}.gba #gow{background:#e4f1e4;color:#17402f}
@@ -2565,7 +2565,7 @@ var _a, _b;
   };
   const gotowy = () => {
     const A = lay(S.items), r = przep(), sun = sunset();
-    return { r, n: r ? r.n[I()] : L().h1(C.gdzie[I()]), data: day().toLocaleDateString(S.lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), od: hm(mn(S.from)), koniec: hm(A.end), start: M[S.start].n[I()], pw: Math.round(A.w), pj: A.j, mapa: '<svg viewBox="'.concat($("map").getAttribute("viewBox"), '" role="img" aria-label="').concat(I() ? "Route map" : "Mapa trasy", '">').concat($("map").innerHTML, "</svg>"), s: A.r.map((o) => {
+    return { czas: du(Math.round((A.end - mn(S.from)) / 5) * 5), jak: S.jak, r, n: r ? r.n[I()] : L().h1(C.gdzie[I()]), data: day().toLocaleDateString(S.lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), od: hm(mn(S.from)), koniec: hm(A.end), start: M[S.start].n[I()], pw: Math.round(A.w), pj: A.j, mapa: '<svg viewBox="'.concat($("map").getAttribute("viewBox"), '" role="img" aria-label="').concat(I() ? "Route map" : "Mapa trasy", '">').concat($("map").innerHTML, "</svg>"), s: A.r.map((o) => {
       const q = M[o.x.id], k = krok(o.x.id);
       return { o: hm(o.s), e: hm(o.e), ile: du(o.x.d), w: Math.round(o.w), j: o.j, n: nm(o.x), k: q ? q.k : "x", d: q ? q.d[I()] : "", z: k ? k[3][I()] : "", t: q && q.t || "", u: warn(o, sun).concat(r && r.dn && r.dn[0] === o.x.id && !r.dn[1].includes(day().getDay()) ? [L().dnz] : []) };
     }) };
@@ -3009,8 +3009,8 @@ var _a, _b;
 </script>
 <script>{
   const $ = (i2) => document.getElementById(i2), P = window.PNW, T = [
-    { b: "Pokaż gotowy plan", h: "Gotowy plan", w: "Wyślij plan", d: "Drukuj", z: "Zmień coś w planie", a: "Zaczynamy przygodę", st: "Start", ko: "Powrót", g: ["Miejsce", "Ruch", "Kuchnia"], za: "Zadanie:", uw: "Sprawdź przed wyjazdem", tel: "Tel.", ok: "Skopiowane. Wklej w wiadomości.", nie: "Nie udało się skopiować. Zrób zrzut ekranu.", nk: "Tej trasy nikt od nas jeszcze nie przejechał. Godziny są przybliżone.", dr: { p: "pieszo", a: "autem", r: "rowerem", t: "autobusem albo tramwajem" }, st2: (n) => n + (n === 1 ? " przystanek" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? " przystanki" : " przystanków") },
-    { b: "Show the final plan", h: "Final plan", w: "Send the plan", d: "Print", z: "Change something", a: "Start the adventure", st: "Start", ko: "Back", g: ["Place", "Movement", "Food"], za: "Task:", uw: "Check before you go", tel: "Tel.", ok: "Copied. Paste it into a message.", nie: "Could not copy. Take a screenshot instead.", nk: "None of us has travelled this route yet. The times are approximate.", dr: { p: "on foot", a: "by car", r: "by bike", t: "by bus or tram" }, st2: (n) => n + (n === 1 ? " stop" : " stops") }
+    { cz: "Czas", sk: "Składniki", jk: "Ruszacie", b: "Pokaż gotowy plan", h: "Gotowy plan", w: "Wyślij plan", d: "Drukuj", z: "Zmień coś w planie", a: "Zaczynamy przygodę", st: "Start", ko: "Powrót", g: ["Miejsce", "Ruch", "Kuchnia"], za: "Zadanie:", uw: "Sprawdź przed wyjazdem", tel: "Tel.", ok: "Skopiowane. Wklej w wiadomości.", nie: "Nie udało się skopiować. Zrób zrzut ekranu.", nk: "Tej trasy nikt od nas jeszcze nie przejechał. Godziny są przybliżone.", dr: { p: "pieszo", a: "autem", r: "rowerem", t: "autobusem albo tramwajem" }, st2: (n) => n + (n === 1 ? " przystanek" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? " przystanki" : " przystanków") },
+    { cz: "Time", sk: "Ingredients", jk: "Getting there", b: "Show the final plan", h: "Final plan", w: "Send the plan", d: "Print", z: "Change something", a: "Start the adventure", st: "Start", ko: "Back", g: ["Place", "Movement", "Food"], za: "Task:", uw: "Check before you go", tel: "Tel.", ok: "Copied. Paste it into a message.", nie: "Could not copy. Take a screenshot instead.", nk: "None of us has travelled this route yet. The times are approximate.", dr: { p: "on foot", a: "by car", r: "by bike", t: "by bus or tram" }, st2: (n) => n + (n === 1 ? " stop" : " stops") }
   ];
   const i = () => +(P.S().lang === "en"), t = () => T[i()], e = P.esc, big = (s) => s[0].toUpperCase() + s.slice(1);
   let wr = null;
@@ -3024,7 +3024,7 @@ var _a, _b;
   };
   const rys = () => {
     const g = P.gotowy(), l = t(), n = i(), r = g.r;
-    $("gob").innerHTML = '<p class="gl">'.concat(l.h, '</p><h2 id="goh">').concat(e(g.n), '</h2><p class="gd">').concat(e(big(g.data)), "<br><b>").concat(g.od, "–").concat(g.koniec, "</b>, ").concat(l.st2(g.s.length), "</p>\n").concat(r ? '<ul class="gt">'.concat(r.t.map((x, k) => '<li class="g'.concat(k, '"><b>').concat(l.g[k], "</b>").concat(e(x[n]), "</li>")).join(""), "</ul>") : "", '\n<div class="gm">').concat(g.mapa, '</div>\n<ol class="gs"><li class="gk"><time>').concat(g.od, "</time><div><b>").concat(l.st, ": ").concat(e(g.start), "</b></div></li>").concat(g.s.map((s, k) => '<li class="gj">'.concat(s.w, " min ").concat(l.dr[s.j], "</li><li><time>").concat(s.o, '</time><div><b><span class="gn ').concat(s.k, '">').concat(k + 1, "</span>").concat(e(s.n), "</b><p>").concat(s.ile, ", ").concat(n ? "until" : "do", " ").concat(s.e, "</p>").concat(s.d ? "<p>".concat(e(s.d), "</p>") : "").concat(s.z ? '<p class="gz"><b>'.concat(l.za, "</b> ").concat(e(s.z), "</p>") : "").concat(s.u.length ? '<p class="gu">'.concat(e(big(s.u.join(", "))), "</p>") : "").concat(s.t ? "<p>".concat(l.tel, ' <a href="tel:').concat(e(s.t.replace(/[^+\d]/g, "")), '">').concat(e(s.t), "</a></p>") : "", "</div></li>")).join(""), '<li class="gj">').concat(g.pw, " min ").concat(l.dr[g.pj], '</li><li class="gk"><time>').concat(g.koniec, "</time><div><b>").concat(l.ko, ": ").concat(e(g.start), '</b></div></li></ol>\n<div id="gpl"></div>').concat(r ? "<h3>".concat(l.uw, '</h3><ul class="gc">').concat(r.u.map((u) => "<li>".concat(e(u[n]), "</li>")).join(""), '</ul><p class="gx">').concat(l.nk, "</p>") : "", '<p class="gx">© OpenStreetMap contributors</p>');
+    $("gob").innerHTML = '<p class="gl">'.concat(l.h, '</p><h2 id="goh">').concat(e(g.n), '</h2><dl class="gcz"><div><dt>').concat(l.cz, "</dt><dd>").concat(g.czas, "</dd></div><div><dt>").concat(l.sk, "</dt><dd>").concat(g.s.length, "</dd></div><div><dt>").concat(l.jk, "</dt><dd>").concat({ auto: l.dr.a, rower: l.dr.r, pieszo: l.dr.p, bus: l.dr.t }[g.jak], '</dd></div></dl><p class="gd">').concat(e(big(g.data)), "<br><b>").concat(g.od, "–").concat(g.koniec, "</b></p>\n").concat(r ? '<ul class="gt">'.concat(r.t.map((x, k) => '<li class="g'.concat(k, '"><b>').concat(l.g[k], "</b>").concat(e(x[n]), "</li>")).join(""), "</ul>") : "", '\n<div class="gm">').concat(g.mapa, '</div>\n<ol class="gs"><li class="gk"><time>').concat(g.od, "</time><div><b>").concat(l.st, ": ").concat(e(g.start), "</b></div></li>").concat(g.s.map((s, k) => '<li class="gj">'.concat(s.w, " min ").concat(l.dr[s.j], "</li><li><time>").concat(s.o, '</time><div><b><span class="gn ').concat(s.k, '">').concat(k + 1, "</span>").concat(e(s.n), "</b><p>").concat(s.ile, ", ").concat(n ? "until" : "do", " ").concat(s.e, "</p>").concat(s.d ? "<p>".concat(e(s.d), "</p>") : "").concat(s.z ? '<p class="gz"><b>'.concat(l.za, "</b> ").concat(e(s.z), "</p>") : "").concat(s.u.length ? '<p class="gu">'.concat(e(big(s.u.join(", "))), "</p>") : "").concat(s.t ? "<p>".concat(l.tel, ' <a href="tel:').concat(e(s.t.replace(/[^+\d]/g, "")), '">').concat(e(s.t), "</a></p>") : "", "</div></li>")).join(""), '<li class="gj">').concat(g.pw, " min ").concat(l.dr[g.pj], '</li><li class="gk"><time>').concat(g.koniec, "</time><div><b>").concat(l.ko, ": ").concat(e(g.start), '</b></div></li></ol>\n<div id="gpl"></div>').concat(r ? "<h3>".concat(l.uw, '</h3><ul class="gc">').concat(r.u.map((u) => "<li>".concat(e(u[n]), "</li>")).join(""), '</ul><p class="gx">').concat(l.nk, "</p>") : "", '<p class="gx">© OpenStreetMap contributors</p>');
     plec();
     $("gow").textContent = l.w;
     $("god").textContent = l.d;
@@ -3052,7 +3052,7 @@ var _a, _b;
   };
   const tekst = () => {
     const g = P.gotowy(), l = t(), n = i(), r = g.r;
-    return "".concat(g.n, "\n").concat(big(g.data), ", ").concat(g.od, "–").concat(g.koniec, "\n\n") + g.s.map((s, k) => "".concat(s.o, " ").concat(s.n, " (").concat(s.ile, ")").concat(s.z ? "\n   ".concat(l.za, " ").concat(s.z) : "")).join("\n") + "\n".concat(g.koniec, " ").concat(l.ko, "\n\n").concat(POGODA.tekst(P.migawka())) + (r ? "\n\n".concat(r.t.map((x, k) => "".concat(l.g[k], ": ").concat(x[n])).join("\n"), "\n\n").concat(l.uw, ":\n").concat(r.u.map((u) => "- " + u[n]).join("\n")) : "") + "\n\n".concat(n ? "Recipe for Adventure" : "Przepis na wyprawę", ": https://przepisnawyprawe.github.io/przepisnawyprawe/");
+    return "".concat(g.n, "\n").concat(big(g.data), ", ").concat(g.od, "–").concat(g.koniec, " (").concat(g.czas, ")\n\n") + g.s.map((s, k) => "".concat(s.o, " ").concat(s.n, " (").concat(s.ile, ")").concat(s.z ? "\n   ".concat(l.za, " ").concat(s.z) : "")).join("\n") + "\n".concat(g.koniec, " ").concat(l.ko, "\n\n").concat(POGODA.tekst(P.migawka())) + (r ? "\n\n".concat(r.t.map((x, k) => "".concat(l.g[k], ": ").concat(x[n])).join("\n"), "\n\n").concat(l.uw, ":\n").concat(r.u.map((u) => "- " + u[n]).join("\n")) : "") + "\n\n".concat(n ? "Recipe for Adventure" : "Przepis na wyprawę", ": https://przepisnawyprawe.github.io/przepisnawyprawe/");
   };
   const kop = (x) => {
     const z = () => {
@@ -3128,8 +3128,8 @@ var _a, _b;
       tyt: "Wyprawa",
       zwin: "Zwiń",
       wroc: (n) => "Wróć do wyprawy: " + n,
-      gar: (a, b) => "".concat(a, " z ").concat(b, " ").concat(b === 1 ? "składnika" : "składników", " w garnku"),
-      pusty: "Garnek czeka na pierwszy składnik",
+      gar: (a, b) => "".concat(a, " z ").concat(b, " ").concat(b === 1 ? "składnika" : "składników", " w garze przygody"),
+      pusty: "Gar przygody czeka na pierwszy składnik",
       dr: { p: "pieszo", a: "autem", r: "rowerem", t: "autobusem albo tramwajem" },
       wdr: "W drodze",
       tu: "Jesteście tutaj",
@@ -3145,7 +3145,7 @@ var _a, _b;
       zamk: (x) => "Uwaga, zamykają o ".concat(x, "."),
       zad: "Zadanie",
       his: "Historia tego miejsca",
-      zro: "Zrobione, do garnka!",
+      zro: "Zrobione, do gara!",
       pom: "Pomiń ten przystanek",
       cof: "Cofnij",
       pot: "Potem",
@@ -3184,7 +3184,7 @@ var _a, _b;
       odp: "Pokaż odpowiedź",
       wys: "Wyślij znajomym",
       zam: "Zamknij",
-      nic: "Tym razem garnek został pusty. Przepis czeka na inny dzień.",
+      nic: "Tym razem gar został pusty. Przepis czeka na inny dzień.",
       sko: "Skopiowane. Wklej w wiadomości.",
       nie: "Nie udało się skopiować. Zrób zrzut ekranu.",
       hist: "Ugotowane wyprawy",
@@ -3197,8 +3197,8 @@ var _a, _b;
       tyt: "Trip",
       zwin: "Minimise",
       wroc: (n) => "Back to the trip: " + n,
-      gar: (a, b) => "".concat(a, " of ").concat(b, " ingredients in the pot"),
-      pusty: "The pot is waiting for its first ingredient",
+      gar: (a, b) => "".concat(a, " of ").concat(b, " ingredients in the adventure pot"),
+      pusty: "The adventure pot is waiting for its first ingredient",
       dr: { p: "on foot", a: "by car", r: "by bike", t: "by bus or tram" },
       wdr: "On the way",
       tu: "You are here",

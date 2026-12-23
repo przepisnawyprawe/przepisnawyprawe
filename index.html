@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Przepis na wyprawę</title>
 <meta name="description" content="Przepis na wyprawę: mapy okolicy, miejsca, legendy i plan dnia.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="wersja" content="6f462c4ca1"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
+<meta name="wersja" content="eca36aa997"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikony/ikona-180.png"><link rel="icon" type="image/png" href="ikony/ikona-32.png">
 <style>
 @font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(czcionki/alegreya-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -109,6 +109,7 @@ body[data-w=plan] #oko{display:none}
 .blz{display:flex;flex-wrap:wrap;margin:14px -8px 0 0}.blz button{margin:0 8px 8px 0}#obl{flex:1 1 200px}#obw[hidden]{display:none}#obt{margin:2px 0 12px}#obt:empty{margin:0}#oll small strong{color:var(--ink)}#odb{width:100%;margin-top:12px;border-style:dashed!important}#olh{margin-top:26px}#oll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px;margin-top:8px}#oll button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border-top:1px solid var(--line);border-radius:0;padding:10px 0;font-weight:500}#oll i{width:32px;height:32px;line-height:32px;border-radius:50%;color:#fff;text-align:center;font-weight:800}#oll span{line-height:1.2}#oll small{display:block;color:var(--soft);font-size:15px}#ouw{font-size:14px;color:var(--soft);padding-block:20px 32px;max-width:75ch}
 @media(min-width:900px){.kr{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
 #kop{background:var(--card)}#kop .wrap{padding-block:24px 30px}#kop p{max-width:70ch;margin-top:6px}#kst{color:var(--soft)}#km{font-weight:700}#km:empty{display:none}#kop .bar{margin-top:14px}#kop summary{min-height:44px;padding-block:10px;margin-top:8px;cursor:pointer}#kop button,#kop textarea{background:var(--bg);color:var(--ink);border:1.5px solid var(--soft)}#kop #kz{background:var(--act);color:var(--acti);border-color:var(--act)}#kop textarea,#yp{width:100%;margin-top:10px}
+.zgl{margin-top:14px;border-top:1px solid var(--line)}.zgl summary{min-height:44px;padding-block:10px;cursor:pointer;font-weight:700}.zgl p{margin-top:4px}.zgr{display:flex;flex-wrap:wrap;margin:8px -8px 0 0}.zgl .zgr button{margin:0 8px 8px 0;background:var(--bg);color:var(--ink);border:1.5px solid var(--soft)}.zgl .zgr [aria-pressed=true],.zgl .zgr .zgw{background:var(--act);color:var(--acti);border-color:var(--act)}.zgl label{display:block;margin-top:8px}.zgl textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:16px}.zgl textarea[hidden]{display:none}.zgs{font-weight:700}.zgs:empty{display:none}.zgl .zgn{color:var(--soft);font-size:15px}
 /* bardzo stare iPhone'y nie znają odstępów w flex */
 .bezgap .chips>*,.bezgap .sc>*,.bezgap .ob>*,.bezgap .bar>*,.bezgap .row>*{margin:0 8px 8px 0}.bezgap #oll i,.bezgap .zn>div{margin-right:12px}
 </style></head><body>
@@ -736,6 +737,82 @@ const SMAKI = {
   krasnystaw: { cebularz: [], pierog: [] },
   pultusk: { rejbak: [["Karczma Wielka Lipa", "Lipa, powiat pułtuski"]], zurek: [["Pod Strzechą", "Pułtusk"]] }
 };
+</script>
+<script>{
+  const ADRES = "";
+  const T = {
+    pl: { h: "Zgłoś błąd", co: "Co się nie zgadza?", r: { zamk: "Zamknięte lub nie istnieje", godz: "Złe godziny", pin: "Pinezka w złym miejscu", opis: "Błąd w opisie lub telefonie", inne: "Coś innego" }, jak: "Jak jest naprawdę?", jp: "Na przykład: czynne do 18, wejście od podwórka", wy: "Wyślij zgłoszenie", ko: "Kopiuj tekst", wyb: "Wybierz, co się nie zgadza, albo napisz.", ko2: "Skopiowane. Wklej w wiadomości.", ok: "Dziękuję! Dzięki Tobie mapa będzie lepsza.", okm: "Otwieram pocztę. Wyślij wiadomość, żeby do nas dotarła.", rec: "Zaznacz i skopiuj tekst z pola poniżej.", kom: ADRES ? "Zobaczysz całą wiadomość, zanim ją wyślesz." : "Zobaczysz całą wiadomość, zanim ją wyślesz. Wyślij ją osobie, od której masz link do apki.", t: "Zgłoszenie do apki „Przepis na wyprawę”", m: "Miejsce", c: "Co się nie zgadza", s: "Szczegóły", p: "Pinezka", d: "Data" },
+    en: { h: "Report a mistake", co: "What is wrong?", r: { zamk: "Closed or gone", godz: "Wrong hours", pin: "Pin in the wrong spot", opis: "Mistake in the text or phone number", inne: "Something else" }, jak: "What is it really like?", jp: "For example: open until 6 pm, entrance from the yard", wy: "Send report", ko: "Copy text", wyb: "Choose what is wrong or write it down.", ko2: "Copied. Paste it into a message.", ok: "Thank you! You are making the map better.", okm: "Opening your mail app. Send the message so it reaches us.", rec: "Select and copy the text from the box below.", kom: ADRES ? "You will see the whole message before you send it." : "You will see the whole message before you send it. Send it to the person who gave you the link to the app.", t: "Report for the app “Przepis na wyprawę”", m: "Place", c: "What is wrong", s: "Details", p: "Pin", d: "Date" }
+  };
+  const l = () => T[window.PNW.S().lang] || T.pl, esc = (x) => window.PNW.esc(x);
+  let M = null, szk = { id: null };
+  const html = (m) => {
+    M = m;
+    if (szk.id !== m.id) szk = { id: m.id, r: null, t: "", o: false };
+    const t = l();
+    return '<details class="zgl"'.concat(szk.o ? " open" : "", "><summary>").concat(t.h, "</summary><p>").concat(t.co, '</p><div class="zgr">').concat(Object.keys(t.r).map((i) => '<button type="button" data-zr="'.concat(i, '" aria-pressed="').concat(szk.r === i, '">').concat(t.r[i], "</button>")).join(""), "</div><label><span>").concat(t.jak, '</span><textarea class="zgt" rows="2" maxlength="600" placeholder="').concat(t.jp, '">').concat(esc(szk.t), '</textarea></label><div class="zgr"><button type="button" class="zgw" data-zw>').concat(t.wy, '</button><button type="button" data-zk>').concat(t.ko, '</button></div><p class="zgs" role="status"></p><textarea class="zgc" rows="5" readonly hidden aria-label="').concat(t.ko, '"></textarea><p class="zgn">').concat(t.kom, "</p></details>");
+  };
+  const tresc = () => {
+    const t = l(), w = document.querySelector("meta[name=wersja]");
+    return [t.t, "", "".concat(t.m, ": ").concat(M.n).concat(M.p ? ", " + M.p : ""), "".concat(t.c, ": ").concat(szk.r ? t.r[szk.r] : "-"), szk.t.trim() ? "".concat(t.s, ": ").concat(szk.t.trim()) : "", "".concat(t.p, ": ").concat(M.la.toFixed(5), ", ").concat(M.lo.toFixed(5)), "".concat(t.d, ": ").concat((/* @__PURE__ */ new Date()).toLocaleDateString(window.PNW.S().lang)).concat(w ? " (" + w.content + ")" : "")].filter((x, i) => x || i === 1).join("\n");
+  };
+  const mow = (d, x) => {
+    d.querySelector(".zgs").textContent = x;
+  };
+  const kopiuj = (d, x) => {
+    const f = () => {
+      const c = d.querySelector(".zgc");
+      c.value = x;
+      c.hidden = false;
+      c.select();
+      mow(d, l().rec);
+    };
+    try {
+      navigator.clipboard.writeText(x).then(() => mow(d, l().ko2), f);
+    } catch (e) {
+      f();
+    }
+  };
+  document.addEventListener("click", (e) => {
+    const d = e.target.closest && e.target.closest(".zgl");
+    if (!d) return;
+    const b = e.target.closest("button");
+    if (!b) return;
+    e.stopPropagation();
+    const s = b.dataset;
+    if ("zr" in s) {
+      szk.r = szk.r === s.zr ? null : s.zr;
+      d.querySelectorAll("[data-zr]").forEach((q) => q.setAttribute("aria-pressed", q.dataset.zr === szk.r));
+      mow(d, "");
+      return;
+    }
+    if (!szk.r && !szk.t.trim()) {
+      mow(d, l().wyb);
+      return;
+    }
+    const x = tresc();
+    if ("zk" in s) {
+      kopiuj(d, x);
+      return;
+    }
+    if (ADRES) {
+      mow(d, l().okm);
+      location.href = "mailto:" + ADRES + "?subject=" + encodeURIComponent(l().h + ": " + M.n) + "&body=" + encodeURIComponent(x.replace(/\n/g, "\r\n"));
+      return;
+    }
+    if (navigator.share) navigator.share({ text: x }).then(() => mow(d, l().ok), (r) => {
+      if (r.name !== "AbortError") kopiuj(d, x);
+    });
+    else kopiuj(d, x);
+  }, true);
+  document.addEventListener("input", (e) => {
+    if (e.target.classList && e.target.classList.contains("zgt")) szk.t = e.target.value;
+  });
+  document.addEventListener("toggle", (e) => {
+    if (e.target.classList && e.target.classList.contains("zgl") && e.target.isConnected) szk.o = e.target.open;
+  }, true);
+  window.ZGLOS = html;
+}
 </script>
 <script>var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
@@ -1485,7 +1562,7 @@ var _a, _b;
     }
     openId = u;
     const q = M[o.x.id], h = q && hrs(o.x.id), w = warn(o, sunset()), l = L();
-    $("db").innerHTML = '<h2 id="dt">'.concat(esc(nm(o.x)), "</h2>").concat(q ? "<p>".concat(q.d[I()], "</p>") : "").concat(w.length ? "<p><b>".concat(esc(w.join(", ")), "</b></p>") : "").concat(q && (q.k === "z" || h !== void 0) ? "<p>".concat(h === null ? l.closed : h ? l.hours(hm(h[0]), hm(h[1])) : l.unk, " (").concat(l.src, ")</p>") : "").concat((q == null ? void 0 : q.t) ? "<p>".concat(l.tel, ' <a class="lnk" href="tel:+48').concat(q.t.replace(/ /g, ""), '">').concat(q.t, "</a></p>") : "", "\n").concat(q ? '<p class="att">'.concat(q.spr ? l.ver(esc(q.spr.kto), esc(q.spr.kiedy)) : l.unv, "</p>") : "", '<div class="row"><span>').concat(l.du, '</span><button type="button" data-d="-15">−15</button><strong>').concat(du(o.x.d), '</strong><button type="button" data-d="15">+15</button></div>\n').concat((q == null ? void 0 : q.fix) ? "" : '<div class="row"><label for="st">'.concat(l.st, '</label><input type="time" id="st" step="300" value="').concat(hm(o.s), '"></div>'), "\n").concat(q && (q.food || q.alt) ? "<p>".concat(l.swap, ':</p><div class="row" style="margin-top:6px">').concat(Object.keys(M).filter((i) => (M[i].food || M[i].alt) && !S.items.some((x) => x.id === i) && hrs(i) !== null).map((i) => '<button type="button" data-sw="'.concat(i, '">').concat(M[i].n[I()], "</button>")).join(""), "</div>") : "", '\n<div class="row">').concat(q ? '<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='.concat(encodeURIComponent(q.n[0].split(":")[0] + " " + C.nazwa[0]), '">').concat(l.rev, "</a>") : "").concat(q ? '<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='.concat(geo(o.to), "&travelmode=").concat(far(o.from, o.to) ? "transit" : "walking", '">').concat(l.nav, "</a>") : "").concat((q == null ? void 0 : q.u) ? '<a class="lnk" target="_blank" rel="noopener" href="'.concat(q.u, '">').concat(q.ul[I()], "</a>") : "", "</div>").concat(q ? '<div class="row"><button type="button" data-byl aria-pressed="'.concat(!!Y.byl[yk(o.x.id)], '">').concat(Y.byl[yk(o.x.id)] ? "✓ " + l.beenon((/* @__PURE__ */ new Date(Y.byl[yk(o.x.id)] + "T12:00")).toLocaleDateString(S.lang)) : l.beenb, '</button></div><label class="nt"><span>').concat(l.note, '</span><textarea id="nt" rows="2" maxlength="500" placeholder="').concat(l.noteh, '">').concat(esc(Y.not[yk(o.x.id)] || ""), "</textarea></label>") : "", '<div class="row"><button type="button" class="del" data-rm>').concat(l.rem, "</button></div>");
+    $("db").innerHTML = '<h2 id="dt">'.concat(esc(nm(o.x)), "</h2>").concat(q ? "<p>".concat(q.d[I()], "</p>") : "").concat(w.length ? "<p><b>".concat(esc(w.join(", ")), "</b></p>") : "").concat(q && (q.k === "z" || h !== void 0) ? "<p>".concat(h === null ? l.closed : h ? l.hours(hm(h[0]), hm(h[1])) : l.unk, " (").concat(l.src, ")</p>") : "").concat((q == null ? void 0 : q.t) ? "<p>".concat(l.tel, ' <a class="lnk" href="tel:+48').concat(q.t.replace(/ /g, ""), '">').concat(q.t, "</a></p>") : "", "\n").concat(q ? '<p class="att">'.concat(q.spr ? l.ver(esc(q.spr.kto), esc(q.spr.kiedy)) : l.unv, "</p>") : "", '<div class="row"><span>').concat(l.du, '</span><button type="button" data-d="-15">−15</button><strong>').concat(du(o.x.d), '</strong><button type="button" data-d="15">+15</button></div>\n').concat((q == null ? void 0 : q.fix) ? "" : '<div class="row"><label for="st">'.concat(l.st, '</label><input type="time" id="st" step="300" value="').concat(hm(o.s), '"></div>'), "\n").concat(q && (q.food || q.alt) ? "<p>".concat(l.swap, ':</p><div class="row" style="margin-top:6px">').concat(Object.keys(M).filter((i) => (M[i].food || M[i].alt) && !S.items.some((x) => x.id === i) && hrs(i) !== null).map((i) => '<button type="button" data-sw="'.concat(i, '">').concat(M[i].n[I()], "</button>")).join(""), "</div>") : "", '\n<div class="row">').concat(q ? '<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='.concat(encodeURIComponent(q.n[0].split(":")[0] + " " + C.nazwa[0]), '">').concat(l.rev, "</a>") : "").concat(q ? '<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='.concat(geo(o.to), "&travelmode=").concat(far(o.from, o.to) ? "transit" : "walking", '">').concat(l.nav, "</a>") : "").concat((q == null ? void 0 : q.u) ? '<a class="lnk" target="_blank" rel="noopener" href="'.concat(q.u, '">').concat(q.ul[I()], "</a>") : "", "</div>").concat(q ? '<div class="row"><button type="button" data-byl aria-pressed="'.concat(!!Y.byl[yk(o.x.id)], '">').concat(Y.byl[yk(o.x.id)] ? "✓ " + l.beenon((/* @__PURE__ */ new Date(Y.byl[yk(o.x.id)] + "T12:00")).toLocaleDateString(S.lang)) : l.beenb, '</button></div><label class="nt"><span>').concat(l.note, '</span><textarea id="nt" rows="2" maxlength="500" placeholder="').concat(l.noteh, '">').concat(esc(Y.not[yk(o.x.id)] || ""), "</textarea></label>") : "").concat(q ? ((p) => window.ZGLOS({ id: yk(o.x.id), n: nm(o.x), p: C.nazwa[I()], la: +p[0], lo: +p[1] }))(geo(o.to).split(",")) : "", '<div class="row"><button type="button" class="del" data-rm>').concat(l.rem, "</button></div>");
     const g = $("dlg");
     if (!g.hasAttribute("open")) {
       if (g.showModal) g.showModal();
@@ -2583,7 +2660,7 @@ var _a, _b, _c;
     dirty = true;
     if (!m) return;
     const n = YO().not[m.id] || "";
-    c.innerHTML = '<button type="button" class="ox" data-a="x" aria-label="'.concat(l.zam, '">×</button><p class="ot" style="--c:var(--k').concat(m.k, ')">').concat(K[m.k][1 + en()], "</p><h3>").concat(esc(m.n), '</h3><p class="os">').concat(m.moje ? l.tw : esc(m.p), "</p>").concat(ja ? '<p class="os"><b>'.concat(l.stad(km(odl(ja, m))), "</b></p>") : "").concat((m.c || "").includes("n") ? '<p class="os">'.concat(l.przy, "</p>") : "").concat(m.op ? '<p class="oo">'.concat(esc(m.op[en() ? 1 : 0]), ' <a target="_blank" rel="noopener" href="').concat(esc(m.op[2]), '">').concat(l.zr, "</a></p>") : "", '<div class="ob"><button type="button" class="og" data-a="b" aria-pressed="').concat(byl(m), '">').concat(byl(m) ? l.byl2 : l.byl, '</button><a class="oa" target="_blank" rel="noopener" href="').concat(nawi(m), '">').concat(l.dr, '</a></div><label class="on"><span>').concat(l.not, '</span><textarea id="okn" rows="2" maxlength="1500" placeholder="').concat(l.notp, '">').concat(esc(n), '</textarea></label><div class="ob"><button type="button" data-a="n">').concat(l.zap, "</button>").concat(m.moje ? '<button type="button" data-a="u">'.concat(potw ? l.us2 : l.us, "</button>") : "", "</div>");
+    c.innerHTML = '<button type="button" class="ox" data-a="x" aria-label="'.concat(l.zam, '">×</button><p class="ot" style="--c:var(--k').concat(m.k, ')">').concat(K[m.k][1 + en()], "</p><h3>").concat(esc(m.n), '</h3><p class="os">').concat(m.moje ? l.tw : esc(m.p), "</p>").concat(ja ? '<p class="os"><b>'.concat(l.stad(km(odl(ja, m))), "</b></p>") : "").concat((m.c || "").includes("n") ? '<p class="os">'.concat(l.przy, "</p>") : "").concat(m.op ? '<p class="oo">'.concat(esc(m.op[en() ? 1 : 0]), ' <a target="_blank" rel="noopener" href="').concat(esc(m.op[2]), '">').concat(l.zr, "</a></p>") : "", '<div class="ob"><button type="button" class="og" data-a="b" aria-pressed="').concat(byl(m), '">').concat(byl(m) ? l.byl2 : l.byl, '</button><a class="oa" target="_blank" rel="noopener" href="').concat(nawi(m), '">').concat(l.dr, '</a></div><label class="on"><span>').concat(l.not, '</span><textarea id="okn" rows="2" maxlength="1500" placeholder="').concat(l.notp, '">').concat(esc(n), '</textarea></label><div class="ob"><button type="button" data-a="n">').concat(l.zap, "</button>").concat(m.moje ? '<button type="button" data-a="u">'.concat(potw ? l.us2 : l.us, "</button>") : "", "</div>").concat(m.moje ? "" : window.ZGLOS({ id: m.id, n: m.n, p: m.p, la: m.la, lo: m.lo }));
   }, form2 = function() {
     var _a2;
     const l = t(), f = $("od");

@@ -2,7 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Przepis na wyprawę</title>
 <meta name="description" content="Przepis na wyprawę: mapy okolicy, miejsca, legendy i plan dnia.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="wersja" content="e9dda75b7b"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
+<meta name="wersja" content="4b0d0869fa"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikony/ikona-180.png"><link rel="icon" type="image/png" href="ikony/ikona-32.png">
 <style>
 @font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(czcionki/alegreya-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -111,6 +111,7 @@ body[data-w=plan] #oko{display:none}
 #kop{background:var(--card)}#kop .wrap{padding-block:24px 30px}#kop p{max-width:70ch;margin-top:6px}#kst{color:var(--soft)}#km{font-weight:700}#km:empty{display:none}#kop .bar{margin-top:14px}#kop summary{min-height:44px;padding-block:10px;margin-top:8px;cursor:pointer}#kop button,#kop textarea{background:var(--bg);color:var(--ink);border:1.5px solid var(--soft)}#kop #kz{background:var(--act);color:var(--acti);border-color:var(--act)}#kop textarea,#yp{width:100%;margin-top:10px}
 #nen{display:block;color:#fff;margin-top:4px;font-size:16px;font-weight:700}#nen[hidden]{display:none}
 #nam{width:100%;margin-top:10px}#nam[hidden],#opd[hidden]{display:none}#opd{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--card)}#opd p{font-weight:700}#opd button{width:100%;margin-top:10px;background:var(--act);color:var(--acti)}#ok .op{display:block;width:100%;margin-top:12px;background:var(--act);color:var(--acti)}#ok .op.jest{background:none;color:inherit;border:1.5px solid var(--soft)}
+#skad{background:#17402f;color:#fff}#skad .wrap{padding-block:28px 32px}#skad p{margin-top:10px;max-width:56ch;font-size:20px;line-height:1.45}
 .chips .wie{background:none;border:1.5px dashed currentColor}
 .zgl{margin-top:14px;border-top:1px solid var(--line)}.zgl summary{min-height:44px;padding-block:10px;cursor:pointer;font-weight:700}.zgl p{margin-top:4px}.zgr{display:flex;flex-wrap:wrap;margin:8px -8px 0 0}.zgl .zgr button{margin:0 8px 8px 0;background:var(--bg);color:var(--ink);border:1.5px solid var(--soft)}.zgl .zgr [aria-pressed=true],.zgl .zgr .zgw{background:var(--act);color:var(--acti);border-color:var(--act)}.zgl label{display:block;margin-top:8px}.zgl textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:16px}.zgl textarea[hidden]{display:none}.zgs{font-weight:700}.zgs:empty{display:none}.zgl .zgn{color:var(--soft);font-size:15px}
 /* bardzo stare iPhone'y nie znają odstępów w flex */
@@ -154,6 +155,7 @@ body[data-w=plan] #oko{display:none}
 <input id="q" type="search" data-p="find" placeholder="Szukaj miejsca" aria-label="Szukaj miejsca"><div id="list"></div>
 <form id="own"><label><span data-t="own">Własny klocek</span><input id="on" maxlength="60" required></label><label><span data-t="min">Minut</span><input id="om" type="number" min="15" max="480" step="5" value="60" required></label><button data-t="put">Dodaj</button></form>
 </div></section>
+<section id="skad"><div class="wrap"><h2 data-t="skh"></h2><p data-t="sk1"></p><p data-t="sk2"></p></div></section>
 <section id="ins"><div class="wrap"><h2 id="ih"></h2><p id="is" role="status"></p><div class="bar"><button id="ii" type="button" hidden></button><button id="iw" type="button" hidden></button></div><p id="it"></p></div></section>
 <div id="nw" role="status" hidden><b id="nwt"></b><button id="nwb" type="button"></button></div>
 <section id="kop"><div class="wrap"><h2 data-t="kh"></h2><p data-t="ks"></p><p id="kst"></p><div class="bar"><button id="kz" type="button" data-t="kz"></button><button id="kw" type="button" data-t="kw"></button></div><input id="kf" type="file" accept=".txt,text/plain" hidden><p id="km" role="status"></p><details><summary data-t="kt"></summary><div class="bar"><button id="yback" type="button" data-t="yback"></button><button id="yrest" type="button" data-t="yrest"></button></div><textarea id="yt" rows="4" hidden aria-label="Kopia / Backup"></textarea></details></div></section>
@@ -1059,6 +1061,9 @@ var _a, _b;
       h1: (x) => "Dzień " + x,
       okq: "Jaki przepis wybierasz?",
       okw: "Więcej przepisów",
+      skh: "Skąd ten pomysł",
+      sk1: "Ta aplikacja powstała z potrzeby. Często jeżdżę w miejsca, do których nikomu nie jest po drodze.",
+      sk2: "Brakowało mi dobrego przewodnika, który oszczędzi mi czas. Więc go robię.",
       posez: "prawdopodobnie poza sezonem",
       nam: "Zobacz na mapie okolicy",
       nmp: "Pokaż na mapie",
@@ -1172,6 +1177,9 @@ var _a, _b;
       h1: (x) => "A day " + x,
       okq: "Which recipe will you pick?",
       okw: "More recipes",
+      skh: "Where the idea came from",
+      sk1: "This app came from a real need. I often travel to places that are not on anyone’s way.",
+      sk2: "I couldn’t find a good guide that would save me time. So I’m making one.",
       posez: "probably out of season",
       nam: "See it on the area map",
       nmp: "Show on the map",

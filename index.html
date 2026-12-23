@@ -2,8 +2,19 @@
 <html lang="pl"><head><meta charset="utf-8"><title>Przepis na wyprawę</title>
 <meta name="description" content="Przepis na wyprawę: mapy okolicy, miejsca, legendy i plan dnia.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<meta name="wersja" content="6f462c4ca1"><meta name="theme-color" content="#17402f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wyprawa">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikony/ikona-180.png"><link rel="icon" type="image/png" href="ikony/ikona-32.png">
 <style>
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(czcionki/alegreya-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(czcionki/alegreya-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(czcionki/alegreya-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(czcionki/alegreya-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(czcionki/alegreya-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url(czcionki/alegreya-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url(czcionki/alegreya-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url(czcionki/alegreya-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+#ins .wrap{padding-block:24px}#ins p{max-width:70ch;margin-top:6px}#ins .bar{margin-top:12px}#ins [hidden]{display:none}#it{color:var(--soft)}#nw{position:fixed;left:10px;right:10px;bottom:10px;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 16px;border-radius:14px;background:#17402f;color:#fff;box-shadow:0 4px 18px #0006}#nw[hidden]{display:none}#nw button{background:#fff;color:#17402f;margin-left:12px}
+
 :root{color-scheme:light;--bg:#fffdf7;--ink:#17402f;--soft:#4b675a;--line:#d9dccd;--card:#f7f1e3;--night:#e3e6ee;--g:#17402f;--y:#fff;--red:#c42a27;--blue:#1f5fa8;--blk:#1e1e1e;--trail:#2e9148}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1f19;--ink:#f3ecdc;--soft:#b4c6bb;--line:#2b4438;--card:#18302680;--night:#0a1420;--red:#c73a36;--blue:#2b6cb8;--blk:#3a3a3a;--trail:#4fb86a}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1f19;--ink:#f3ecdc;--soft:#b4c6bb;--line:#2b4438;--card:#18302680;--night:#0a1420;--red:#c73a36;--blue:#2b6cb8;--blk:#3a3a3a;--trail:#4fb86a}
@@ -139,6 +150,8 @@ body[data-w=plan] #oko{display:none}
 <input id="q" type="search" data-p="find" placeholder="Szukaj miejsca" aria-label="Szukaj miejsca"><div id="list"></div>
 <form id="own"><label><span data-t="own">Własny klocek</span><input id="on" maxlength="60" required></label><label><span data-t="min">Minut</span><input id="om" type="number" min="15" max="480" step="5" value="60" required></label><button data-t="put">Dodaj</button></form>
 </div></section>
+<section id="ins"><div class="wrap"><h2 id="ih"></h2><p id="is" role="status"></p><div class="bar"><button id="ii" type="button" hidden></button><button id="iw" type="button" hidden></button></div><p id="it"></p></div></section>
+<div id="nw" role="status" hidden><b id="nwt"></b><button id="nwb" type="button"></button></div>
 <section id="kop"><div class="wrap"><h2 data-t="kh"></h2><p data-t="ks"></p><p id="kst"></p><div class="bar"><button id="kz" type="button" data-t="kz"></button><button id="kw" type="button" data-t="kw"></button></div><input id="kf" type="file" accept=".txt,text/plain" hidden><p id="km" role="status"></p><details><summary data-t="kt"></summary><div class="bar"><button id="yback" type="button" data-t="yback"></button><button id="yrest" type="button" data-t="yrest"></button></div><textarea id="yt" rows="4" hidden aria-label="Kopia / Backup"></textarea></details></div></section>
 <footer><div class="wrap"><p data-t="n1"></p><p id="cu"></p><p data-t="n2"></p></div></footer>
 <div id="adv" role="dialog" aria-modal="true" aria-label="Przygoda" hidden><div id="ab"></div></div>
@@ -3039,4 +3052,170 @@ var _a, _b, _c;
   requestAnimationFrame(petla);
 }
 </script>
-</body></html>
+<script>{
+  const $ = (i) => document.getElementById(i), MAPY = { "swidnicki": "48ea60863c", "leczynski": "1a43107f78", "krasnostawski": "1e7c84d552", "lublin": "9213b9a261", "lubelski": "9b4f698ac6" }, ios = /iPhone|iPad|iPod/.test(navigator.userAgent), ikona = navigator.standalone === true || matchMedia("(display-mode:standalone)").matches;
+  const T = {
+    pl: {
+      h: "Weź apkę ze sobą",
+      kl: "Dodaj ikonę na telefon",
+      ios: "Żeby mieć ikonę: w Safari stuknij Udostępnij (kwadrat ze strzałką w górę), a potem „Do ekranu początkowego”. Jeśli nie widzisz tego przycisku, poszukaj go pod trzema kropkami.",
+      inne: "Żeby mieć ikonę: otwórz menu przeglądarki i wybierz „Dodaj do ekranu głównego” albo „Zainstaluj”.",
+      dane: "Po dodaniu otwórz ikonę raz z internetem. Ikona może nie widzieć tego, co tu zaznaczysz. Wtedy zapisz kopię poniżej i wczytaj ją w ikonie.",
+      nie: "Ta przeglądarka nie potrafi działać bez internetu.",
+      start: "Przygotowuję apkę do działania bez internetu...",
+      ile: (a2, b) => "Pobieram mapy na wyprawę: ".concat(a2, " z ").concat(b, "."),
+      ok: "Gotowe. Mapy, miejsca i plan dnia działają bez internetu. Prowadzenie do celu i strony ze źródłami potrzebują sieci.",
+      brak: "Nie udało się pobrać wszystkiego. Spróbuję ponownie, gdy otworzysz apkę z internetem.",
+      osz: "Masz włączone oszczędzanie danych, więc mapa pobiera się dopiero, gdy ją otworzysz.",
+      wsz: "Pobierz wszystkie mapy (około 5 MB)",
+      nowa: "Jest nowa wersja apki.",
+      od: "Odśwież"
+    },
+    en: {
+      h: "Take the app with you",
+      kl: "Add the icon to your phone",
+      ios: "To get an icon: in Safari tap Share (the square with an arrow pointing up), then “Add to Home Screen”. If you cannot see that button, look under the three dots.",
+      inne: "To get an icon: open the browser menu and choose “Add to Home screen” or “Install”.",
+      dane: "After adding it, open the icon once while online. The icon may not see what you mark here. If so, save a backup below and load it in the icon.",
+      nie: "This browser cannot work offline.",
+      start: "Getting the app ready to work offline...",
+      ile: (a2, b) => "Downloading maps for your trip: ".concat(a2, " of ").concat(b, "."),
+      ok: "Ready. Maps, places and the day plan work offline. Directions and source pages need a connection.",
+      brak: "Could not download everything. I will try again when you open the app online.",
+      osz: "Data saver is on, so each map downloads only when you open it.",
+      wsz: "Download all maps (about 5 MB)",
+      nowa: "There is a new version of the app.",
+      od: "Refresh"
+    }
+  };
+  let st = "start", a = 0, zach = null, nowy = null, klik = false, trwa = false;
+  const N = Object.keys(MAPY), t = () => T[window.PNW.S().lang] || T.pl;
+  const rys = () => {
+    const l = t();
+    $("ih").textContent = l.h;
+    $("is").textContent = st === "ile" ? l.ile(a, N.length) : l[st];
+    $("iw").hidden = st !== "osz";
+    $("iw").textContent = l.wsz;
+    $("ii").hidden = ikona || !zach;
+    $("ii").textContent = l.kl;
+    $("it").hidden = ikona;
+    $("it").textContent = (zach ? "" : (ios ? l.ios : l.inne) + " ") + (ios ? l.dane : "");
+    $("nw").hidden = !nowy;
+    $("nwt").textContent = l.nowa;
+    $("nwb").textContent = l.od;
+  };
+  const pobierz = async () => {
+    if (trwa) return;
+    trwa = true;
+    try {
+      const c = await caches.open("pnw-mapy"), mam = async (n) => !!await c.match(new URL("mapy/" + n + ".jpg?w=" + MAPY[n], location.href).href);
+      a = 0;
+      const br = [];
+      for (const n of N) await mam(n) ? a++ : br.push(n);
+      for (const n of br) {
+        st = "ile";
+        rys();
+        const r = await fetch("mapy/" + n + ".jpg?w=" + MAPY[n]);
+        if (!r.ok) throw 0;
+        await r.blob();
+        a++;
+      }
+      for (let i = 0; i < 20; i++) {
+        let z = 0;
+        for (const n of N) if (await mam(n)) z++;
+        if (z === N.length) {
+          st = "ok";
+          break;
+        }
+        st = "brak";
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    } catch (e) {
+      st = "brak";
+    }
+    trwa = false;
+    rys();
+  };
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    zach = e;
+    rys();
+  });
+  addEventListener("appinstalled", () => {
+    zach = null;
+    rys();
+  });
+  $("ii").onclick = () => {
+    const z = zach;
+    zach = null;
+    if (z) z.prompt();
+    rys();
+  };
+  $("iw").onclick = pobierz;
+  $("lang").addEventListener("click", () => setTimeout(rys));
+  $("nwb").onclick = () => {
+    klik = true;
+    if (nowy) nowy.postMessage("nowa");
+    setTimeout(() => location.reload(), 4e3);
+  };
+  const sw = navigator.serviceWorker, moze = sw && window.caches && (location.protocol === "https:" || location.hostname === "localhost");
+  if (!moze) st = "nie";
+  else {
+    sw.addEventListener("controllerchange", () => {
+      if (klik) location.reload();
+    });
+    const start = async () => {
+      try {
+        const r = await sw.register("sw.js"), czeka = (w) => {
+          if (w && sw.controller) {
+            nowy = w;
+            rys();
+          }
+        };
+        czeka(r.waiting);
+        r.addEventListener("updatefound", () => {
+          const w = r.installing;
+          w.addEventListener("statechange", () => {
+            if (w.state === "installed") czeka(w);
+            if (w.state === "redundant" && !sw.controller) {
+              st = "brak";
+              rys();
+            }
+          });
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) {
+            r.update().catch(() => {
+            });
+            if (st === "brak") pobierz();
+          }
+        });
+        addEventListener("online", () => {
+          if (st === "brak") pobierz();
+        });
+        await sw.ready;
+        if (!sw.controller) await new Promise((k) => {
+          sw.addEventListener("controllerchange", k, { once: true });
+          setTimeout(k, 3e3);
+        });
+        const o = navigator.connection && navigator.connection.saveData;
+        if (o) {
+          const c = await caches.open("pnw-mapy");
+          if ((await c.keys()).length < N.length) {
+            st = "osz";
+            rys();
+            return;
+          }
+        }
+        pobierz();
+      } catch (e) {
+        st = "brak";
+        rys();
+      }
+    };
+    if (document.readyState === "complete") start();
+    else addEventListener("load", start);
+  }
+  rys();
+}
+</script></body></html>

@@ -1,4 +1,4 @@
-const W = "eca36aa997", PLIKI = ["manifest.webmanifest", "czcionki/alegreya-400-latin-ext.woff2", "czcionki/alegreya-400-latin.woff2", "czcionki/alegreya-500-latin-ext.woff2", "czcionki/alegreya-500-latin.woff2", "czcionki/alegreya-700-latin-ext.woff2", "czcionki/alegreya-700-latin.woff2", "czcionki/alegreya-800-latin-ext.woff2", "czcionki/alegreya-800-latin.woff2", "ikony/ikona-180.png", "ikony/ikona-192.png", "ikony/ikona-32.png", "ikony/ikona-512.png", "ikony/ikona-maska-512.png"], MAPY = { "swidnicki": "48ea60863c", "leczynski": "1a43107f78", "krasnostawski": "1e7c84d552", "lublin": "9213b9a261", "lubelski": "9b4f698ac6" }, C = "pnw-strona-" + W, CM = "pnw-mapy";
+const W = "1d9d429f42", PLIKI = ["manifest.webmanifest", "czcionki/alegreya-400-latin-ext.woff2", "czcionki/alegreya-400-latin.woff2", "czcionki/alegreya-500-latin-ext.woff2", "czcionki/alegreya-500-latin.woff2", "czcionki/alegreya-700-latin-ext.woff2", "czcionki/alegreya-700-latin.woff2", "czcionki/alegreya-800-latin-ext.woff2", "czcionki/alegreya-800-latin.woff2", "ikony/ikona-180.png", "ikony/ikona-192.png", "ikony/ikona-32.png", "ikony/ikona-512.png", "ikony/ikona-maska-512.png"], MAPY = { "swidnicki": "dd7083952e", "leczynski": "5c27b2b1d3", "krasnostawski": "5e1a50a138", "lublin": "6e5f0d7a8f", "lubelski": "8129fda6a8" }, C = "pnw-strona-" + W, CM = "pnw-mapy", CK = "pnw-kafle-bf59c89f4e";
 self.addEventListener("install", (e) => e.waitUntil((async () => {
   const c = await caches.open(C);
   const r = await fetch("./?w=" + W, { cache: "reload" });
@@ -12,7 +12,7 @@ self.addEventListener("install", (e) => e.waitUntil((async () => {
   }));
 })()));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
-  for (const n of await caches.keys()) if (n.startsWith("pnw-strona-") && n !== C) await caches.delete(n);
+  for (const n of await caches.keys()) if (n.startsWith("pnw-strona-") && n !== C || n.startsWith("pnw-kafle-") && n !== CK) await caches.delete(n);
   const c = await caches.open(CM), ok = Object.keys(MAPY).map(klucz);
   for (const q of await c.keys()) if (!ok.includes(q.url)) await c.delete(q);
   await self.clients.claim();
@@ -36,6 +36,17 @@ self.addEventListener("fetch", (e) => {
       if (r) return r;
       const n = await fetch(k);
       if (n.ok) e.waitUntil(c.put(k, n.clone()).catch(() => {
+      }));
+      return n;
+    })());
+    return;
+  }
+  if (/^mapy\/d\/\w+\/\d+-\d+\.png$/.test(p.slice(s.length))) {
+    e.respondWith((async () => {
+      const c = await caches.open(CK), r = await c.match(p);
+      if (r) return r;
+      const n = await fetch(e.request);
+      if (n.ok) e.waitUntil(c.put(p, n.clone()).catch(() => {
       }));
       return n;
     })());

@@ -1,4 +1,4 @@
-window.onerror=function(m,u,l){var b=document.getElementById('blad');b.hidden=false;b.textContent='Coś się zacięło. Zrób zrzut tego napisu: '+m+' ('+l+')'};
+window.onerror=function(m,u,l){if(String(m).indexOf('ResizeObserver')===0)return;var b=document.getElementById('blad');b.hidden=false;b.textContent='Coś się zacięło. Zrób zrzut tego napisu: '+m+' ('+l+')'};
 ;(function(){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';d.innerHTML='<i></i><i></i>';document.body.appendChild(d);if(d.scrollHeight!==1)document.documentElement.className+=' bezgap';document.body.removeChild(d)})()
 ;const MIASTA={};
 ;MIASTA.swidnik = {

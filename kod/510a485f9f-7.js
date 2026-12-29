@@ -6953,7 +6953,7 @@ window.MUZYKA = {
       if (x) x.focus({ preventScroll: true });
     }, 60);
   };
-  const NAK = [["gdz", "#gdx"], ["big", "#bigx"], ["ksi", "#ksz"], ["plm", "#plz"], ["fov", "button"], ["adv", "[data-x]"], ["wyp", "[data-w=zwin],[data-w=zamknij]"], ["got", "#goz"], ["zmpo", "button"], ["pyd", "[data-p=x]"]], okna = () => NAK.filter((q) => {
+  const NAK = [["gdz", "#gdx"], ["big", "#bigx"], ["ksi", "#ksz"], ["plm", "#plz"], ["fov", "button"], ["adv", "[data-x]"], ["wyp", "[data-w=zwin],[data-w=zamknij]"], ["dlg", "#x"], ["got", "#goz"], ["zmpo", "button"], ["pyd", "[data-p=x]"]], okna = () => NAK.filter((q) => {
     const e = $(q[0]);
     return e && !e.hidden;
   }), gleb = () => okna().length + ($("duz") ? 1 : 0);

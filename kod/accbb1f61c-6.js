@@ -319,50 +319,70 @@ var _a, _b;
   const WHO = [
     ["fam", "Z dziećmi", "With children", [1, 1, 0.6], [
       ["zwykly", "Zwykły dzień", "Ordinary day", U0("10:00", "17:30", "kid", "13:00", ["tech", "green", "kids", "water", "lunch", "ice"])],
+      ["urodziny", "Urodziny dziecka", "Child’s birthday", U0("11:00", "18:00", "kid", "13:30", ["kids", "pool", "ice", "lunch"])],
       ["odw", "U bliskich", "Visiting family or friends", U0("11:00", "17:00", "kid", "13:30", ["old", "green", "kids", "water", "lunch", "ice"])],
       ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("10:00", "17:30", "kid", "13:00", ["kids", "muz", "tech", "pool", "kino", "lunch", "ice"])), { rain: true })],
-      ["urodziny", "Urodziny dziecka", "Child’s birthday", U0("11:00", "18:00", "kid", "13:30", ["kids", "pool", "ice", "lunch"])],
       ["chrzciny", "Chrzciny, rodzinny obiad", "Christening, family meal", U0("12:00", "18:00", "slow", "13:00", ["lunch", "cafe", "green", "old"], ["calm"])],
       ["aktyw", "Żeby się wybiegały", "To burn off energy", U0("10:00", "17:30", "kid", "13:00", ["sport", "kids", "green", "lunch", "ice"])],
       ["maluch", "Z wózkiem", "With a pram", U0("10:00", "15:00", "kid", "12:30", ["green", "kids", "old", "view", "lunch", "ice"], ["calm", "near"])],
       ["nastol", "Z nastolatkami", "With teenagers", U0("12:00", "20:00", "mid", "15:00", ["sport", "tech", "view", "kino", "lunch", "ice"])],
       ["popo", "Po szkole", "After school", U0("15:00", "19:00", "kid", "16:00", ["kids", "sport", "green", "old", "view", "tech", "ice"])],
-      ["darmo", "Dzień bez wydawania", "Day without spending", U0("10:00", "17:00", "kid", "13:00", ["green", "kids", "old", "water", "view"], ["free"])]
+      ["darmo", "Dzień bez wydawania", "Day without spending", U0("10:00", "17:00", "kid", "13:00", ["green", "kids", "old", "water", "view"], ["free"])],
+      ["piknik", "Piknik", "Picnic", U0("11:00", "16:00", "kid", "13:00", ["green", "water", "kids", "view", "ice"])],
+      ["odkr", "Mali odkrywcy", "Little explorers", U0("10:00", "16:30", "kid", "13:00", ["tech", "muz", "old", "lunch", "ice"])],
+      ["jedno", "Tylko z jednym dzieckiem", "Just one child and you", U0("11:00", "16:00", "kid", "13:30", ["kids", "view", "lunch", "ice"])],
+      ["dziend", "Dzień dziecka", "Children’s Day", U0("10:00", "18:00", "kid", "13:30", ["kids", "pool", "ice", "green", "lunch"])],
+      ["ferie", "Ferie i wakacje", "School holidays", U0("10:00", "18:00", "kid", "13:30", ["water", "sport", "kids", "tech", "lunch", "ice"])]
     ]],
     ["duo", "We dwoje", "Two of us", [1, 1], [
       ["zwykly", "Zwykły dzień", "Ordinary day", U0("10:00", "20:00", "mid", "13:30", ["old", "view", "green", "water", "lunch", "cafe"])],
-      ["odw", "U bliskich", "Visiting family or friends", BLISCY("11:00", "18:00", "mid")],
       ["randka", "Randka", "Date", U0("14:00", "23:00", "mid", "18:00", ["old", "view", "water", "lunch", "cafe", "kino"])],
       ["pierwsza", "Pierwsza randka", "First date", U0("16:00", "20:00", "mid", "18:00", ["view", "green", "old", "cafe"])],
+      ["druga", "Druga randka", "Second date", U0("15:00", "21:00", "mid", "18:00", ["view", "muz", "kino", "lunch", "cafe"])],
+      ["odw", "U bliskich", "Visiting family or friends", BLISCY("11:00", "18:00", "mid")],
       ["rocznica", "Rocznica", "Anniversary", U0("12:00", "22:00", "mid", "17:00", ["old", "view", "muz", "lunch", "cafe"])],
       ["aktyw", "Aktywny dzień", "Active day", U0("10:00", "19:00", "fast", "14:00", ["sport", "green", "water", "view", "lunch"])],
       ["wieczor", "Wieczór po pracy", "Evening after work", U0("17:30", "22:30", "mid", "18:30", ["view", "old", "kino", "lunch", "cafe", "pub"])],
       ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("11:00", "20:00", "mid", "14:00", ["muz", "tech", "kino", "pool", "lunch", "cafe"])), { rain: true })],
       ["zareczyny", "Zaręczyny", "Proposal", U0("14:00", "21:00", "slow", "18:00", ["view", "green", "old", "lunch"], ["calm"])],
       ["rodzic", "Z mamą lub tatą", "With mum or dad", U0("11:00", "18:00", "slow", "13:30", ["old", "green", "muz", "lunch", "cafe"], ["calm"])],
-      ["darmo", "Dzień bez wydawania", "Day without spending", U0("10:00", "18:00", "mid", "13:30", ["old", "view", "green", "temple", "water"], ["free"])]
+      ["darmo", "Dzień bez wydawania", "Day without spending", U0("10:00", "18:00", "mid", "13:30", ["old", "view", "green", "temple", "water"], ["free"])],
+      ["niesp", "Niespodzianka", "Surprise", U0("13:00", "21:00", "mid", "17:00", ["view", "water", "tech", "lunch", "cafe"])],
+      ["zachod", "Zachód słońca", "Sunset", U0("15:00", "20:00", "slow", "18:00", ["view", "green", "water", "old"]), 1],
+      ["randka0", "Randka bez wydawania", "Date without spending", U0("14:00", "20:00", "slow", "17:00", ["view", "green", "old", "water"], ["free"])],
+      ["bezdz", "Rodzice bez dzieci", "Parents’ day off", U0("12:00", "21:00", "slow", "15:00", ["old", "kino", "lunch", "cafe", "pub"], ["calm"])],
+      ["sniad", "Śniadanie i spacer", "Breakfast and a walk", U0("09:00", "13:00", "slow", "12:30", ["cafe", "green", "old", "view"])]
     ]],
     ["stud", "Studenci", "Students", [1, 1, 1, 1], [
       ["zwykly", "Zwykły dzień", "Ordinary day", U0("12:00", "22:00", "mid", "15:00", ["old", "view", "tech", "sport", "lunch", "pub"])],
+      ["wieczor", "Wieczorne wyjście", "Evening out", U0("17:00", "23:30", "mid", "18:30", ["view", "old", "kino", "lunch", "cafe", "pub"])],
       ["darmo", "Dzień bez wydawania", "Day without spending", U0("12:00", "19:00", "mid", "15:00", ["old", "view", "green", "water", "temple"], ["free"])],
       ["okno", "Okienko między zajęciami", "A gap between classes", U0("12:00", "15:00", "mid", "12:30", ["green", "old", "cafe", "lunch"], ["near"])],
-      ["wieczor", "Wieczorne wyjście", "Evening out", U0("17:00", "23:30", "mid", "18:30", ["view", "old", "kino", "lunch", "cafe", "pub"])],
       ["nowi", "Poznajemy nowe miasto", "New in town", U0("11:00", "19:00", "mid", "14:00", ["old", "view", "muz", "green", "lunch", "cafe"])],
       ["aktyw", "Aktywny dzień", "Active day", U0("11:00", "19:00", "fast", "14:30", ["sport", "green", "water", "view", "lunch"])],
       ["sesja", "Przerwa w sesji", "Break from exams", U0("15:00", "19:00", "slow", "16:30", ["green", "water", "view", "cafe"], ["calm"])],
-      ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("12:00", "21:00", "mid", "15:00", ["tech", "muz", "kino", "sport", "lunch", "cafe", "pub"])), { rain: true })]
+      ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("12:00", "21:00", "mid", "15:00", ["tech", "muz", "kino", "sport", "lunch", "cafe", "pub"])), { rain: true })],
+      ["egz", "Po egzaminie", "After the exam", U0("14:00", "22:30", "mid", "15:30", ["view", "sport", "kino", "lunch", "pub"])],
+      ["pierwt", "Pierwszy tydzień na studiach", "First week at university", U0("11:00", "20:00", "mid", "14:00", ["old", "green", "cafe", "lunch", "pub"])],
+      ["rodz", "Rodzice w odwiedzinach", "Parents visiting", U0("11:00", "18:00", "slow", "13:30", ["old", "muz", "view", "lunch", "cafe"])],
+      ["piknik", "Piknik", "Picnic", U0("12:00", "18:00", "slow", "14:30", ["green", "water", "view"])]
     ]],
     ["znaj", "Znajomi", "Friends", [1, 1, 1], [
       ["zwykly", "Zwykły dzień", "Ordinary day", U0("11:00", "22:00", "mid", "15:00", ["old", "tech", "view", "water", "lunch", "cafe", "pub"])],
-      ["odw", "Goście przyjechali", "Guests are visiting", U0("11:00", "21:00", "mid", "14:00", ["old", "view", "green", "water", "lunch", "cafe", "pub"])],
       ["urodziny", "Urodziny", "Birthday", U0("14:00", "23:00", "mid", "17:00", ["view", "kino", "lunch", "cafe", "pub"])],
+      ["odw", "Goście przyjechali", "Guests are visiting", U0("11:00", "21:00", "mid", "14:00", ["old", "view", "green", "water", "lunch", "cafe", "pub"])],
       ["kaw", "Kawalerski", "Stag party", NOC()],
       ["pan", "Panieński", "Hen party", NOC()],
       ["aktyw", "Aktywny dzień", "Active day", U0("10:00", "20:00", "fast", "15:00", ["sport", "water", "green", "view", "lunch", "pub"])],
       ["lata", "Spotkanie po latach", "Reunion after years", U0("14:00", "22:30", "slow", "16:00", ["old", "view", "lunch", "cafe", "pub"])],
       ["wieczor", "Wieczorne wyjście", "Evening out", U0("17:00", "23:30", "mid", "18:30", ["view", "old", "kino", "lunch", "cafe", "pub"])],
       ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("11:00", "21:00", "mid", "15:00", ["sport", "tech", "muz", "kino", "temple", "pool", "lunch", "pub"])), { rain: true })],
-      ["darmo", "Dzień bez wydawania", "Day without spending", U0("11:00", "19:00", "mid", "15:00", ["old", "view", "green", "water", "temple"], ["free"])]
+      ["darmo", "Dzień bez wydawania", "Day without spending", U0("11:00", "19:00", "mid", "15:00", ["old", "view", "green", "water", "temple"], ["free"])],
+      ["babski", "Babski dzień", "Girls’ day", U0("11:00", "21:00", "mid", "14:30", ["old", "view", "kino", "lunch", "cafe"])],
+      ["meski", "Męski wypad", "Lads’ day out", U0("11:00", "22:00", "mid", "15:00", ["tech", "sport", "match", "lunch", "pub"])],
+      ["kibic", "Kibicowanie", "Watching a match", U0("13:00", "22:00", "mid", "15:00", ["match", "sport", "lunch", "pub"])],
+      ["piknik", "Piknik", "Picnic", U0("12:00", "18:00", "slow", "14:30", ["green", "water", "view"])],
+      ["kolacja", "Kolacja w mieście", "Dinner in town", U0("17:00", "22:30", "slow", "18:30", ["lunch", "old", "view", "pub"])]
     ]],
     ["senior", "Seniorzy", "Seniors", [2, 2], [
       ["zwykly", "Spokojny dzień", "Easy day", U0("10:00", "16:30", "slow", "13:00", ["old", "green", "temple", "muz", "lunch", "cafe"], ["calm"])],
@@ -372,7 +392,11 @@ var _a, _b;
       ["spacer", "Spacer na świeżym powietrzu", "Fresh air walk", U0("10:00", "14:00", "slow", "12:30", ["green", "water", "view", "old", "cafe"], ["calm"])],
       ["kawa", "Kawa i pogaduchy", "Coffee and a chat", U0("14:00", "17:30", "slow", "14:30", ["cafe", "green", "old"], ["calm", "near"])],
       ["swiat", "Śladem świątyń", "Places of worship", U0("10:00", "16:00", "slow", "13:00", ["temple", "old", "lunch", "cafe"], ["calm"])],
-      ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("10:00", "16:30", "slow", "13:00", ["muz", "temple", "tech", "lunch", "cafe"], ["calm"])), { rain: true })]
+      ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("10:00", "16:30", "slow", "13:00", ["muz", "temple", "tech", "lunch", "cafe"], ["calm"])), { rain: true })],
+      ["dwoje", "Spacer we dwoje", "A walk for two", U0("11:00", "15:00", "slow", "13:00", ["green", "old", "view", "cafe"], ["calm"])],
+      ["imien", "Imieniny", "Name day", U0("12:00", "17:00", "slow", "13:30", ["lunch", "cafe", "green"], ["calm"])],
+      ["woda", "Nad wodą", "By the water", U0("10:00", "15:00", "slow", "13:00", ["water", "green", "lunch"], ["calm"])],
+      ["przyj", "Dzień z przyjaciółmi", "A day with friends", U0("10:30", "16:30", "slow", "13:00", ["old", "muz", "green", "lunch", "cafe"], ["calm"])]
     ]],
     ["solo", "Solo", "On my own", [1], [
       ["zwykly", "Zwykły dzień", "Ordinary day", U0("10:00", "20:00", "mid", "13:30", ["muz", "tech", "old", "green", "lunch", "cafe"])],
@@ -384,18 +408,26 @@ var _a, _b;
       ["foto", "Z aparatem", "With a camera", U0("10:00", "20:00", "mid", "14:00", ["view", "old", "green", "water", "temple", "cafe"])],
       ["przes", "Przesiadka, kilka godzin", "A few hours between trains", U0("11:00", "15:00", "mid", "13:00", ["old", "view", "lunch"], ["near"])],
       ["deszcz", "Deszczowy dzień", "Rainy day", __spreadProps(__spreadValues({}, U0("10:00", "19:00", "mid", "13:30", ["muz", "tech", "kino", "temple", "pool", "lunch", "cafe"])), { rain: true })],
-      ["darmo", "Dzień bez wydawania", "Day without spending", U0("10:00", "18:00", "mid", "13:30", ["old", "view", "green", "temple", "water"], ["free"])]
+      ["darmo", "Dzień bez wydawania", "Day without spending", U0("10:00", "18:00", "mid", "13:30", ["old", "view", "green", "temple", "water"], ["free"])],
+      ["siebie", "Dzień dla siebie", "A day for myself", U0("11:00", "18:00", "slow", "14:00", ["muz", "view", "pool", "lunch", "cafe"], ["calm"])],
+      ["ksiazka", "Z książką", "With a book", U0("11:00", "16:00", "slow", "13:30", ["green", "cafe", "water"], ["calm", "near"])],
+      ["ranek", "Poranny spacer", "Morning walk", U0("08:00", "12:00", "slow", "11:30", ["green", "water", "view", "old"])],
+      ["pierwm", "Pierwszy raz w mieście", "First time in town", U0("10:00", "19:00", "mid", "13:30", ["old", "view", "muz", "temple", "lunch", "cafe"])]
     ]],
     ["grupa", "Większa grupa", "Larger group", [0.8, 0.8, 0.8, 0.8, 0.8], [
       ["szkola", "Wycieczka szkolna", "School trip", U0("09:00", "14:00", "slow", "12:30", ["muz", "tech", "old", "green"])],
-      ["pilot", "Wycieczka z pilotem", "Guided group", U0("09:00", "17:00", "slow", "13:00", ["old", "muz", "temple", "view", "lunch"])],
       ["zjazd", "Zjazd rodzinny", "Family reunion", U0("11:00", "18:00", "slow", "13:30", ["old", "green", "view", "lunch", "cafe"], ["calm"])],
+      ["pilot", "Wycieczka z pilotem", "Guided group", U0("09:00", "17:00", "slow", "13:00", ["old", "muz", "temple", "view", "lunch"])],
       ["wesele", "Goście weselni", "Wedding guests", U0("10:00", "14:00", "slow", "12:30", ["old", "view", "green", "cafe"], ["near"])],
       ["praca", "Gra miejska w pracy", "Team game at work", U0("10:00", "15:00", "mid", "13:30", ["old", "tech", "view", "lunch"])],
       ["kolonie", "Kolonie i półkolonie", "Kids’ holiday camp", U0("09:30", "15:30", "slow", "12:30", ["sport", "kids", "green", "tech", "lunch", "ice"])],
       ["klub", "Klub seniora", "Seniors’ club", U0("10:00", "15:00", "slow", "12:30", ["old", "muz", "temple", "lunch", "cafe"], ["calm"])],
       ["zagr", "Goście z zagranicy", "Visitors from abroad", U0("10:00", "20:00", "mid", "14:00", ["old", "view", "muz", "temple", "lunch", "pub"])],
-      ["druz", "Drużyna sportowa", "Sports team", U0("10:00", "17:00", "mid", "13:30", ["sport", "pool", "match", "green", "lunch"])]
+      ["druz", "Drużyna sportowa", "Sports team", U0("10:00", "17:00", "mid", "13:30", ["sport", "pool", "match", "green", "lunch"])],
+      ["integ", "Wyjazd integracyjny", "Team trip", U0("10:00", "20:00", "mid", "14:00", ["sport", "green", "view", "lunch", "pub"])],
+      ["absol", "Zjazd absolwentów", "Class reunion", U0("13:00", "22:00", "slow", "15:00", ["old", "view", "lunch", "cafe", "pub"])],
+      ["koniec", "Koniec roku szkolnego", "End of the school year", U0("09:00", "14:00", "mid", "12:30", ["sport", "green", "kids", "ice"])],
+      ["pielg", "Pielgrzymka", "Pilgrimage", U0("08:00", "16:00", "slow", "12:30", ["temple", "old", "green", "lunch"])]
     ]]
   ];
   const NEED = [["calm", "Spokojnie, z przerwami", "Take it easy, with breaks"], ["free", "Tylko darmowe miejsca", "Free places only"], ["near", "Bez dojazdów", "No rides"]];
@@ -403,6 +435,19 @@ var _a, _b;
     var _a2, _b2;
     const W1 = WHO.find((x) => x[0] === w), O1 = W1[4].find((x) => x[0] === o) || W1[4][0], wet = (_b2 = (_a2 = WHO.find((x) => x[0] === S.who)) == null ? void 0 : _a2[4].find((x) => x[0] === S.ok)) == null ? void 0 : _b2[3].rain;
     Object.assign(S, { rain: wet ? false : !!S.rain }, O1[3], { who: w, ok: O1[0], likes: [...O1[3].likes], need: [...O1[3].need] });
+    zach();
+    if (window.NAGODZ) NAGODZ();
+  }, zach = (od) => {
+    const o = who()[4].find((x) => x[0] === S.ok);
+    if (!o || !o[4] || S.prz) return;
+    const z = sunset(), q = (x) => Math.round(x / 15) * 15;
+    if (!(z > 0)) return;
+    S.from = hm(q(z - 180));
+    S.to = hm(q(z + 45));
+    if (od && mn(od[0]) > mn(S.from)) {
+      S.from = od[0];
+      if (mn(S.to) - mn(S.from) < 60) S.to = od[1];
+    }
   };
   const face = (h) => {
     let x = 0;
@@ -435,8 +480,9 @@ var _a, _b;
   const T = {
     pl: {
       h1: (x) => "Dzień " + x,
-      okq: "Jaki przepis wybierasz?",
-      okw: "Więcej przepisów",
+      okq: "Okazja",
+      okw: "Więcej okazji",
+      okz0: "Zwiń",
       zad: "Zadanie:",
       pgo: "Gotowy przepis",
       pma: "Ten przepis masz w planie",
@@ -501,11 +547,11 @@ var _a, _b;
       noteh: "Np. gdzie staje autokar, gdzie jest toaleta",
       inne: (n) => " i jeszcze ".concat(n),
       city: "Dokąd",
-      whoq: "Z kim planujesz wyprawę?",
+      whoq: "Z kim",
       moreo: "Więcej opcji",
-      jkq: "Czym ruszasz?",
+      jkq: "Transport",
       jk: { auto: "Autem", rower: "Rowerem", pieszo: "Pieszo", bus: "Komunikacją" },
-      jks: { auto: "Odcinki do 1 km idziecie pieszo. W czasie jazdy jest zapas na parkowanie.", rower: (z) => "Dobieramy miejsca do ".concat(z, " km od startu. Nie sprawdzamy, czy drogi są bezpieczne dla rowerów."), pieszo: "Dobieramy miejsca do 3 km od startu.", bus: "Autobus, tramwaj, metro albo pociąg: co jeździ w okolicy. Czasy jazdy to szacunek, sprawdź rozkład i ostatni kurs." },
+      jks: { auto: "Odcinki do 1 km przejdziesz pieszo. W czasie jazdy jest zapas na parkowanie.", rower: (z) => "Dobieramy miejsca do ".concat(z, " km od startu. Nie sprawdzamy, czy drogi są bezpieczne dla rowerów."), pieszo: "Dobieramy miejsca do 3 km od startu.", bus: "Autobus, tramwaj, metro albo pociąg: co jeździ w okolicy. Czasy jazdy to szacunek, sprawdź rozkład i ostatni kurs." },
       jpz: { auto: "autem", rower: "rowerem", pieszo: "pieszo", bus: "komunikacją" },
       jpa: "albo",
       jpn: (x) => "Ta trasa jest do zrobienia ".concat(x, ". Gdy ją weźmiesz, przełączymy sposób podróży."),
@@ -578,8 +624,9 @@ var _a, _b;
     },
     en: {
       h1: (x) => "A day " + x,
-      okq: "Which recipe will you pick?",
-      okw: "More recipes",
+      okq: "Occasion",
+      okw: "More occasions",
+      okz0: "Show fewer",
       zad: "Task:",
       pgo: "Ready-made recipe",
       pma: "This recipe is in your plan",
@@ -644,9 +691,9 @@ var _a, _b;
       noteh: "E.g. where the coach stops, where the toilets are",
       inne: (n) => " and ".concat(n, " more"),
       city: "Where",
-      whoq: "Who’s coming?",
+      whoq: "Who with",
       moreo: "More options",
-      jkq: "How are you getting around?",
+      jkq: "Transport",
       jk: { auto: "By car", rower: "By bike", pieszo: "On foot", bus: "By public transport" },
       jks: { auto: "You walk stretches of up to 1 km. Driving times include some time to park.", rower: (z) => "We pick places within ".concat(z, " km of the start. We do not check if the roads are safe for bikes."), pieszo: "We pick places within 3 km of the start.", bus: "Bus, tram, metro or train: whatever runs nearby. Ride times are estimates, check the timetable and the last ride." },
       jpz: { auto: "by car", rower: "by bike", pieszo: "on foot", bus: "by public transport" },
@@ -1186,8 +1233,8 @@ var _a, _b;
     $("jk").innerHTML = Object.keys(ZN).map((j) => '<button type="button" data-j="'.concat(j, '" aria-pressed="').concat(S.jak === j, '">').concat(L().jk[j], "</button>")).join("");
     $("jks").textContent = S.jak === "rower" ? L().jks.rower(zasieg() / 1e3) : L().jks[S.jak];
     $("who").innerHTML = WHO.map((w) => '<button type="button" data-w="'.concat(w[0], '" aria-pressed="').concat(S.who === w[0], '">').concat(face(w[3]), "<span>").concat(w[1 + I()], "</span></button>")).join("");
-    const wO = who()[4], okA = okW || wO.findIndex((o) => o[0] === S.ok) > 4;
-    $("okz").innerHTML = (okA ? wO : wO.slice(0, 5)).map((o) => '<button type="button" data-o="'.concat(o[0], '" aria-pressed="').concat(S.ok === o[0], '">').concat(o[1 + I()], "</button>")).join("") + (okA || wO.length < 6 ? "" : '<button type="button" class="wie" data-okw>'.concat(L().okw, "</button>"));
+    const wO = who()[4], okA = okW;
+    $("okz").innerHTML = (okA ? wO : wO.filter((o, i) => i < 2 || o[0] === S.ok)).map((o) => '<button type="button" data-o="'.concat(o[0], '" aria-pressed="').concat(S.ok === o[0], '">').concat(o[1 + I()], "</button>")).join("") + '<button type="button" class="wie" data-okw aria-expanded="'.concat(okA, '">').concat(okA ? L().okz0 : L().okw, "</button>");
     $("need").innerHTML = NEED.map((n) => '<button type="button" data-n="'.concat(n[0], '" aria-pressed="').concat(S.need.includes(n[0]), '">').concat(n[1 + I()], "</button>")).join("");
     $("ls").textContent = G.filter((g) => S.likes.includes(g[0]) && (g[0] === "lunch" || Object.values(M).some((q) => {
       var _a3;
@@ -1423,6 +1470,7 @@ var _a, _b;
     }
     act(() => {
       S[i] = i === "rain" ? !!e.target.value : e.target.value;
+      if (i === "date") zach();
       if (!(S.prz && (i === "date" || i === "rain"))) build();
     });
   };
@@ -1446,6 +1494,7 @@ var _a, _b;
     var _a2;
     const w = (_a2 = e.target.closest("button")) == null ? void 0 : _a2.dataset.w;
     if (w) {
+      okW = false;
       act(() => {
         setOk(w);
         build();
@@ -1456,18 +1505,21 @@ var _a, _b;
   $("okz").onclick = (e) => {
     var _a2;
     if (e.target.closest("[data-okw]")) {
-      okW = true;
+      okW = !okW;
       draw();
-      $("okz").children[5].focus();
+      $("okz").querySelector("[data-okw]").focus({ preventScroll: true });
+      if (!okW) $("okz").parentNode.scrollIntoView({ block: "nearest" });
       return;
     }
     const o = (_a2 = e.target.closest("button")) == null ? void 0 : _a2.dataset.o;
     if (o) {
+      okW = false;
       act(() => {
         setOk(S.who, o);
         build();
       });
-      $("okz").querySelector('[data-o="'.concat(o, '"]')).focus();
+      $("okz").querySelector('[data-o="'.concat(o, '"]')).focus({ preventScroll: true });
+      $("okz").parentNode.scrollIntoView({ block: "nearest" });
     }
   };
   $("need").onclick = (e) => {
@@ -1533,7 +1585,7 @@ var _a, _b;
         uid = 1 + Math.max(0, ...S.items.map((x) => x.u));
       });
       if (window.IDZ) IDZ("r", "plan");
-      $("sum").scrollIntoView({ block: "center" });
+      dispatchEvent(new Event("pnw-gotowy"));
       return;
     }
     if (a === "f") t.f = t.f ? 0 : 1;
@@ -2153,6 +2205,15 @@ var _a, _b;
       });
       return S.items.length > 0;
     },
+    naDzien: (d, g) => act(() => {
+      S.date = d;
+      if (g) {
+        S.from = g[0];
+        S.to = g[1];
+      }
+      zach(g);
+      if (!S.prz) build();
+    }),
     zLinku: (q) => act(() => {
       zmien(q.m);
       S.prz = null;
@@ -2464,7 +2525,7 @@ var _a, _b;
   };
   const T = [
     {
-      h: "Co będzie potrzebne",
+      h: "Co wziąć",
       pg: "Pogoda na ten dzień",
       mam: (a, b) => "Spakowane: ".concat(a, " z ").concat(b),
       bedzie: (a, b) => a === b ? "Odczuwalnie około ".concat(a, "°") : "Odczuwalnie od ".concat(a, "° do ").concat(b, "°"),
@@ -2472,7 +2533,7 @@ var _a, _b;
       pada: (h) => "deszcz możliwy od około ".concat(h),
       snieg: (h) => "śnieg możliwy od około ".concat(h),
       noc: "Wcześniej padało, więc w trawie i w lesie będzie mokro.",
-      wdes: (n) => "Opady mogą Was złapać tutaj: ".concat(n, "."),
+      wdes: (n) => "Opady mogą Cię złapać tutaj: ".concat(n, "."),
       burz: "Możliwa burza. Sprawdź ostrzeżenia przed wyjazdem.",
       dal: "Prognoza pojawi się około dwóch tygodni przed wyprawą. Na razie lista jest na typową pogodę o tej porze roku.",
       brak: "Nie udało się teraz pobrać prognozy. Lista jest na typową pogodę o tej porze roku.",
@@ -2485,7 +2546,7 @@ var _a, _b;
       zr: "Pogoda"
     },
     {
-      h: "What you will need",
+      h: "What to take",
       pg: "Weather for the day",
       mam: (a, b) => "Packed: ".concat(a, " of ").concat(b),
       bedzie: (a, b) => a === b ? "Feels like about ".concat(a, "°") : "Feels like ".concat(a, "° to ").concat(b, "°"),
@@ -2568,7 +2629,7 @@ var _a, _b;
     if (w && w.snieg || max <= 2) o.push(R("b", "Ciepłe, nieprzemakalne buty", "Warm waterproof boots", w && w.snieg ? "ma padać śnieg" : "będzie mroźno", w && w.snieg ? "snow is expected" : "it will be freezing"));
     else if (deszcz) o.push(R("b", "Kalosze albo buty, które nie przemokną", "Wellies or waterproof shoes", "od około ".concat(gdz, " może padać"), "it may rain from around ".concat(gdz)));
     else if (w && w.noc && z.some((s) => s.out || s.r === "r" || s.r === "w")) o.push(R("b", "Buty, które nie przemokną", "Waterproof shoes", "wcześniej padało, będzie wilgotno", "it rained earlier, so it will be damp"));
-    else o.push(R("b", "Wygodne buty", "Comfortable shoes", "będziecie sporo na nogach", "you will be on your feet a lot"));
+    else o.push(R("b", "Wygodne buty", "Comfortable shoes", "w planie jest sporo chodzenia", "you will be on your feet a lot"));
     if (deszcz) o.push(R("k", "Kurtka przeciwdeszczowa z kapturem", "A hooded rain jacket", "od około ".concat(gdz, " może padać"), "it may rain from around ".concat(gdz)));
     else if (!w && !zima) o.push(R("k", "Lekka kurtka od deszczu", "A light rain jacket", "na wszelki wypadek", "just in case"));
     if (min < 5) o.push(R("c", "Ciepła kurtka, czapka i rękawiczki", "A warm coat, hat and gloves", w ? "odczuwalnie ".concat(min, "°") : "o tej porze roku bywa zimno", w ? "feels like ".concat(min, "°") : "it can be cold at this time of year"));
@@ -2576,7 +2637,7 @@ var _a, _b;
     if (w && w.wiatr >= 35) o.push(R("v", "Coś od wiatru", "Something windproof", "wiatr do ".concat(Math.round(w.wiatr), " km/h"), "wind up to ".concat(Math.round(w.wiatr), " km/h")));
     if (w ? w.max >= 25 || w.uv >= 5 : m >= 6 && m <= 8) o.push(R("s", "Czapka z daszkiem i krem z filtrem", "A sun hat and sunscreen", w ? w.uv >= 5 ? "mocne słońce" : "do ".concat(max, "°") : "latem słońce mocno grzeje", w ? w.uv >= 5 ? "strong sun" : "up to ".concat(max, "°") : "summer sun is strong"));
     if (rower) {
-      o.push(R("r", "Kaski", "Helmets", "jedziecie rowerem", "you are cycling"));
+      o.push(R("r", "Kaski", "Helmets", "na rower", "you are cycling"));
       o.push(R("l", "Lampki, pompka i zapasowa dętka", "Lights, a pump and a spare tube", "na trasę rowerową", "for the bike route"));
     }
     const ba = ma("pool") || max >= 22 && !deszcz && m >= 6 && m <= 8 && ma("water");
@@ -2608,8 +2669,9 @@ var _a, _b;
     if (w) {
       const kr = Math.ceil(w.g.length / 7), mz = q.s.filter((s) => s.st !== 2 && s.out && s.a0 != null && w.mokre.some((x) => x * 60 < s.e0 && x * 60 + 60 > s.a0)).map((s) => s.n[i()]);
       h += "<h3>".concat(l.pg, '</h3><div class="ph">').concat(w.g.filter((x, j) => j % kr === 0).map((x) => "<span><small>".concat(x, ":00</small>").concat(IK(D.h[4][24 + x]), "<b>").concat(Math.round(L(D.h[0][24 + x])), "°</b></span>")).join(""), '</div><p class="pp"><b>').concat(l.bedzie(w.min, w.max), ", ").concat(w.mokre.length ? (w.snieg ? l.snieg : l.pada)(hm(w.mokre[0] * 60)) : l.such, ".</b>").concat(w.noc && !w.mokre.length ? " " + l.noc : "").concat(mz.length ? " " + e(l.wdes(mz.join(", "))) : "", "</p>").concat(w.burza ? '<p class="gu">'.concat(l.burz, "</p>") : "", '<p class="px">').concat(l.st(new Date(D.t).toLocaleString(P.S().lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })), " ").concat(l.zr, ': <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0</p>');
-    } else h += '<p class="px">'.concat(l[D.s], "</p>");
-    return '<div class="pk"><h3>'.concat(l.h, '</h3><p class="pi">').concat(l.mam(o.filter((x) => p[x.id]).length, o.length), "</p><ul>").concat(o.map((x) => '<li><button type="button" data-pk="'.concat(x.id, '" aria-pressed="').concat(!!p[x.id], '"><i aria-hidden="true">').concat(p[x.id] ? "✓" : "", "</i><span><b>").concat(e(x.n[i()]), "</b><small>").concat(e(x.p[i()]), "</small></span></button></li>")).join(""), "</ul></div>").replace('<div class="pk">', '<div class="pk">' + h);
+    }
+    const nb = w ? "" : '<p class="px">'.concat(l[D.s], "</p>");
+    return '<div class="pk"><h3>'.concat(l.h, '</h3><p class="pi">').concat(l.mam(o.filter((x) => p[x.id]).length, o.length), "</p>").concat(nb, "<ul>").concat(o.map((x) => '<li><button type="button" data-pk="'.concat(x.id, '" aria-pressed="').concat(!!p[x.id], '"><i aria-hidden="true">').concat(p[x.id] ? "✓" : "", "</i><span><b>").concat(e(x.n[i()]), "</b><small>").concat(e(x.p[i()]), "</small></span></button></li>")).join(""), "</ul></div>").replace('<div class="pk">', '<div class="pk">' + h);
   };
   const klik = (x, q) => {
     const b = x.target.closest("[data-pk]");
@@ -2641,8 +2703,8 @@ var _a, _b;
 
 ;{
   const $ = (i2) => document.getElementById(i2), P = window.PNW, T = [
-    { cz: "Czas", sk: "Składniki", jk: "Ruszacie", zp: "Zamknij pasek", b: "Gotowe, ruszamy!", go: "Gotowe!", gdz: "Gdzie będziecie", kro: "Plan krok po kroku", h: "Twój przepis na dzień", rpo: "Rysunek poglądowy: miejsca leżą względem siebie tak jak naprawdę, ale to nie są drogi.", ki: "Kiedy", oz: "Początek", dro: "Droga", dzg: (k) => "około ".concat(k, " km"), mc: (n) => n + (n === 1 ? " miejsce" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? " miejsca" : " miejsc"), zob: ", jest też coś do jedzenia", cza: "Pogoda i co zabrać", jec: { auto: "Autem", rower: "Rowerem", pieszo: "Pieszo", bus: "Komunikacją" }, pro: "Prowadź", za0: "Zamknięte albo nie o tej porze", za1: "Godzin nie znamy, sprawdź: ", za2: "Pogodę i godziny otwarcia tuż przed wyjazdem.", za3: "Rozkład jazdy w obie strony.", ob: "Co jeszcze w pobliżu?", ob1: "To tylko podpowiedzi. Nic nie dojdzie samo.", ob2: ["Na obiad", "Do zobaczenia", "Coś słodkiego"], od: (a, b) => "".concat(a, " od: ").concat(b), dod: "Dodaj", dd: (x) => "".concat(x, ": jest w przepisie."), pus: "Wybierz pierwsze miejsce, a przepis sam się policzy.", zmi: "Zmień", dom: "Dodaj miejsce", w: "Wyślij", d: "Drukuj", z: "Zamknij", a: "Zaczynamy przygodę", st: "Start", ko: "Powrót", g: ["Miejsce", "Ruch", "Kuchnia"], za: "Zadanie:", uw: "Sprawdź przed wyjazdem", tel: "Tel.", ok: "Skopiowane. Wklej w wiadomości.", nie: "Nie udało się skopiować. Zrób zrzut ekranu.", nk: "Tej trasy nikt od nas jeszcze nie przejechał. Godziny są przybliżone.", dr: { p: "pieszo", a: "autem", r: "rowerem", t: "komunikacją" }, st2: (n) => n + (n === 1 ? " przystanek" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? " przystanki" : " przystanków") },
-    { zp: "Close the bar", cz: "Time", sk: "Ingredients", jk: "Getting there", b: "Ready, let’s go!", go: "Ready!", gdz: "Where you will be", kro: "The plan step by step", h: "Your day recipe", rpo: "A simple sketch: the places are where they really are, but the lines are not roads.", ki: "When", oz: "Start time", dro: "Distance", dzg: (k) => "about ".concat(k, " km"), mc: (n) => n + (n === 1 ? " place" : " places"), zob: ", food included", cza: "Weather and what to pack", jec: { auto: "By car", rower: "By bike", pieszo: "On foot", bus: "By public transport" }, pro: "Directions", za0: "Closed or outside opening hours", za1: "We do not know the hours, please check: ", za2: "Weather and opening hours just before you go.", za3: "Timetables both ways.", ob: "What else is nearby?", ob1: "These are only ideas. Nothing is added on its own.", ob2: ["For lunch", "To see", "Something sweet"], od: (a, b) => "".concat(a, " from: ").concat(b), dod: "Add", dd: (x) => "".concat(x, ": added to your recipe."), pus: "Pick the first place and the recipe will work itself out.", zmi: "Change", dom: "Add a place", w: "Send", d: "Print", z: "Close", a: "Start the adventure", st: "Start", ko: "Back", g: ["Place", "Movement", "Food"], za: "Task:", uw: "Check before you go", tel: "Tel.", ok: "Copied. Paste it into a message.", nie: "Could not copy. Take a screenshot instead.", nk: "None of us has travelled this route yet. The times are approximate.", dr: { p: "on foot", a: "by car", r: "by bike", t: "by public transport" }, st2: (n) => n + (n === 1 ? " stop" : " stops") }
+    { cz: "Czas", sk: "Składniki", jk: "Ruszacie", zp: "Zamknij pasek", b: "Gotowe, ruszamy!", go: "Gotowe!", gdz: "Gdzie będziecie", kro: "Plan krok po kroku", h: "Twój przepis", tr: "Trasa", jak1: "Jak to zrobić", wyj: "Co z tego wyjdzie", kg: "Zmień dzień albo godzinę", od0: "od", cz1: { auto: "autem", rower: "rowerem", pieszo: "pieszo", bus: "komunikacją" }, wr0: (h) => "Powrót o ".concat(h, "."), odk: (n) => n + (n === 1 ? " odkrycie" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? " odkrycia" : " odkryć"), czs: ["porcja ruchu", "coś smacznego", "chwila odpoczynku"], i0: " i ", osk: "Gotowe, pokaż przepis", rpo: "Rysunek poglądowy: miejsca leżą względem siebie tak jak naprawdę, ale to nie są drogi.", ki: "Kiedy", oz: "Początek", dro: "Droga", dzg: (k) => "około ".concat(k, " km"), mc: (n) => n + (n === 1 ? " miejsce" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? " miejsca" : " miejsc"), zob: ", jest też coś do jedzenia", cza: "Pogoda i co zabrać", jec: { auto: "Autem", rower: "Rowerem", pieszo: "Pieszo", bus: "Komunikacją" }, pro: "Prowadź", za0: "Zamknięte albo nie o tej porze", za1: "Godzin nie znamy, sprawdź: ", za2: "Pogodę i godziny otwarcia tuż przed wyjazdem.", za3: "Rozkład jazdy w obie strony.", ob: "Co jeszcze w pobliżu?", ob1: "To tylko podpowiedzi. Nic nie dojdzie samo.", ob2: ["Na obiad", "Do zobaczenia", "Coś słodkiego"], od: (a, b) => "".concat(a, " od: ").concat(b), dod: "Dodaj", dd: (x) => "".concat(x, ": jest w przepisie."), pus: "Wybierz pierwsze miejsce, a przepis sam się policzy.", zmi: "Zmień", dom: "Dodaj miejsce", w: "Wyślij", d: "Drukuj", z: "Zamknij", a: "Zadania i legendy", st: "Start", ko: "Powrót", g: ["Miejsce", "Ruch", "Kuchnia"], za: "Zadanie:", uw: "Sprawdź przed wyjazdem", tel: "Tel.", ok: "Skopiowane. Wklej w wiadomości.", nie: "Nie udało się skopiować. Zrób zrzut ekranu.", nk: "Tej trasy nikt od nas jeszcze nie przejechał. Godziny są przybliżone.", dr: { p: "pieszo", a: "autem", r: "rowerem", t: "komunikacją" }, st2: (n) => n + (n === 1 ? " przystanek" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? " przystanki" : " przystanków") },
+    { zp: "Close the bar", cz: "Time", sk: "Ingredients", jk: "Getting there", b: "Ready, let’s go!", go: "Ready!", gdz: "Where you will be", kro: "The plan step by step", h: "Your recipe", tr: "Route", jak1: "How to do it", wyj: "What comes out", kg: "Change the day or time", od0: "from", cz1: { auto: "by car", rower: "by bike", pieszo: "on foot", bus: "by public transport" }, wr0: (h) => "Back at ".concat(h, "."), odk: (n) => n + (n === 1 ? " discovery" : " discoveries"), czs: ["a portion of movement", "something tasty", "a moment of rest"], i0: " and ", osk: "Done, show the recipe", rpo: "A simple sketch: the places are where they really are, but the lines are not roads.", ki: "When", oz: "Start time", dro: "Distance", dzg: (k) => "about ".concat(k, " km"), mc: (n) => n + (n === 1 ? " place" : " places"), zob: ", food included", cza: "Weather and what to pack", jec: { auto: "By car", rower: "By bike", pieszo: "On foot", bus: "By public transport" }, pro: "Directions", za0: "Closed or outside opening hours", za1: "We do not know the hours, please check: ", za2: "Weather and opening hours just before you go.", za3: "Timetables both ways.", ob: "What else is nearby?", ob1: "These are only ideas. Nothing is added on its own.", ob2: ["For lunch", "To see", "Something sweet"], od: (a, b) => "".concat(a, " from: ").concat(b), dod: "Add", dd: (x) => "".concat(x, ": added to your recipe."), pus: "Pick the first place and the recipe will work itself out.", zmi: "Change", dom: "Add a place", w: "Send", d: "Print", z: "Close", a: "Tasks and legends", st: "Start", ko: "Back", g: ["Place", "Movement", "Food"], za: "Task:", uw: "Check before you go", tel: "Tel.", ok: "Copied. Paste it into a message.", nie: "Could not copy. Take a screenshot instead.", nk: "None of us has travelled this route yet. The times are approximate.", dr: { p: "on foot", a: "by car", r: "by bike", t: "by public transport" }, st2: (n) => n + (n === 1 ? " stop" : " stops") }
   ];
   const i = () => +(P.S().lang === "en"), t = () => T[i()], e = P.esc, big = (s) => s[0].toUpperCase() + s.slice(1);
   let wr = null;
@@ -2682,7 +2744,8 @@ var _a, _b;
       return q && [s.n, +q[1], +q[0]];
     }).filter(Boolean), dz = /* @__PURE__ */ new Date(), mi = new Date(dz - dz.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), TR = { auto: "driving", rower: "bicycling", pieszo: "walking", bus: "transit" }[g.jak];
     const s0 = String(mg.geo[0]).split(",").map(Number), dal = wsp.length === g.s.length && wsp.some((a) => Math.hypot((a[1] - s0[1]) * 0.63, a[2] - s0[0]) * 111.3 > 4), st = mg.geo[0], ob = SKOKI.obok(wsp.length ? wsp : [[g.start, +String(st).split(",")[1], +String(st).split(",")[0]]], g.s.map((s) => s.id), g.jak === "pieszo"), nz = g.s.filter((s) => s.nz).map((s) => s.n), zl = g.s.filter((s) => s.u.length);
-    $("gob").innerHTML = '<div class="gbe" aria-hidden="true"'.concat(pusty ? " hidden" : "", "><i></i><span>").concat(l.go, '</span></div><p class="gl">').concat(l.h, '</p><h2 id="goh">').concat(e(g.n), '</h2><p class="gd">').concat(e(big(g.data))).concat(pusty ? "" : "<br><b>".concat(g.od, "–").concat(g.koniec, "</b> (").concat(g.czas, ")"), '</p>\n<div class="gki"><label>').concat(l.ki, '<input type="date" id="gkd" min="').concat(mi, '" value="').concat(g.dt, '"></label>').concat(g.prz ? "" : "<label>".concat(l.oz, '<input type="time" id="gkt" step="300" value="').concat(("0" + g.od).slice(-5), '"></label>'), '</div>\n<section class="gka"><h3>').concat(l.sk, '</h3><ul class="gsk"><li>').concat(l.jec[g.jak]).concat(pusty || !g.km ? "" : ", " + l.dzg(km), "</li>").concat(pusty ? "<li>".concat(l.pus, "</li>") : "<li>".concat(l.mc(g.s.length)).concat(je ? l.zob : "", "</li>"), "</ul>").concat(pusty ? "" : '<details id="gpo"><summary>'.concat(l.cza, '</summary><div id="gpl"></div></details>'), "</section>\n").concat(pusty ? "" : "<h3>".concat(l.gdz, '</h3><div class="gm">').concat(dal ? szkic([[s0[1], s0[0]]].concat(wsp.map((a) => [a[1], a[2]])), l.rpo) : g.mapa, "</div>").concat(dal ? '<p class="gx">'.concat(l.rpo, "</p>") : ""), '\n<div id="gkr"><h3>').concat(l.kro, "</h3>").concat(r ? '<ul class="gt">'.concat(r.t.map((x, k) => '<li class="g'.concat(k, '"><b>').concat(l.g[k], "</b>").concat(e(x[n]), "</li>")).join(""), "</ul>") : "", '<ol class="gs"><li class="gk"><time>').concat(g.od, "</time><div><b>").concat(l.st, ": ").concat(e(g.start), "</b></div></li>").concat(g.s.map((s, k) => '<li class="gj"><span>'.concat(s.w, " min ").concat(l.dr[s.j], "</span>").concat(s.g ? '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode='.concat(TR, "&destination=").concat(s.g, '">').concat(l.pro, "</a>") : "", '</li><li class="gp ').concat(s.k, '"><time>').concat(s.o, '</time><div><b><span class="gn ').concat(s.k, '">').concat(k + 1, "</span>").concat(e(s.n)).concat(mz(s.n) ? '<small class="mzb">★ '.concat(mz(s.n), "</small>") : "", "</b><p>").concat(s.ile, ", ").concat(n ? "until" : "do", " ").concat(s.e, "</p>").concat(s.d ? "<p>".concat(e(s.d), "</p>") : "").concat(s.z ? '<p class="gz"><b>'.concat(l.za, "</b> ").concat(e(s.z), "</p>") : "").concat(s.u.length ? '<p class="gu">'.concat(e(big(s.u.join(", "))), "</p>") : "").concat(s.t ? "<p>".concat(l.tel, ' <a href="tel:').concat(e(s.t.replace(/[^+\d]/g, "")), '">').concat(e(s.t), "</a></p>") : "", "</div></li>")).join("")).concat(pusty ? "" : '<li class="gj"><span>'.concat(g.pw, " min ").concat(l.dr[g.pj], '</span></li><li class="gk"><time>').concat(g.koniec, "</time><div><b>").concat(l.ko, ": ").concat(e(g.start), "</b></div></li>"), '</ol></div>\n<p id="gdm" role="status">').concat(e(kom), "</p>").concat(ob.length ? '<section class="gob2"><h3>'.concat(l.ob, '</h3><p class="gx">').concat(l.ob1, "</p><ul>").concat(ob.map((o) => "<li><div><small>".concat(l.ob2[o.typ], "</small><b>").concat(e(o.n), "</b><small>").concat(e(l.od(o.ile, o.od)), '</small></div><button type="button" data-gd="').concat(e(o.id), '" data-gn="').concat(e(o.n), '" aria-label="').concat(l.dod, ": ").concat(e(o.n), '">').concat(l.dod, "</button></li>")).join(""), "</ul></section>") : "", "\n").concat(pusty ? "" : '<section class="gka"><h3>'.concat(l.uw, '</h3><ul class="gc">').concat(zl.map((s) => "<li><b>".concat(e(s.n), ":</b> ").concat(e(s.u.join(", ")), "</li>")).join("")).concat(r ? r.u.map((u) => "<li>".concat(e(u[n]), "</li>")).join("") : "").concat(nz.length ? "<li>".concat(l.za1).concat(e(nz.join(", ")), ".</li>") : "", "<li>").concat(l.za2, "</li>").concat(g.jak === "bus" ? "<li>".concat(l.za3, "</li>") : "", "</ul>").concat(r ? '<p class="gx">'.concat(r.ok ? r.ok[n] : l.nk, "</p>") : "", "</section>"), '<p class="gx">© OpenStreetMap contributors').concat(ob.length ? ", © Overture Maps Foundation" : "", "</p>");
+    const IL = (k) => g.s.filter((s) => (s.k || "x") === k).length, cs = [IL("o") + IL("x") ? l.odk(IL("o") + IL("x")) : "", IL("r") ? l.czs[0] : "", IL("z") ? l.czs[1] : "", IL("w") ? l.czs[2] : ""].filter(Boolean), wy = cs.length > 1 ? cs.slice(0, -1).join(", ") + l.i0 + cs[cs.length - 1] : cs[0] || "";
+    $("gob").innerHTML = '<div class="gbe" aria-hidden="true"'.concat(pusty ? " hidden" : "", "><i></i><span>").concat(l.go, '</span></div><p class="gl">').concat(l.h, '</p><div class="nts"><h2 id="goh">').concat(e(g.prz ? g.n : P.C().nazwa[n] + " " + l.cz1[g.jak]), '</h2><p class="gd">').concat(e(big(g.data))).concat(pusty ? "" : "<br><b>".concat(g.od, "–").concat(g.koniec, "</b>"), '</p>\n<details class="gki0"').concat(pusty ? " open" : "", "><summary>").concat(l.kg, '</summary><div class="gki"><label>').concat(l.ki, '<input type="date" id="gkd" min="').concat(mi, '" value="').concat(g.dt, '"></label>').concat(g.prz ? "" : "<label>".concat(l.oz, '<input type="time" id="gkt" step="300" value="').concat(("0" + g.od).slice(-5), '"></label>'), "</div></details>\n<h3>").concat(l.sk, '</h3><ul class="gsk">').concat(pusty ? "<li>".concat(l.pus, "</li>") : "<li>".concat(l.mc(g.s.length)).concat(je ? l.zob : "", "</li>"), "<li>").concat(l.jec[g.jak]).concat(pusty || !g.km ? "" : ", " + l.dzg(km), "</li>").concat(pusty ? "" : "<li>".concat(g.czas, "</li>"), "</ul>").concat(pusty ? "" : '<div id="gpl"></div>', '\n<div id="gkr"><h3>').concat(l.jak1, '</h3><ol class="gs"><li class="gk"><time>').concat(g.od, "</time><div>").concat(l.st, ": ").concat(e(g.start), "</div></li>").concat(g.s.map((s, k) => '<li class="gp '.concat(s.k, '"><time>').concat(s.o, '</time><details><summary><span class="gn ').concat(s.k, '">').concat(k + 1, '</span><span class="gsn"><b>').concat(e(s.n), "</b><small>").concat(s.ile, "</small>").concat(mz(s.n) ? '<small class="mzb">★ '.concat(mz(s.n), "</small>") : "").concat(s.u.length ? '<small class="gu">'.concat(e(big(s.u.join(", "))), "</small>") : "", '</span></summary><div class="gj"><span>').concat(s.w, " min ").concat(l.dr[s.j], "</span>").concat(s.g ? '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode='.concat(TR, "&destination=").concat(s.g, '">').concat(l.pro, "</a>") : "", "</div>").concat(s.d ? "<p>".concat(e(s.d), "</p>") : "").concat(s.z ? '<p class="gz"><b>'.concat(l.za, "</b> ").concat(e(s.z), "</p>") : "").concat(s.t ? "<p>".concat(l.tel, ' <a href="tel:').concat(e(s.t.replace(/[^+\d]/g, "")), '">').concat(e(s.t), "</a></p>") : "", "</details></li>")).join("")).concat(pusty ? "" : '<li class="gk"><time>'.concat(g.koniec, "</time><div>").concat(l.ko, ": ").concat(e(g.start), "</div></li>"), "</ol></div>\n").concat(pusty ? "" : "<h3>".concat(l.wyj, "</h3>").concat(r ? '<ul class="gt">'.concat(r.t.map((x, k) => '<li class="g'.concat(k, '"><b>').concat(l.g[k], "</b>").concat(e(x[n]), "</li>")).join(""), "</ul>") : '<p class="gwy">'.concat(e(big(wy)), ".</p>"), '<p class="gwy">').concat(l.wr0(g.koniec), "</p>"), "</div>\n").concat(pusty ? "" : '<div class="nts nt2"><h3>'.concat(l.tr, '</h3><div class="gm">').concat(dal ? szkic([[s0[1], s0[0]]].concat(wsp.map((a) => [a[1], a[2]])), l.rpo) : g.mapa, "</div>").concat(dal ? '<p class="gx">'.concat(l.rpo, "</p>") : "", "</div>"), '\n<p id="gdm" role="status">').concat(e(kom), '</p><div class="nts nt2">').concat(pusty ? "" : "<section><h3>".concat(l.uw, '</h3><ul class="gc">').concat(zl.map((s) => "<li><b>".concat(e(s.n), ":</b> ").concat(e(s.u.join(", ")), "</li>")).join("")).concat(r ? r.u.map((u) => "<li>".concat(e(u[n]), "</li>")).join("") : "").concat(nz.length ? "<li>".concat(l.za1).concat(e(nz.join(", ")), ".</li>") : "", "<li>").concat(l.za2, "</li>").concat(g.jak === "bus" ? "<li>".concat(l.za3, "</li>") : "", "</ul>").concat(r ? '<p class="gx">'.concat(r.ok ? r.ok[n] : l.nk, "</p>") : "", "</section>")).concat(ob.length ? '<section class="gob2"><h3>'.concat(l.ob, '</h3><p class="gx">').concat(l.ob1, "</p><ul>").concat(ob.map((o) => "<li><div><small>".concat(l.ob2[o.typ], "</small><b>").concat(e(o.n), "</b><small>").concat(e(l.od(o.ile, o.od)), '</small></div><button type="button" data-gd="').concat(e(o.id), '" data-gn="').concat(e(o.n), '" aria-label="').concat(l.dod, ": ").concat(e(o.n), '">').concat(l.dod, "</button></li>")).join(""), "</ul></section>") : "", '<p class="gx">© OpenStreetMap contributors').concat(ob.length ? ", © Overture Maps Foundation" : "", "</p></div>");
     plec();
     $("gow").textContent = l.w;
     $("god").textContent = l.d;
@@ -2698,9 +2761,9 @@ var _a, _b;
   };
   let kom = "";
   const znow = () => {
-    const o = $("gpo") && $("gpo").open, y = $("got").scrollTop;
+    const D = () => [...$("gob").querySelectorAll("details")], o = D().map((d) => d.open), y = $("got").scrollTop;
     rys();
-    if (o && $("gpo")) $("gpo").open = true;
+    if (o[0] && D()[0]) D()[0].open = true;
     $("got").scrollTop = y;
   };
   const otw = () => {
@@ -2758,16 +2821,20 @@ var _a, _b;
   };
   $("god").onclick = () => print();
   addEventListener("beforeprint", () => {
-    const k = $("gpo");
-    if (k) k.open = true;
+    $("gob").querySelectorAll(".gs details").forEach((k) => {
+      k.open = true;
+    });
   });
   const naPlan = (q) => {
     zam();
     IDZ("r", "plan");
+    ZMIANA(1);
     const x = $(q);
-    if (x && x.offsetParent) x.scrollIntoView({ block: "start" });
+    if (!x || !x.offsetParent) return;
+    if (q === "ust") scrollTo(0, 0);
+    else x.scrollIntoView({ block: "start" });
   };
-  $("gzm").onclick = () => naPlan("sum");
+  $("gzm").onclick = () => naPlan("ust");
   $("gdo").onclick = () => naPlan("list");
   $("goz").onclick = zam;
   $("goa").onclick = () => {
@@ -2851,7 +2918,7 @@ var _a, _b;
   const podpis = () => {
     const n = P.S().items.length, b = $("gop"), s0 = P.S(), bp = byloP;
     byloP = { m: s0.miasto, n, z: s0.prz };
-    $("gos").textContent = t().b;
+    $("gos").textContent = t().osk;
     $("gos").hidden = !n;
     $("gox").setAttribute("aria-label", t().zp);
     if (!n || !P.stanP().moj) pas = false;
@@ -4179,68 +4246,146 @@ var _a, _b;
 })();
 
 ;{
-  const P = window.PNW, $ = (i) => document.getElementById(i), en = () => +(P.S().lang === "en");
-  const T = [{ z: "Zmień", g: "Gotowe, pokaż plan", d: ["Dziś", "Jutro"] }, { z: "Change", g: "Done, show the plan", d: ["Today", "Tomorrow"] }], w = $("setup").querySelector(".wrap"), b = document.createElement("button"), g = document.createElement("button");
-  b.id = "ust";
-  b.type = "button";
-  b.hidden = true;
-  b.innerHTML = '<span><b id="usw"></b><span id="uso"></span></span><i id="usz"></i>';
-  w.insertBefore(b, w.querySelector(".f"));
+  const P = window.PNW, $ = (i) => document.getElementById(i), en = () => +(P.S().lang === "en"), B = document.body, KG = "pnw-plan-godz";
+  const T = [{ z: "Wróć do wyboru", o: "Zobacz", g: "Gotowe, pokaż przepis", m: "Twój przepis", d: ["Dziś", "Jutro"] }, { z: "Back to choices", o: "See it", g: "Done, show the recipe", m: "Your recipe", d: ["Today", "Tomorrow"] }], w = $("setup").querySelector(".wrap"), f = w.querySelector(".f"), karta = (i, k) => {
+    const d = document.createElement("div");
+    d.id = k;
+    d.hidden = true;
+    d.innerHTML = '<button type="button" id="'.concat(i, '" class="ustk"><span><b></b><span></span></span><i></i></button>');
+    w.insertBefore(d, f);
+    return d.firstChild;
+  }, b = karta("ust", "zmpo"), r = karta("upr", "uprk"), g = document.createElement("button");
   g.id = "usg";
   g.type = "button";
   w.appendChild(g);
   $("h1").tabIndex = -1;
-  const KL = "pnw-plan-znam";
-  let znam = false, otw = false, byl = false;
+  const D = $("date"), dl = D.parentNode, dp = document.createElement("span"), ds = document.createElement("div");
+  dl.className = "dat";
+  dp.className = "dap";
+  dp.setAttribute("aria-hidden", "true");
+  dl.insertBefore(dp, D);
+  ds.className = "das";
+  ds.innerHTML = '<button type="button" data-dj="0"></button><button type="button" data-dj="1"></button>';
+  f.appendChild(ds);
+  D.addEventListener("click", () => {
+    try {
+      if (D.showPicker) D.showPicker();
+    } catch (e) {
+    }
+  });
+  const ymd = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), za = (n) => {
+    const d = /* @__PURE__ */ new Date();
+    return ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12));
+  }, hm = (m) => ("0" + (m / 60 | 0)).slice(-2) + ":" + ("0" + m % 60).slice(-2), mn = (s) => +s.split(":")[0] * 60 + +s.split(":")[1];
+  let godz = null;
   try {
-    znam = localStorage.getItem(KL) === "1";
+    godz = JSON.parse(localStorage.getItem(KG));
   } catch (e) {
   }
-  const pamietaj = () => {
+  const pg = (x) => {
+    godz = x;
     try {
-      localStorage.setItem(KL, "1");
+      if (x) localStorage.setItem(KG, JSON.stringify(x));
+      else localStorage.removeItem(KG);
     } catch (e) {
     }
   };
+  const dobra = (x) => typeof x === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(x);
+  const godziny = (d) => {
+    const s = P.S();
+    if (s.prz) return null;
+    if (d === za(0)) {
+      const n = /* @__PURE__ */ new Date(), t = Math.ceil((n.getHours() * 60 + n.getMinutes() + 1) / 15) * 15;
+      if (t <= mn(s.from)) return null;
+      pg({ f: s.from, t: s.to, a: hm(t) });
+      return [hm(t), mn(s.to) - t < 180 ? hm(Math.min(1410, t + 240)) : s.to];
+    }
+    if (godz && godz.a === s.from && dobra(godz.f) && dobra(godz.t)) {
+      const q = [godz.f, godz.t];
+      pg(null);
+      return q;
+    }
+    return null;
+  };
+  window.NAGODZ = () => {
+    pg(null);
+    const s = P.S(), q = godziny(s.date);
+    if (q) {
+      s.from = q[0];
+      s.to = q[1];
+    }
+  };
+  const pozno = () => (/* @__PURE__ */ new Date()).getHours() >= 21;
+  ds.onclick = (e) => {
+    const x = e.target.closest("[data-dj]");
+    if (!x) return;
+    const d = za(+x.dataset.dj);
+    if (d !== P.S().date) P.naDzien(d, godziny(d));
+  };
+  D.addEventListener("change", (e) => {
+    const d = D.value;
+    if (!d || d === P.S().date || d < za(0)) return;
+    const q = godziny(d);
+    if (q) {
+      e.stopImmediatePropagation();
+      P.naDzien(d, q);
+    }
+  }, true);
   const wyb = (i) => {
     const q = $(i).querySelector("[aria-pressed=true]");
     return q ? q.textContent.trim() : "";
-  }, mala = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  }, mala = (s) => s.charAt(0).toLowerCase() + s.slice(1), jez = () => en() ? "en-GB" : "pl-PL";
+  const doba = (x) => {
+    const p = x.split("-");
+    return new Date(+p[0], p[1] - 1, +p[2]);
+  };
   const kiedy = (s) => {
-    const p = s.date.split("-"), d = new Date(+p[0], p[1] - 1, +p[2]), n = /* @__PURE__ */ new Date(), r = Math.round((d - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
-    if (r === 0 || r === 1) return T[en()].d[r];
-    const x = d.toLocaleDateString(en() ? "en-GB" : "pl-PL", { weekday: "long", day: "numeric", month: "long" });
+    for (const n of [0, 1]) if (s.date === za(n)) return T[en()].d[n];
+    const x = doba(s.date).toLocaleDateString(jez(), { weekday: "long", day: "numeric", month: "long" });
     return x.charAt(0).toUpperCase() + x.slice(1);
   };
+  const opis = (x, a, c, d) => {
+    const q = x.querySelectorAll("span span")[0];
+    x.querySelector("b").textContent = a;
+    q.textContent = c;
+    x.querySelector("i").textContent = d;
+  };
+  let zm = false;
   const rys = () => {
-    const s = P.S(), l = T[en()];
-    if (P.stanP().moj && !byl) {
-      byl = true;
-      pamietaj();
-    }
-    const zw = (znam || byl) && !otw;
-    b.hidden = !zw;
-    g.hidden = zw;
-    w.classList.toggle("zwin", zw);
-    $("usw").textContent = [kiedy(s), mala(wyb("jk")), mala(wyb("who"))].filter(Boolean).join(", ");
-    $("uso").textContent = [wyb("okz"), s.from + "–" + s.to].filter(Boolean).join(", ");
-    $("usz").textContent = l.z;
+    const s = P.S(), l = T[en()], moj = P.stanP().moj && s.items.length > 0;
+    if (B.dataset.zk !== "plan") zm = false;
+    B.classList.toggle("zmp", zm);
+    w.classList.toggle("zwin", zm);
+    if ($("zmpo").hidden !== !zm) $("zmpo").hidden = !zm;
+    $("uprk").hidden = zm || !moj;
+    g.hidden = zm;
     g.textContent = l.g;
-    if (!znam && $("setup").offsetParent) pamietaj();
+    const o = [kiedy(s), mala(wyb("jk")), mala(wyb("who"))].filter(Boolean).join(", ");
+    opis(b, o, [wyb("okz"), s.from + "–" + s.to].filter(Boolean).join(", "), l.z);
+    if (moj) {
+      const q = P.gotowy();
+      opis(r, l.m, kiedy(s) + ", " + q.od + "–" + q.koniec, l.o);
+    }
+    const dn = (m) => doba(s.date).toLocaleDateString(jez(), { weekday: "short", day: "numeric", month: m });
+    let y = dn("long");
+    if (y.length > 16 || innerWidth <= 360) y = dn("short");
+    if (dp.textContent !== y) dp.textContent = y;
+    ds.querySelectorAll("button").forEach((x, n) => {
+      if (x.textContent !== l.d[n]) x.textContent = l.d[n];
+      x.setAttribute("aria-pressed", s.date === za(n));
+      if (!n) x.disabled = pozno();
+    });
+  };
+  window.ZMIANA = (x) => {
+    zm = !!x && B.dataset.zk === "plan";
+    rys();
   };
   b.onclick = () => {
-    otw = true;
-    rys();
+    ZMIANA(false);
+    scrollTo(0, 0);
     $("h1").focus({ preventScroll: true });
   };
-  g.onclick = () => {
-    otw = false;
-    byl = true;
-    pamietaj();
-    rys();
-    $("fil").scrollIntoView({ block: "start" });
-    b.focus({ preventScroll: true });
-  };
+  r.onclick = g.onclick = () => dispatchEvent(new Event("pnw-gotowy"));
   addEventListener("pnw-plan", rys);
   let cz = 0;
   new MutationObserver(() => {
@@ -4248,7 +4393,7 @@ var _a, _b;
       cz = 0;
       rys();
     });
-  }).observe($("setup"), { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-pressed"] });
+  }).observe(w, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-pressed"] });
   rys();
 }
 

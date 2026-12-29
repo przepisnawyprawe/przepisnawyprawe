@@ -6587,6 +6587,12 @@ window.MUZYKA = {
     if (window.KOLEK && (t === "pas" || f === "k")) KOLEK.tryb(ps);
     const k = t === "pas" ? "p/pas/" + ps : t ? f + "/" + t : f, m = CZ[k] || CZ.dom;
     for (const i in W) W[i].classList.toggle("nf", m.indexOf(i) < 0 || i === "kwe" && t === "lis" && mapa());
+    {
+      const kw = $("kwe"), ol = $("olh"), ls = $("lis");
+      if (t === "mapa") {
+        if (kw.nextSibling !== ol) ol.parentNode.insertBefore(kw, ol);
+      } else if (kw.nextSibling !== ls) ls.parentNode.insertBefore(kw, ls);
+    }
     B.dataset.f = f;
     B.dataset.zk = t;
     try {

@@ -541,7 +541,7 @@ var _a, _b;
       spare: (x) => "masz ".concat(x, " zapasu"),
       late: (x) => "".concat(x, " za późno"),
       just: "dokładnie na czas",
-      sub: (km, w, l) => "".concat(km, " km pieszo, ").concat(w, " marszu. Od ostatniego miejsca rusz najpóźniej o ").concat(l, "."),
+      sub: (km, w, l) => (km ? "".concat(km, " km pieszo, ").concat(w, " marszu. ") : "") + "Od ostatniego miejsca rusz najpóźniej o ".concat(l, "."),
       none: "Plan jest pusty. Wybierz, na co masz ochotę, albo dołóż miejsce z listy.",
       closed: "zamknięte w ten dzień",
       msz: (x) => "godziny w tym dniu: ".concat(x),
@@ -554,6 +554,8 @@ var _a, _b;
       rainw: "na dworze, a pada",
       miss: (x) => "początek o ".concat(x, ", nie zdążysz"),
       nofit: "Nie zmieściło się",
+      poza: (n) => n === 1 ? "1 miejsce nie weszło do planu" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? n + " miejsca nie weszły do planu" : n + " miejsc nie weszło do planu",
+      zob: "Zobacz",
       shut: "Zamknięte w ten dzień",
       wetout: "Odpuszczone przez deszcz",
       nomatch: (d) => "W ten dzień nie ma meczu. Najbliższy przykładowy: ".concat(d, "."),
@@ -682,7 +684,7 @@ var _a, _b;
       spare: (x) => "with ".concat(x, " to spare"),
       late: (x) => "".concat(x, " too late"),
       just: "right on time",
-      sub: (km, w, l) => "".concat(km, " km on foot, ").concat(w, " of walking. Leave the last place by ").concat(l, "."),
+      sub: (km, w, l) => (km ? "".concat(km, " km on foot, ").concat(w, " of walking. ") : "") + "Leave the last place by ".concat(l, "."),
       none: "The plan is empty. Pick what you feel like, or add a place from the list.",
       closed: "closed that day",
       msz: (x) => "times that day: ".concat(x),
@@ -695,6 +697,8 @@ var _a, _b;
       rainw: "outdoors in the rain",
       miss: (x) => "starts at ".concat(x, ", you won’t make it"),
       nofit: "Didn’t fit",
+      poza: (n) => n === 1 ? "1 place is not in the plan" : n + " places are not in the plan",
+      zob: "See",
       shut: "Closed that day",
       wetout: "Skipped because of rain",
       nomatch: (d) => "No match that day. Next example match: ".concat(d, "."),
@@ -1064,7 +1068,7 @@ var _a, _b;
     $("tl").style.height = Y2(t1) + "px";
     const l = mn(S.to) - A.end, legs = [...A.r, A], tot = legs.reduce((a, o) => a + (o.j !== "p" ? 0 : o.ds || 0), 0), tw = legs.reduce((a, o) => a + (o.j !== "p" ? 0 : o.w), 0), rd = legs.reduce((a, o) => a + (o.j !== "p" ? o.w : 0), 0);
     $("sum").textContent = A.r.length ? L().back(hm(A.end), l > 0 ? L().spare(du(l)) : l < 0 ? L().late(du(-l)) : L().just) : L().none;
-    $("sub").textContent = A.r.length ? L().sub((tot / 1e3).toLocaleString(S.lang, { maximumFractionDigits: 1 }), du(tw), hm(mn(S.to) - A.w)) + (rd ? L().sr(du(rd)) : "") + " " + L().sun(hm(sun)) : "";
+    $("sub").textContent = A.r.length ? L().sub(tot < 100 ? "" : (tot / 1e3).toLocaleString(S.lang, { maximumFractionDigits: 1 }), du(tw), hm(mn(S.to) - A.w)) + (rd ? L().sr(du(rd)) : "") + " " + L().sun(hm(sun)) : "";
     return { A, t0, Y: Y2 };
   };
   const near = (l) => {
@@ -1143,10 +1147,12 @@ var _a, _b;
       m.push("<p>".concat(L().nomatch(d.toLocaleDateString(S.lang, { weekday: "long", day: "numeric", month: "long" })), '<button type="button" data-go="').concat(ymd(d), '">').concat(L().go, "</button></p>"));
     }
     const sh = (nx.shut || []).filter((i) => !S.items.some((x) => x.id === i)), sk = (nx.skip || []).filter((i) => !S.items.some((x) => x.id === i)), we = (nx.wet || []).filter((i) => !S.items.some((x) => x.id === i));
-    if (sh.length) m.push("<p>".concat(L().shut, ": ").concat(j(sh), "</p>"));
-    if (we.length) m.push("<p>".concat(L().wetout, ": ").concat(j(we), "</p>"));
+    const po = [], ot = $("msg").querySelector("details");
+    if (sh.length) po.push("<p>".concat(L().shut, ": ").concat(j(sh), "</p>"));
+    if (we.length) po.push("<p>".concat(L().wetout, ": ").concat(j(we), "</p>"));
     sk.sort((a, b) => M[b].pr - M[a].pr);
-    if (sk.length) m.push("<p>".concat(L().nofit, ": ").concat(j(sk.slice(0, 4))).concat(sk.length > 4 ? L().inne(sk.length - 4) : "", "</p>"));
+    if (sk.length) po.push("<p>".concat(L().nofit, ": ").concat(j(sk), "</p>"));
+    if (po.length) m.push("<details".concat(ot && ot.open ? " open" : "", "><summary><span>").concat(L().poza(sh.length + we.length + sk.length), "</span><b>").concat(L().zob, "</b></summary>").concat(po.join(""), "</details>"));
     if (nx.food) m.push("<p>".concat(L().nofood, "</p>"));
     $("msg").innerHTML = m.join("");
   };
@@ -4174,36 +4180,66 @@ var _a, _b;
 
 ;{
   const P = window.PNW, $ = (i) => document.getElementById(i), en = () => +(P.S().lang === "en");
-  const T = [{ z: "Zmień", s: "Zwiń pytania", w: "Twój wybór" }, { z: "Change", s: "Hide questions", w: "Your choice" }], w = $("setup").querySelector(".wrap"), b = document.createElement("button");
+  const T = [{ z: "Zmień", g: "Gotowe, pokaż plan", d: ["Dziś", "Jutro"] }, { z: "Change", g: "Done, show the plan", d: ["Today", "Tomorrow"] }], w = $("setup").querySelector(".wrap"), b = document.createElement("button"), g = document.createElement("button");
   b.id = "ust";
   b.type = "button";
   b.hidden = true;
-  b.innerHTML = '<span id="usw"></span><b id="usz"></b>';
-  w.insertBefore(b, w.querySelector(".f").nextSibling);
-  let recznie = null, klucz = "", byl = false;
-  const wybr = () => ["jk", "who", "okz"].map((i) => {
+  b.innerHTML = '<span><b id="usw"></b><span id="uso"></span></span><i id="usz"></i>';
+  w.insertBefore(b, w.querySelector(".f"));
+  g.id = "usg";
+  g.type = "button";
+  w.appendChild(g);
+  $("h1").tabIndex = -1;
+  const KL = "pnw-plan-znam";
+  let znam = false, otw = false, byl = false;
+  try {
+    znam = localStorage.getItem(KL) === "1";
+  } catch (e) {
+  }
+  const pamietaj = () => {
+    try {
+      localStorage.setItem(KL, "1");
+    } catch (e) {
+    }
+  };
+  const wyb = (i) => {
     const q = $(i).querySelector("[aria-pressed=true]");
     return q ? q.textContent.trim() : "";
-  }).filter(Boolean).join(", ");
+  }, mala = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  const kiedy = (s) => {
+    const p = s.date.split("-"), d = new Date(+p[0], p[1] - 1, +p[2]), n = /* @__PURE__ */ new Date(), r = Math.round((d - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+    if (r === 0 || r === 1) return T[en()].d[r];
+    const x = d.toLocaleDateString(en() ? "en-GB" : "pl-PL", { weekday: "long", day: "numeric", month: "long" });
+    return x.charAt(0).toUpperCase() + x.slice(1);
+  };
   const rys = () => {
-    let m = P.stanP().moj;
-    const k = P.S().miasto;
-    if (k !== klucz) {
-      klucz = k;
-      recznie = null;
-      byl = false;
+    const s = P.S(), l = T[en()];
+    if (P.stanP().moj && !byl) {
+      byl = true;
+      pamietaj();
     }
-    byl = m = m || byl;
-    const zw = m && recznie !== 1, l = T[en()];
-    b.hidden = !m;
+    const zw = (znam || byl) && !otw;
+    b.hidden = !zw;
+    g.hidden = zw;
     w.classList.toggle("zwin", zw);
-    b.setAttribute("aria-expanded", !zw);
-    $("usw").textContent = l.w + ": " + wybr();
-    $("usz").textContent = zw ? l.z : l.s;
+    $("usw").textContent = [kiedy(s), mala(wyb("jk")), mala(wyb("who"))].filter(Boolean).join(", ");
+    $("uso").textContent = [wyb("okz"), s.from + "–" + s.to].filter(Boolean).join(", ");
+    $("usz").textContent = l.z;
+    g.textContent = l.g;
+    if (!znam && $("setup").offsetParent) pamietaj();
   };
   b.onclick = () => {
-    recznie = recznie === 1 ? 0 : 1;
+    otw = true;
     rys();
+    $("h1").focus({ preventScroll: true });
+  };
+  g.onclick = () => {
+    otw = false;
+    byl = true;
+    pamietaj();
+    rys();
+    $("fil").scrollIntoView({ block: "start" });
+    b.focus({ preventScroll: true });
   };
   addEventListener("pnw-plan", rys);
   let cz = 0;
@@ -4263,40 +4299,14 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     }
     cv.style.touchAction = cam.s <= sm * 1.02 ? "pan-y" : "none";
     g.setTransform(d, 0, 0, d, 0, 0);
-    const kolB = kolor, dz = DZ();
-    g.fillStyle = kolB || dz ? "#e3e8df" : "#c3c6c3";
+    const dz = DZ();
+    g.fillStyle = "#e3e8df";
     g.fillRect(0, 0, W, H);
     const M = wsz(), X = (x) => cam.x + x * cam.s, Y = (y) => cam.y + y * cam.s, K1 = obr(k), pic = (i) => {
       if (i.ok) g.drawImage(i, cam.x, cam.y, o.W * cam.s, o.H * cam.s);
       if (cam.s * d > 1.7) kafle(X, Y, d);
     };
-    if (kolor || dz) pic(K1);
-    else {
-      pic(K1);
-      g.globalCompositeOperation = "saturation";
-      g.fillStyle = "#808080";
-      g.fillRect(0, 0, W, H);
-      g.globalCompositeOperation = "source-over";
-      g.fillStyle = "rgba(118,124,120,.4)";
-      g.fillRect(0, 0, W, H);
-      g.save();
-      g.beginPath();
-      M.filter(byl).forEach((m) => {
-        let q2 = 1;
-        if (anim[m.id]) {
-          q2 = Math.min(1, (now - anim[m.id]) / 900);
-          if (q2 < 1) dirty = true;
-          else delete anim[m.id];
-          q2 = 1 - (1 - q2) ** 3;
-        }
-        const r = Math.max(46, 190 * cam.s) * q2;
-        g.moveTo(X(m.x) + r, Y(m.y));
-        g.arc(X(m.x), Y(m.y), r, 0, 7);
-      });
-      g.clip();
-      pic(K1);
-      g.restore();
-    }
+    pic(K1);
     if (!K1.ok) {
       g.fillStyle = "#17402f";
       g.font = '700 17px "Alegreya Sans",sans-serif';
@@ -4362,14 +4372,13 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     }
     const pin = (m, r, x = X(m.x), y = Y(m.y)) => {
       if (x < -30 || y < -30 || x > W + 30 || y > H + 30) return;
-      const b = byl(m) || kolor || dz;
       g.beginPath();
       g.arc(x, y, r + 2.5, 0, 7);
       g.fillStyle = "#fff";
       g.fill();
       g.beginPath();
       g.arc(x, y, r, 0, 7);
-      g.fillStyle = b ? K[m.k][0] : "#646c67";
+      g.fillStyle = K[m.k][0];
       if (m.moje) {
         g.fillStyle = "#fff";
         g.fill();
@@ -4379,10 +4388,10 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
         g.fillStyle = K[m.k][0];
       } else {
         g.fill();
-        g.fillStyle = "#fff";
+        g.fillStyle = m.k === "s" ? "#17301f" : "#fff";
       }
       if (byl(m) && !m.moje && !dz) {
-        g.strokeStyle = "#fff";
+        g.strokeStyle = g.fillStyle;
         g.lineWidth = r * 0.22;
         g.lineCap = "round";
         g.beginPath();
@@ -4392,7 +4401,7 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
         g.stroke();
       } else {
         g.font = "800 ".concat(r * 1.15, 'px "Alegreya Sans",sans-serif');
-        g.fillText(b || m.moje ? m.nr : "?", x, y + r * 0.4);
+        g.fillText(m.nr, x, y + r * 0.4);
       }
       if (!dz && wPl[m.id]) znak(x + r * 0.8, y - r * 0.8);
     };
@@ -4414,7 +4423,7 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
       L.forEach((m, i) => {
         g.beginPath();
         g.arc(x, y, q2.r - 1.5, -Math.PI / 2 + i / n * Math.PI * 2, -Math.PI / 2 + (i + 1) / n * Math.PI * 2 + 0.02);
-        g.strokeStyle = byl(m) || kolor ? K[m.k][0] : "#8b938d";
+        g.strokeStyle = K[m.k][0];
         g.stroke();
       });
       g.fillStyle = "#17402f";
@@ -4431,7 +4440,7 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
         const a = q2.b, h = 9.5;
         if (g.roundRect) g.roundRect(x - a, y - h, 2 * a, 2 * h, 4);
         else g.rect(x - a, y - h, 2 * a, 2 * h);
-        g.fillStyle = D2 ? kolor ? "#d0312d" : "#59605c" : "#f7f7f1";
+        g.fillStyle = D2 ? "#d0312d" : "#f7f7f1";
         g.fill();
         g.lineWidth = 1.5;
         g.strokeStyle = D2 ? "#fff" : "#59605c";
@@ -4577,15 +4586,18 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     $("nd").textContent = l.dzien;
     $("ohh").textContent = l.h;
     $("ohs").textContent = l.sub;
+    $("ohs").hidden = DZ();
+    $("oip").textContent = l.ip;
     $("okp").innerHTML = KK.map((i) => '<button type="button" data-p="'.concat(i, '" aria-pressed="').concat(i === k, '">').concat(OKOLICE[i].n[+en()], "</button>")).join("");
     $("okf").innerHTML = "<div>".concat(KAFLE.rysuj(+en(), (x) => {
       const on = !DZ() && fil.includes(x);
       return { on, a: 'data-f="'.concat(x, '" aria-pressed="').concat(on, '"') };
-    }), "</div>") + (D.s.length ? '<button type="button" id="okdz" data-f="dz" aria-pressed="'.concat(DZ(), '">').concat(l.md(D.s.length), "</button>") : "");
+    }), "</div>");
+    $("okdz").hidden = !D.s.length;
+    $("okdz").textContent = l.md(D.s.length);
+    $("okdz").setAttribute("aria-pressed", DZ());
     $("okm").textContent = n === M.length ? l.kon : l.zn(n, M.length);
     $("okb").style.width = 100 * n / M.length + "%";
-    $("okk").textContent = l.kol;
-    $("okk").setAttribute("aria-pressed", kolor);
     $("okl").textContent = l.los;
     $("okl").hidden = n === M.length;
     $("oz1").setAttribute("aria-label", l.plus);
@@ -4621,22 +4633,21 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     return o;
   };
   const T = {
-    pl: { szl: (n) => "Szlak rowerowy " + n, mapa: "Okolica", dzien: "Plan dnia", h: "Znasz? No to sprawdź.", sub: "Stuknij miejsce i zaznacz, jeśli je znasz. Tam mapa nabierze koloru.", zn: (a, b) => "Znasz ".concat(a, " z ").concat(b), kol: "Cała w kolorze", byl: "Znam to miejsce", byl2: "Znasz. Cofnij", dr: "Prowadź", bl: "Co mam blisko?", blr: "Odśwież: co mam blisko?", bls: "Szukam Cię...", blw: "Wyłącz położenie", tu: "Tu jesteś", naj: "Najbliżej Ciebie", stad: (d) => "".concat(d, " stąd w linii prostej"), bli: (n, d) => "Najbliżej: ".concat(n, ", ").concat(d, ". Reszta na liście pod mapą."), dal: (d) => "Do najbliższego miejsca na naszych mapach masz ".concat(d, "."), pusto: "Nie ma jeszcze takich miejsc.", pry: "Twoje położenie zostaje w telefonie.", okl2: (d) => "Telefon zna Twoje położenie tylko z dokładnością do ".concat(d, ", więc odległości są orientacyjne."), e1: "Telefon nie dał zgody na położenie. Pozwól na nie tej stronie w ustawieniach przeglądarki i spróbuj jeszcze raz.", e2: "Nie udało się ustalić położenia. Wyjdź na otwartą przestrzeń i spróbuj jeszcze raz.", e0: "Ta przeglądarka nie podaje położenia.", wie2: "Pokaż kolejne", not: "Co wiesz o tym miejscu?", notp: "Historia, dojazd, gdzie zjeść...", zap: "Zapisz notatkę", zapd: "Zapisane w tym telefonie.", lista: "Miejsca na mapie", dod: "Dodaj miejsce, którego brakuje", gdzie: "Stuknij na mapie, gdzie to jest.", naz: "Jak się nazywa?", rodz: "Co się tam robi?", ok: "Dodaj na mapę", anu: "Anuluj", tw: "Twoje miejsce, na razie widzisz je tylko Ty", us: "Usuń to miejsce", us2: "Na pewno usunąć?", zr: "Źródło", uw: "Miejsc nie sprawdzaliśmy jeszcze na żywo. Przed wyjazdem upewnij się, czy można wejść.", przy: "Pinezka przybliżona, dokładnego miejsca poszukaj w okolicy.", wie: (n) => "Pokaż wszystkie (".concat(n, ")"), zam: "Zamknij", plus: "Przybliż", minus: "Oddal", cala: "Cała mapa", nos: "Ta przeglądarka nie pozwala zapisywać.", kon: "Znasz już wszystko! Teraz dodaj coś, czego tu brakuje.", los: "Pokaż mi coś, czego nie znam", md: (n) => "Mój dzień (".concat(n, ")"), dpl: "Dodaj do planu dnia", wpl: (o) => "W planie na ".concat(o, ". Usuń z planu"), opl: (d, n, k2) => "Twój dzień, ".concat(d, ". Przystanki: ").concat(n, ", powrót o ").concat(k2, "."), zpl: "Zobacz plan dnia", dod1: (o) => "Dodane na ".concat(o, "."), dod2: " Dzień ułożył się od nowa, żeby wszystko się zmieściło.", poz: (k2) => " Uwaga, wracasz o ".concat(k2, ", później niż chcesz."), niez: "Tego dnia jest zamknięte. Zmień datę w planie dnia, a miejsce samo do niego wskoczy.", posez: " O tej porze roku pewnie nieczynne, zadzwoń przed wyjazdem.", start: "Start", lpl: "Twój dzień po kolei" },
-    en: { szl: (n) => n + " cycling route", mapa: "The area", dzien: "Day plan", h: "Think you know it? Check.", sub: "Tap a place and mark it if you know it. The map gains colour there.", zn: (a, b) => "You know ".concat(a, " of ").concat(b), kol: "Full colour", byl: "I know this place", byl2: "You know it. Undo", dr: "Navigate", bl: "What is near me?", blr: "Refresh: what is near me?", bls: "Finding you...", blw: "Turn location off", tu: "You are here", naj: "Nearest to you", stad: (d) => "".concat(d, " away in a straight line"), bli: (n, d) => "Nearest: ".concat(n, ", ").concat(d, ". More on the list below the map."), dal: (d) => "The nearest place on our maps is ".concat(d, " away."), pusto: "No places like that yet.", pry: "Your location stays on your phone.", okl2: (d) => "Your phone only knows your location to within ".concat(d, ", so distances are rough."), e1: "Your phone did not allow access to your location. Allow it for this page in the browser settings and try again.", e2: "Could not find your location. Move to an open space and try again.", e0: "This browser does not share location.", wie2: "Show more", not: "What do you know about this place?", notp: "A story, how to get there, where to eat...", zap: "Save note", zapd: "Saved on this phone.", lista: "Places on the map", dod: "Add a missing place", gdzie: "Tap the map where it is.", naz: "What is it called?", rodz: "What do you do there?", ok: "Add to the map", anu: "Cancel", tw: "Your place, only you can see it for now", us: "Delete this place", us2: "Really delete?", zr: "Source", uw: "We have not checked these places in person yet. Before you go, make sure you can get in.", przy: "Approximate pin, look around for the exact spot.", wie: (n) => "Show all (".concat(n, ")"), zam: "Close", wsz: "All", plus: "Zoom in", minus: "Zoom out", cala: "Whole map", nos: "This browser does not allow saving.", kon: "You know them all! Now add something that is missing.", los: "Show me something I don’t know", md: (n) => "My day (".concat(n, ")"), dpl: "Add to day plan", wpl: (o) => "In your plan at ".concat(o, ". Remove"), opl: (d, n, k2) => "Your day, ".concat(d, ". Stops: ").concat(n, ", back at ").concat(k2, "."), zpl: "See the day plan", dod1: (o) => "Added at ".concat(o, "."), dod2: " The day was rebuilt so that everything fits.", poz: (k2) => " Note: you get back at ".concat(k2, ", later than you wanted."), niez: "Closed that day. Change the date in the day plan and this place will join it.", posez: " Probably closed at this time of year, call before you go.", start: "Start", lpl: "Your day, stop by stop" }
+    pl: { szl: (n) => "Szlak rowerowy " + n, mapa: "Okolica", dzien: "Plan dnia", h: "Znasz? No to sprawdź.", ip: "Inne powiaty", sub: "Stuknij miejsce albo przybliż, a zobaczysz ulice i szczegóły.", zn: (a, b) => "Znasz ".concat(a, " z ").concat(b), byl: "Znam to miejsce", byl2: "Znasz. Cofnij", dr: "Prowadź", bl: "Co mam blisko?", blr: "Odśwież: co mam blisko?", bls: "Szukam Cię...", blw: "Wyłącz położenie", tu: "Tu jesteś", naj: "Najbliżej Ciebie", stad: (d) => "".concat(d, " stąd w linii prostej"), bli: (n, d) => "Najbliżej: ".concat(n, ", ").concat(d, ". Reszta na liście pod mapą."), dal: (d) => "Do najbliższego miejsca na naszych mapach masz ".concat(d, "."), pusto: "Nie ma jeszcze takich miejsc.", pry: "Twoje położenie zostaje w telefonie.", okl2: (d) => "Telefon zna Twoje położenie tylko z dokładnością do ".concat(d, ", więc odległości są orientacyjne."), e1: "Telefon nie dał zgody na położenie. Pozwól na nie tej stronie w ustawieniach przeglądarki i spróbuj jeszcze raz.", e2: "Nie udało się ustalić położenia. Wyjdź na otwartą przestrzeń i spróbuj jeszcze raz.", e0: "Ta przeglądarka nie podaje położenia.", wie2: "Pokaż kolejne", not: "Co wiesz o tym miejscu?", notp: "Historia, dojazd, gdzie zjeść...", zap: "Zapisz notatkę", zapd: "Zapisane w tym telefonie.", lista: "Miejsca na mapie", dod: "Dodaj miejsce, którego brakuje", gdzie: "Stuknij na mapie, gdzie to jest.", naz: "Jak się nazywa?", rodz: "Co się tam robi?", ok: "Dodaj na mapę", anu: "Anuluj", tw: "Twoje miejsce, na razie widzisz je tylko Ty", us: "Usuń to miejsce", us2: "Na pewno usunąć?", zr: "Źródło", uw: "Miejsc nie sprawdzaliśmy jeszcze na żywo. Przed wyjazdem upewnij się, czy można wejść.", przy: "Pinezka przybliżona, dokładnego miejsca poszukaj w okolicy.", wie: (n) => "Pokaż wszystkie (".concat(n, ")"), zam: "Zamknij", plus: "Przybliż", minus: "Oddal", cala: "Cała mapa", nos: "Ta przeglądarka nie pozwala zapisywać.", kon: "Znasz już wszystko! Teraz dodaj coś, czego tu brakuje.", los: "Pokaż mi coś, czego nie znam", md: (n) => "Mój dzień (".concat(n, ")"), dpl: "Dodaj do planu dnia", wpl: (o) => "W planie na ".concat(o, ". Usuń z planu"), opl: (d, n, k2) => "Twój dzień, ".concat(d, ". Przystanki: ").concat(n, ", powrót o ").concat(k2, "."), zpl: "Zobacz plan dnia", dod1: (o) => "Dodane na ".concat(o, "."), dod2: " Dzień ułożył się od nowa, żeby wszystko się zmieściło.", poz: (k2) => " Uwaga, wracasz o ".concat(k2, ", później niż chcesz."), niez: "Tego dnia jest zamknięte. Zmień datę w planie dnia, a miejsce samo do niego wskoczy.", posez: " O tej porze roku pewnie nieczynne, zadzwoń przed wyjazdem.", start: "Start", lpl: "Twój dzień po kolei" },
+    en: { szl: (n) => n + " cycling route", mapa: "The area", dzien: "Day plan", h: "Think you know it? Check.", ip: "Other counties", sub: "Tap a place, or zoom in to see streets and details.", zn: (a, b) => "You know ".concat(a, " of ").concat(b), byl: "I know this place", byl2: "You know it. Undo", dr: "Navigate", bl: "What is near me?", blr: "Refresh: what is near me?", bls: "Finding you...", blw: "Turn location off", tu: "You are here", naj: "Nearest to you", stad: (d) => "".concat(d, " away in a straight line"), bli: (n, d) => "Nearest: ".concat(n, ", ").concat(d, ". More on the list below the map."), dal: (d) => "The nearest place on our maps is ".concat(d, " away."), pusto: "No places like that yet.", pry: "Your location stays on your phone.", okl2: (d) => "Your phone only knows your location to within ".concat(d, ", so distances are rough."), e1: "Your phone did not allow access to your location. Allow it for this page in the browser settings and try again.", e2: "Could not find your location. Move to an open space and try again.", e0: "This browser does not share location.", wie2: "Show more", not: "What do you know about this place?", notp: "A story, how to get there, where to eat...", zap: "Save note", zapd: "Saved on this phone.", lista: "Places on the map", dod: "Add a missing place", gdzie: "Tap the map where it is.", naz: "What is it called?", rodz: "What do you do there?", ok: "Add to the map", anu: "Cancel", tw: "Your place, only you can see it for now", us: "Delete this place", us2: "Really delete?", zr: "Source", uw: "We have not checked these places in person yet. Before you go, make sure you can get in.", przy: "Approximate pin, look around for the exact spot.", wie: (n) => "Show all (".concat(n, ")"), zam: "Close", wsz: "All", plus: "Zoom in", minus: "Zoom out", cala: "Whole map", nos: "This browser does not allow saving.", kon: "You know them all! Now add something that is missing.", los: "Show me something I don’t know", md: (n) => "My day (".concat(n, ")"), dpl: "Add to day plan", wpl: (o) => "In your plan at ".concat(o, ". Remove"), opl: (d, n, k2) => "Your day, ".concat(d, ". Stops: ").concat(n, ", back at ").concat(k2, "."), zpl: "See the day plan", dod1: (o) => "Added at ".concat(o, "."), dod2: " The day was rebuilt so that everything fits.", poz: (k2) => " Note: you get back at ".concat(k2, ", later than you wanted."), niez: "Closed that day. Change the date in the day plan and this place will join it.", posez: " Probably closed at this time of year, call before you go.", start: "Start", lpl: "Your day, stop by stop" }
   };
   const t = () => T[en() ? "en" : "pl"], K = { o: ["#1f5fa8", "Odkrywaj", "Discover"], r: ["#c42a27", "Ruszaj", "Move"], z: ["#23783b", "Odpoczywaj", "Rest"], s: ["#f6c21c", "Smakuj", "Taste"] }, KK = Object.keys(OKOLICE), KK2 = ["o", "r", "z", "s"];
-  let D = { s: [], linie: [] }, stary = false, info = "", k = KK[0], fil = "rosz", filP = "rosz", sel = null, kolor = false, dodaj = null, cam = { x: 0, y: 0, s: 0.2 }, cel = null, anim = {}, dirty = true, W = 0, H = 0, sm = 0.1, potw = false, cala2 = false, ja = null, bl = false, szuka = false, blad = "", str = null, ile = 15;
+  let D = { s: [], linie: [] }, stary = false, info = "", k = KK[0], fil = "rosz", filP = "rosz", sel = null, dodaj = null, cam = { x: 0, y: 0, s: 0.2 }, cel = null, anim = {}, dirty = true, W = 0, H = 0, sm = 0.1, potw = false, cala2 = false, ja = null, bl = false, szuka = false, blad = "", str = null, ile = 15;
   try {
     const z = JSON.parse(localStorage.getItem("pnw-okolica-1"));
     if (z) {
       if (OKOLICE[z.k]) k = z.k;
-      kolor = !!z.kolor;
     }
   } catch (e) {
   }
   const pam = () => {
     try {
-      localStorage.setItem("pnw-okolica-1", JSON.stringify({ k, kolor, w: document.body.dataset.w }));
+      localStorage.setItem("pnw-okolica-1", JSON.stringify({ k, w: document.body.dataset.w }));
     } catch (e) {
     }
   };
@@ -4722,14 +4733,14 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     if (f > 1 && gleb(c)) return;
     jedz(c, 320);
   };
-  const PROG = 13.25, zS = (s) => Math.log2(O().g[2] * s * 360 / 256), srod = (c) => {
+  const zS = (s) => Math.log2(O().g[2] * s * 360 / 256), prog = () => DZ() ? 13.25 : Math.min(13.25, zS(sm) + 0.35), srod = (c) => {
     const q = O().g;
     return [q[0] + (W / 2 - c.x) / c.s / q[2], q[1] - (H / 2 - c.y) / c.s / q[3]];
   }, widokO = () => {
     const r = cv.getBoundingClientRect(), q = srod(cam);
     return document.body.dataset.w === "mapa" && r.width && r.bottom > 80 && r.top < innerHeight - 80 ? { lo: q[0], la: q[1], z: zS(cam.s), r } : null;
   }, gleb = (c) => {
-    const zz = zS(c.s), v = zz >= PROG && !dodaj && window.PLANM && widokO();
+    const zz = zS(c.s), v = zz >= prog() && !dodaj && window.PLANM && widokO();
     if (!v) return false;
     const q = srod(c);
     if (!PLANM.wejdz(v, q[0], q[1], Math.min(16.5, zz + 0.5))) return false;
@@ -4738,7 +4749,10 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     cel = null;
     return true;
   };
-  window.OGOLNA = { widok: widokO, ustaw: (n, lo, la, z) => {
+  window.OGOLNA = { widok: widokO, dno: () => DZ() ? 0 : zS(sm), tu: (lo, la) => {
+    const [x, y] = wsp(la, lo), o = O();
+    return x > 0 && y > 0 && x < o.W && y < o.H;
+  }, ustaw: (n, lo, la, z) => {
     if (document.body.dataset.w !== "mapa") return null;
     const a = { lu: "lublin", lb: "lubelski", sw: "swidnicki", hr: "hrubieszowski", lc: "leczynski", za: "zamojski", zj: "zamojski", ch: "chelmski", cl: "chelmski", kr: "krasnostawski", to: "tomaszowski", bi: "bilgorajski", ja: "janowski", kk: "krasnicki", lt: "lubartowski", pu: "pulawski", op: "opolski", ry: "rycki", lk: "lukowski", ra: "radzynski", pa: "parczewski", wl: "wlodawski", bl: "bialski", bp: "bialski" }[n];
     if (a && a !== k && P.OM[a] === P.OM[k]) {
@@ -4752,7 +4766,7 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     cel = null;
     rzut = null;
     const [x, y] = wsp(la, lo), o = O();
-    cam = x > 0 && y > 0 && x < o.W && y < o.H ? doP({ x, y }, Math.max(sm, Math.min(MAX, 2 ** Math.min(z, PROG - 0.5) * 256 / 360 / o.g[2]))) : cala();
+    cam = x > 0 && y > 0 && x < o.W && y < o.H ? doP({ x, y }, Math.max(sm, Math.min(MAX, 2 ** Math.min(z, prog() - 0.3) * 256 / 360 / o.g[2]))) : cala();
     dirty = true;
     return widokO();
   } };
@@ -4888,14 +4902,19 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     });
     return UK = { kl, k, fil, lv, G, N, R };
   };
+  let mierz = "";
   const petla = () => {
     if (dirty && window.FILARY && document.body.dataset.w === "mapa" && W && cv.getClientRects().length) {
+      if (mierz !== k) miara();
       dirty = false;
       rysuj2();
     }
     requestAnimationFrame(petla);
   };
   const miara = () => {
+    const w02 = cv.clientWidth;
+    if (w02) mierz = k;
+    if (w02) $("omw").style.setProperty("--omh", Math.round(Math.max(300, w02 * O().H / O().W)) + "px");
     const r = { width: cv.clientWidth, height: cv.clientHeight };
     if (!r.width) return;
     const pel = !W || cam.s <= sm * 1.02, d = Math.min(2.5, window.devicePixelRatio || 1);
@@ -4911,7 +4930,13 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     dirty = true;
   };
   if (window.ResizeObserver) {
-    const zrobRozmiar = new ResizeObserver(miara);
+    let rR = 0;
+    const zrobRozmiar = new ResizeObserver(() => {
+      if (!rR) rR = requestAnimationFrame(() => {
+        rR = 0;
+        miara();
+      });
+    });
     zrobRozmiar.observe(cv);
   } else addEventListener("resize", miara);
   const pal = /* @__PURE__ */ new Map();
@@ -5005,16 +5030,21 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     if (e.deltaY < 0) gleb(cam);
   }, { passive: false });
   const miasto = () => setTimeout(() => P.naMiasto(P.OM[k]), 60);
+  const wSrodku = () => {
+    const x = $("okp").querySelector("[aria-pressed=true]");
+    if (x) $("okp").scrollLeft = x.offsetLeft - $("okp").offsetLeft - ($("okp").clientWidth - x.offsetWidth) / 2;
+  }, naGore = () => $("omw").scrollIntoView({ behavior: ruch.matches ? "auto" : "smooth", block: "start" });
   const naMape = (a) => {
     if (a === k) return;
     k = a;
     info = "";
     miasto();
     cel = null;
+    miara();
     cam = cala();
     pam();
     opis2();
-    $("okp").querySelector("[aria-pressed=true]").scrollIntoView({ block: "nearest", inline: "center" });
+    wSrodku();
   };
   const wybierz = (i, skok, a) => {
     if (a) naMape(a);
@@ -5202,13 +5232,15 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     sel = null;
     dodaj = null;
     cel = null;
+    miara();
     cam = cala();
     pam();
     opis2();
     karta2();
-    $("okp").querySelector("[aria-pressed=true]").scrollIntoView({ block: "nearest", inline: "center" });
+    wSrodku();
+    naGore();
   };
-  $("okf").onclick = (e) => {
+  $("okdz").onclick = $("okf").onclick = (e) => {
     const q = e.target.closest("[data-f]");
     if (q) {
       const p = fil, f = q.dataset.f;
@@ -5226,7 +5258,7 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
       }
       opis2();
       if (DZ()) calyDzien();
-      const n = $("okf").querySelector('[data-f="'.concat(f, '"]'));
+      const n = f === "dz" ? $("okdz") : $("okf").querySelector('[data-f="'.concat(f, '"]'));
       if (n) n.focus({ preventScroll: true });
     }
   };
@@ -5240,17 +5272,12 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     const q = e.target.closest("[data-i]");
     if (q) wybierz(q.dataset.i, true, q.dataset.o);
   };
-  $("okk").onclick = () => {
-    kolor = !kolor;
-    pam();
-    opis2();
-  };
   $("oz1").onclick = () => krok(2);
   $("oz2").onclick = () => krok(0.5);
   $("oz3").onclick = () => jedz(cala());
   $("okl").onclick = () => {
     const q = miejsca().filter((m) => !byl(m) && wid(m) && m.id !== sel);
-    if (q.length) wybierz(q[Math.floor(Math.random() * q.length)].id);
+    if (q.length) wybierz(q[Math.floor(Math.random() * q.length)].id, true);
   };
   $("opz").onclick = () => {
     widok("plan", 1);
@@ -5318,7 +5345,7 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     widok(d.w, 1);
     if (d.k) {
       jedz(cala());
-      $("okp").querySelector("[aria-pressed=true]").scrollIntoView({ block: "nearest", inline: "center" });
+      wSrodku();
     }
   });
   addEventListener("pnw-mapa", (e) => {
@@ -5344,8 +5371,7 @@ window.KAFLE = /* @__PURE__ */ ((ik) => {
     if (w === "mapa") {
       miara();
       if (stary) odswiez();
-      const x = $("okp").querySelector("[aria-pressed=true]");
-      if (x) $("okp").scrollLeft = x.offsetLeft - $("okp").offsetLeft - ($("okp").clientWidth - x.offsetWidth) / 2;
+      wSrodku();
     }
   };
   $("nm").onclick = () => widok("mapa", 1);
@@ -6175,6 +6201,7 @@ const LAD = [[-596, -800, -3, -5, -3, -5, -21, 1, -22, 0, -12, 3, 0, 1, -6, 2, 2
       bylo = document.activeElement;
       byly = scrollY;
       zM = !!v;
+      zP = v && o.do ? og0.dno() : 0;
     }
     clearTimeout(zeg);
     delete B.dataset.zn;
@@ -7420,7 +7447,12 @@ const LAD = [[-596, -800, -3, -5, -3, -5, -21, 1, -22, 0, -12, 3, 0, 1, -6, 2, 2
     };
     ani = requestAnimationFrame(f);
   };
+  let zP = 0;
   const zoom = (d, px, py) => {
+    if (d < 0 && zP && z + d < zP - 0.1) {
+      zP = 0;
+      return zamknij(2);
+    }
     if (d < 0 && z <= MINZ + 0.01) {
       pod -= d;
       if (pod > 0.3 && zM) return zamknij();
@@ -7962,7 +7994,7 @@ const LAD = [[-596, -800, -3, -5, -3, -5, -21, 1, -22, 0, -12, 3, 0, 1, -6, 2, 2
     cancelAnimationFrame(ani);
     document.body.classList.remove("plo");
     scrollTo(0, byly);
-    const v = zM && szybko !== 1 && og && og.ustaw(ktora(cx, cy) || k, cx, cy, z);
+    const v = zM && szybko !== 1 && og && og.ustaw(szybko === 2 && og.tu(cx, cy) ? "" : ktora(cx, cy) || k, cx, cy, z);
     if (!v || bezR()) return kon();
     B.dataset.zn = 1;
     const q = wRam(v);

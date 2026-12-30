@@ -8251,21 +8251,22 @@ const LAD = [[-596, -800, -3, -5, -3, -5, -21, 1, -22, 0, -12, 3, 0, 1, -6, 2, 2
   const naMape = () => document.querySelectorAll('a[href*="destination="]:not([data-nmk])').forEach((a) => {
     a.setAttribute("data-nmk", "");
     const m = /destination=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/.exec(a.href);
-    if (!m || /[?&]origin=/.test(a.href) || a.closest("#plm,#kod,.oi") || a.parentNode.querySelector("[data-pw],[data-pt],[data-km]")) return;
+    if (!m || /[?&]origin=/.test(a.href) || a.closest("#plm,#kod,.dt .oi,.lil .pkg") || a.parentNode.querySelector("[data-pw],[data-pt],[data-km]")) return;
     gdzieM(+m[1], +m[2], () => {
       if (!a.parentNode) return;
-      const b = document.createElement("button");
+      const b = document.createElement("button"), ik = a.closest(".lil .oi");
       b.type = "button";
-      b.className = a.classList.contains("wb") ? "wb wa" : "nmp";
+      b.className = ik ? "" : a.classList.contains("wb") ? "wb wa" : "nmp";
       b.setAttribute("data-nm", m[1] + "," + m[2]);
-      b.textContent = t().na;
-      a.parentNode.insertBefore(b, a);
+      if (ik) b.innerHTML = LIIKO(2) + t().na;
+      else b.textContent = t().na;
+      a.parentNode.insertBefore(b, ik ? a.nextSibling : a);
     });
   });
   new MutationObserver(naMape).observe(document.body, { childList: true, subtree: true });
   naMape();
   $("lang").addEventListener("click", () => setTimeout(() => document.querySelectorAll("[data-nm]").forEach((b) => {
-    b.textContent = t().na;
+    if (!b.closest(".lil")) b.textContent = t().na;
   }), 0));
   document.addEventListener("click", (e) => {
     const x = e.target;

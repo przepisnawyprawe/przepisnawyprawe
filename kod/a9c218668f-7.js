@@ -2709,11 +2709,11 @@ var _a, _b;
 ;{
   const $ = (i) => document.getElementById(i), P = window.PNW, e = P.esc, en = () => +(P.S().lang === "en");
   const T = [
-    { h: "Co robimy teraz?", s: "Powiedz, ile macie czasu. Pokażemy, co jest blisko i zdążycie to zobaczyć.", cz: ["1 godzina", "2 godziny", "Pół dnia"], pa: "Pada", ma: "Z maluchem", gp: "Szukaj blisko mnie", gs: "Szukam Was na mapie…", gj: "Szukamy blisko Was", ge: "Telefon nie podał położenia. Pokazujemy miejsca od punktu startu.", gd: (n) => "Jesteście daleko od miast, które znamy. Pokazujemy: ".concat(n, "."), od: (n) => "Liczymy drogę od: ".concat(n), min: (m, j) => "".concat(m, " min ").concat(j ? "autem" : "pieszo"), do: (h) => "czynne do ".concat(h), zw: (h) => "zwykle do ".concat(h, ", dziś sprawdź"), od2: (h) => "otwarcie o ".concat(h), uk: "godziny do sprawdzenia", za: "zawsze dostępne", da: "pod dachem", wi: "Dziś święto albo dzień przedświąteczny. Sprawdź godziny, zanim ruszycie.", pr: "Prowadź", pl: "Ułóż z tego wyprawę na dziś", nic: "O tej porze nic pewnego nie znamy. Spróbuj z dłuższym czasem albo zajrzyj rano.", go: "Gotowe. Plan na dziś jest niżej. Poprzedni wróci po „Cofnij”.", nm: "W tym czasie nie udało się ułożyć planu. Wybierz jedno miejsce z listy." },
-    { h: "What shall we do now?", s: "Tell us how much time you have. We will show what is close and fits in.", cz: ["1 hour", "2 hours", "Half a day"], pa: "It’s raining", ma: "With a toddler", gp: "Search near me", gs: "Finding you on the map…", gj: "Searching near you", ge: "Your phone did not share a location. Showing places from the starting point.", gd: (n) => "You are far from the cities we know. Showing: ".concat(n, "."), od: (n) => "Distances from: ".concat(n), min: (m, j) => "".concat(m, " min ").concat(j ? "by car" : "on foot"), do: (h) => "open until ".concat(h), zw: (h) => "usually until ".concat(h, ", check today"), od2: (h) => "opens at ".concat(h), uk: "check opening hours", za: "always open", da: "indoors", wi: "Today is a public holiday or the day before one. Check the hours before you go.", pr: "Directions", pl: "Make a trip for today", nic: "We know nothing certain at this hour. Try a longer time or come back in the morning.", go: "Done. Today’s plan is below. “Undo” brings the previous one back.", nm: "We could not fit a plan into this time. Pick one place from the list." }
+    { h: "Ile masz czasu", jest: (h) => "Jest ".concat(h, ". Najlepiej teraz:"), tez: "Też zdążysz", inna: "Pokaż inną propozycję", zi: (a, b) => "".concat(a, " z ").concat(b), dod: "Dodaj do planu", wpl: "W planie. Usuń", cz: ["Godzina", "2 godziny", "4 godziny", "Pół dnia", "Cały dzień"], gp: "Licz ode mnie", gw: "Wyłącz", gs: "Szukam Cię na mapie…", gj: "Szukam blisko Ciebie.", ge: "Telefon nie podał położenia.", gd: (n) => "Daleko stąd do miast, które znamy. Pokazuję: ".concat(n, "."), od: (n) => "Droga liczona od: ".concat(n, "."), min: (m, j) => "".concat(m, " min ").concat(j ? "autem" : "pieszo"), do: (h) => "czynne do ".concat(h), zw: (h) => "zwykle do ".concat(h, ", dziś sprawdź"), od2: (h) => "otwarcie o ".concat(h), uk: "godziny do sprawdzenia", za: "zawsze dostępne", wi: "Dziś święto albo dzień przedświąteczny. Sprawdź godziny, zanim ruszysz.", pr: "Prowadź", pl: "Ułóż z tego plan na dziś", nic: "O tej porze nic pewnego nie znamy. Wybierz dłuższy czas albo zajrzyj rano.", go: "ok", nm: "W tym czasie nie udało się ułożyć planu. Wybierz jedno miejsce z listy." },
+    { h: "How much time do you have", jest: (h) => "It is ".concat(h, ". Best right now:"), tez: "You can also make it to", inna: "Show another idea", zi: (a, b) => "".concat(a, " of ").concat(b), dod: "Add to plan", wpl: "In your plan. Remove", cz: ["1 hour", "2 hours", "4 hours", "Half a day", "Whole day"], gp: "Start from me", gw: "Turn off", gs: "Finding you on the map…", gj: "Searching near you.", ge: "Your phone did not share a location.", gd: (n) => "You are far from the cities we know. Showing: ".concat(n, "."), od: (n) => "Distances from: ".concat(n, "."), min: (m, j) => "".concat(m, " min ").concat(j ? "by car" : "on foot"), do: (h) => "open until ".concat(h), zw: (h) => "usually until ".concat(h, ", check today"), od2: (h) => "opens at ".concat(h), uk: "check opening hours", za: "always open", wi: "Today is a public holiday or the day before one. Check the hours before you go.", pr: "Directions", pl: "Make a plan for today", nic: "We know nothing certain at this hour. Try a longer time or come back in the morning.", go: "ok", nm: "We could not fit a plan into this time. Pick one place from the list." }
   ];
-  const MI = [60, 120, 240];
-  let cz = -1, pa = false, ma = false, ja = null, gps = "", mow = "";
+  const MI = [60, 120, 240, 360, 600];
+  let cz = 1, ter = null, ja = null, gps = "", mow = "";
   const hm = (t) => String(t / 60 | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"), ymd = (d) => "".concat(d.getFullYear(), "-").concat(String(d.getMonth() + 1).padStart(2, "0"), "-").concat(String(d.getDate()).padStart(2, "0"));
   const pun = (C, la, lo) => [(lo - C.baza[0]) * 1e5, (la - C.baza[1]) * 1e5], met = (C, a, b) => Math.hypot((a[0] - b[0]) * Math.cos(C.lat * Math.PI / 180), a[1] - b[1]) * 1.1132 * 1.3;
   const szukaj = () => {
@@ -2722,9 +2722,9 @@ var _a, _b;
       const o = [];
       for (const i in C.miejsca) {
         const q = C.miejsca[i], a = C.P[q.pt || i];
-        if (!a || q.kosc || q.lok || q.fix || q.we || q.st || q.sez && !q.sez.includes(m) || pa && q.out || ma && (q.dor || (q.g || []).includes("pub"))) continue;
-        const d = met(C, skad, a), au = d > 1800 && S.jak !== "pieszo", w2 = Math.max(1, Math.round(au ? 7 + d / 500 : d / (ma ? 50 : 70))), h = hrs(i);
-        if (h === null || w2 > B / 3) continue;
+        if (!a || q.kosc || q.lok || q.fix || q.we || q.st || q.sez && !q.sez.includes(m)) continue;
+        const d = met(C, skad, a), au = d > 1800 && S.jak !== "pieszo", w2 = Math.max(1, Math.round(au ? 7 + d / 500 : d / 70)), h = hrs(i);
+        if (h === null || w2 > Math.min(B / 3, 60)) continue;
         let s = t + w2;
         if (h) {
           if (h[0] > s + 20) continue;
@@ -2735,9 +2735,7 @@ var _a, _b;
         if (!h && !q.out && (s < 540 || kon > 1080)) continue;
         if (q.out && !q.lit && kon > sun + 10) continue;
         if (q.out && s < 360) continue;
-        const g = q.g || [];
         let p = q.pr * 1.2 - w2 / 6 - (h || q.out ? 0 : 3) - (sw && h ? 4 : 0) - (q.mapa ? 2 : 0);
-        if (ma) p += (g.includes("kids") ? 6 : 0) + (g.includes("green") ? 2 : 0) + (q.wc ? 1 : 0) - (q.food ? 0 : g.includes("muz") ? 1 : 0);
         if (q.food && Math.abs(t - 810) > 120) p -= 2;
         o.push({ i, q, w: w2, au, h, s, p });
       }
@@ -2755,27 +2753,28 @@ var _a, _b;
   };
   const swieto = () => P.naDzis(ymd(/* @__PURE__ */ new Date()), (a, b, s) => s);
   const chip = (d, n, z) => '<button type="button" '.concat(d, ' aria-pressed="').concat(z, '">').concat(n, "</button>");
+  const mam = (i) => P.stanP().moj && P.S().items.some((q) => q.id === i), tr = () => document.body.dataset.zk === "ter";
   const rys = () => {
-    const l = T[en()], C = P.C(), n = en();
+    if (!tr()) return;
+    const l = T[en()], C = P.C(), n = en(), d = /* @__PURE__ */ new Date();
     $("teh").textContent = l.h;
-    $("tes").textContent = l.s;
-    $("tec").innerHTML = l.cz.map((x, k) => chip('data-c="'.concat(k, '"'), x, cz === k)).join("") + "<i></i>" + chip("data-p", l.pa, pa) + chip("data-m", l.ma, ma);
-    if (cz < 0) {
-      $("tel").innerHTML = "";
+    $("tec").innerHTML = l.cz.map((x2, k) => chip('data-c="'.concat(k, '"'), x2, cz === k)).join("");
+    const w = szukaj(), sw = swieto(), mia = $("miasto").selectedOptions[0].textContent, x = w.find((q) => q.i === ter) || w[0], nr = w.indexOf(x);
+    ter = x ? x.i : null;
+    $("teg").innerHTML = e(gps === "s" ? l.gs : ja ? l.gj : gps === "d" ? l.gd(mia) : (gps === "e" ? l.ge + " " : "") + l.od(C.miejsca[P.S().start].n[n])) + ' <button type="button" data-g aria-pressed="'.concat(!!ja || gps === "s", '">').concat(ja || gps === "s" ? l.gw : l.gp, "</button>");
+    const op = (x2) => [l.min(x2.w, x2.au), x2.h ? x2.h[0] > x2.s - x2.w && x2.s === x2.h[0] ? l.od2(hm(x2.h[0])) : (sw ? l.zw : l.do)(hm(x2.h[1])) : x2.q.out && x2.q.f ? l.za : l.uk].join(", ");
+    if (!x) {
+      $("tel").innerHTML = '<div class="tek"><p>'.concat(l.nic, "</p></div>");
       return;
     }
-    const w = szukaj(), sw = swieto(), mia = $("miasto").selectedOptions[0].textContent;
-    $("tel").innerHTML = '<p class="teg">'.concat(gps === "s" ? l.gs : ja ? l.gj : (gps === "e" ? l.ge + " " : gps === "d" ? l.gd(mia) + " " : "") + (gps === "d" ? "" : l.od(C.miejsca[P.S().start].n[n])), "</p>").concat(ja || gps === "s" ? "" : '<button type="button" data-g>'.concat(l.gp, "</button>")).concat(sw ? '<p class="tew">'.concat(l.wi, "</p>") : "") + (w.length ? "<ol>".concat(w.map((x) => {
-      const a = C.P[x.q.pt || x.i], la = (C.baza[1] + a[1] / 1e5).toFixed(5), lo = (C.baza[0] + a[0] / 1e5).toFixed(5), o = [l.min(x.w, x.au), x.h ? x.h[0] > x.s - x.w && x.s === x.h[0] ? l.od2(hm(x.h[0])) : (sw ? l.zw : l.do)(hm(x.h[1])) : x.q.out && x.q.f ? l.za : l.uk];
-      if (pa) o.push(l.da);
-      return '<li class="'.concat(x.q.k, '"><b>').concat(e(x.q.n[n]), "</b><p>").concat(o.join(", "), "</p><p>").concat(e(x.q.d[n]), "</p>").concat(window.PARKING && (x.au || x.q.wc) ? window.PARKING(x.au ? x.q : { wc: x.q.wc }, n) : "", '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=').concat(la, ",").concat(lo, "&travelmode=").concat(x.au ? "driving" : "walking", '">').concat(l.pr, "</a></li>");
-    }).join(""), "</ol>").concat(cz ? '<button type="button" data-u class="teu">'.concat(l.pl, "</button>") : "") : "<p>".concat(l.nic, "</p>")) + '<p role="status">'.concat(mow, "</p>");
+    const a = C.P[x.q.pt || x.i], la = (C.baza[1] + a[1] / 1e5).toFixed(5), lo = (C.baza[0] + a[0] / 1e5).toFixed(5), jp = mam(x.i);
+    $("tel").innerHTML = '<div class="nts"><p>'.concat(l.jest(hm(d.getHours() * 60 + d.getMinutes())), '</p><h2><span class="gn ').concat(x.q.k, '"></span>').concat(e(x.q.n[n]), '</h2><p class="teo">').concat(op(x), "</p><p>").concat(e(x.q.d[n]), "</p>").concat(window.PARKING && (x.au || x.q.wc) ? window.PARKING(x.au ? x.q : { wc: x.q.wc }, n) : "").concat(sw ? '<p class="tew">'.concat(l.wi, "</p>") : "", '<div class="tep"><a target="_blank" rel="noopener" data-nmk href="https://www.google.com/maps/dir/?api=1&destination=').concat(la, ",").concat(lo, "&travelmode=").concat(x.au ? "driving" : "walking", '">').concat(l.pr, '</a><button type="button" data-d aria-pressed="').concat(jp, '">').concat(jp ? l.wpl : l.dod, "</button></div>").concat(w.length > 1 ? '<button type="button" data-i>'.concat(l.inna, '</button><p class="ten">').concat(l.zi(nr + 1, w.length), "</p>") : "", "</div>").concat(w.length > 1 ? '<div class="tek"><h3>'.concat(l.tez, "</h3>").concat(w.filter((q) => q !== x).map((q) => '<button type="button" data-w="'.concat(e(q.i), '"><i class="gn ').concat(q.q.k, '"></i><span><b>').concat(e(q.q.n[n]), "</b><small>").concat(op(q), "</small></span></button>")).join(""), "</div>") : "").concat(cz && w.some((q) => q.q.k !== "z") ? '<button type="button" data-u class="teu">'.concat(l.pl, "</button>") : "", '<p role="status">').concat(mow, "</p>");
   };
   const uloz = () => {
-    const n = /* @__PURE__ */ new Date(), t = Math.ceil((n.getHours() * 60 + n.getMinutes() + 5) / 5) * 5, k = Math.min(1435, t + MI[cz]);
+    const n = /* @__PURE__ */ new Date(), t = Math.ceil((n.getHours() * 60 + n.getMinutes() + 5) / 5) * 5, k = Math.min(1435, t + MI[cz], Math.max(1320, t + 120));
     if (k - t < 45) return mow = T[en()].nm;
-    const w = szukaj().filter((x) => x.q.k !== "z").slice(0, cz === 1 ? 2 : 3).map((x) => x.i);
-    mow = P.naTeraz({ date: ymd(n), from: hm(t), to: hm(k), rain: pa, pace: ma ? "kid" : P.S().pace, need: ma ? ["near"] : [], who: ma ? "fam" : P.S().who, ok: ma ? "maluch" : P.S().ok, likes: ma ? ["kids", "green", "ice"] : P.S().likes.filter((x) => x !== "lunch") }, w) ? T[en()].go : T[en()].nm;
+    const w = szukaj().filter((x) => x.q.k !== "z").slice(0, cz + 1).map((x) => x.i);
+    mow = P.naTeraz({ date: ymd(n), from: hm(t), to: hm(k), rain: false, pace: P.S().pace, need: [], who: P.S().who, ok: P.S().ok, likes: P.S().likes.filter((x) => x !== "lunch" || cz > 2) }, w) ? T[en()].go : T[en()].nm;
   };
   const znajdz = () => {
     if (!navigator.geolocation) {
@@ -2807,33 +2806,66 @@ var _a, _b;
   $("ter").onclick = (x) => {
     const b = x.target.closest("button");
     if (!b) return;
-    const d = b.dataset;
+    const d = b.dataset, fo = (q) => {
+      const c = $("ter").querySelector(q);
+      if (c) c.focus({ preventScroll: true });
+    };
     mow = "";
-    if ("c" in d) cz = cz === +d.c ? -1 : +d.c;
-    else if ("p" in d) {
-      pa = !pa;
-      if (cz < 0) cz = 1;
-    } else if ("m" in d) {
-      ma = !ma;
-      if (cz < 0) cz = 1;
-    } else if ("g" in d) return znajdz();
-    else if ("u" in d) {
-      uloz();
+    if ("g" in d) {
+      if (ja || gps === "s") {
+        ja = null;
+        gps = "";
+        rys();
+      } else znajdz();
+      return fo("[data-g]");
+    }
+    if ("d" in d) {
+      if (mam(ter)) P.bezMapy(P.S().items.find((q) => q.id === ter).u);
+      else P.dodaj(ter);
       rys();
-      if (mow !== T[en()].go) return;
-      if (window.IDZ) IDZ("r", "plan");
-      $("sum").scrollIntoView({ block: "center" });
+      return fo("[data-d]");
+    }
+    if ("i" in d) {
+      const w = szukaj();
+      if (w.length) ter = w[(w.findIndex((q) => q.i === ter) + 1) % w.length].i;
+      rys();
+      return fo("[data-i]");
+    }
+    if ("w" in d) {
+      ter = d.w;
+      rys();
+      const k = $("tel").querySelector(".nts"), h = k.querySelector("h2");
+      k.scrollIntoView({ block: "center" });
+      h.tabIndex = -1;
+      h.focus({ preventScroll: true });
       return;
     }
-    const s = "c" in d ? '[data-c="'.concat(d.c, '"]') : "p" in d ? "[data-p]" : "[data-m]";
+    if ("u" in d) {
+      uloz();
+      if (mow !== T[en()].go) {
+        rys();
+        return;
+      }
+      mow = "";
+      IDZ("r", "plan");
+      dispatchEvent(new Event("pnw-gotowy"));
+      return;
+    }
+    if (!("c" in d)) return;
+    cz = +d.c;
+    ter = null;
     rys();
-    $("tec").querySelector(s).focus({ preventScroll: true });
+    fo('[data-c="'.concat(d.c, '"]'));
   };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && tr()) rys();
+  });
   let bm = P.S().miasto;
   addEventListener("pnw-plan", () => {
     if (P.S().miasto !== bm) {
       bm = P.S().miasto;
       mow = "";
+      ter = null;
       if (gps !== "s" && ja && met(P.C(), pun(P.C(), ja.la, ja.lo), P.C().P[P.C().start]) > 4e4) ja = null;
     }
     rys();
@@ -5789,7 +5821,7 @@ window.MUZYKA = {
       return o.filter((g2) => wez(t, g2)[0])[0] || o[0];
     },
     ekran: (t, g, ile, kom) => {
-      const l = T[en()], pl = P.plan().map((x) => x.key);
+      const l = T[en()], pl = P.stanP().moj ? P.plan().map((x) => x.key) : [];
       TT = t;
       SP = [];
       LI = [];
@@ -6002,6 +6034,7 @@ window.MUZYKA = {
       o: ["Stadion Górnika Łęczna"]
     }
   };
+  const kl = (q) => q.d ? "k/" + q.n : id(q), KLK = (A, ile) => !!LIKOM(A.slice(0, ile).map((x) => kl(x[1])));
   const naK = (k) => k.d && k.d !== "z" && KARTY[k.n];
   const kartaK = (q, pl) => {
     const n = en(), l = t();
@@ -6022,11 +6055,11 @@ window.MUZYKA = {
       return o.indexOf(g) >= 0 ? g : o.filter((q) => wez(q)[0])[0] || o[0];
     },
     ekran: (g, ile, kom) => {
-      const l = t(), pl = P.plan().map((q) => q.key), o = ["k", "h", "o"].filter((q) => wez(q)[1].length), [tu, A0] = wez(g), KA = g === "k" && tu ? Object.keys(KARTY).filter((n) => A0.some((q) => naK(q[1]) && q[1].n === n)) : [], A = A0.filter((q) => !(KA.length && naK(q[1]))), ma = window.PLANM && PLANM.dla(P.S().miasto);
-      return '<div class="wrap szu">'.concat(ma ? '<button type="button" class="wodg spog" data-woda="'.concat(g, '"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="').concat(PI, '"/></svg><b>').concat(l.bt, "</b></button>") : "", '<div class="lif">').concat(o.map((q) => '<button type="button" data-n="'.concat(q, '" aria-pressed="').concat(q === g, '">').concat(l[q], "</button>")).join(""), '</div><p class="sn">').concat(g === "k" ? l.ter : g === "o" ? l.or : l.sz, '</p><p id="lim" role="status">').concat(kom || "", "</p>").concat(tu ? "" : '<p class="sn">'.concat(l.bl, "</p>"), "<ul>").concat(KA.map((n) => kartaK(KARTY[n], pl)).join("")).concat(A.slice(0, ile).map(([d, q]) => {
+      const l = t(), pl = P.stanP().moj ? P.plan().map((q) => q.key) : [], o = ["k", "h", "o"].filter((q) => wez(q)[1].length), [tu, A0] = wez(g), KA = g === "k" && tu ? Object.keys(KARTY).filter((n) => A0.some((q) => naK(q[1]) && q[1].n === n)) : [], A = A0.filter((q) => !(KA.length && naK(q[1]))), ma = window.PLANM && PLANM.dla(P.S().miasto);
+      return '<div class="wrap szu">'.concat(ma ? '<button type="button" class="wodg spog" data-woda="'.concat(g, '"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="').concat(PI, '"/></svg><b>').concat(l.bt, "</b></button>") : "", '<div class="lif">').concat(o.map((q) => '<button type="button" data-n="'.concat(q, '" aria-pressed="').concat(q === g, '">').concat(l[q], "</button>")).join(""), "</div>").concat(g === "k" ? '<p class="sn">'.concat(l.ter, "</p>") : "").concat(KLK(A, ile) ? '<p id="lim" role="status">'.concat(kom || "", "</p>") : "").concat(tu ? "" : '<p class="sn">'.concat(l.bl, "</p>")).concat(KA.length ? "<ul>".concat(KA.map((n) => kartaK(KARTY[n], pl)).join(""), "</ul>") : "", '<ul class="lil">').concat(A.slice(0, ile).map(([d, q]) => {
         const k = q.d ? q : null, m = k ? k.m : q;
-        return "<li><h3>".concat(e(k ? k.n : m.n[en()]), "</h3><p>").concat(k ? "<b>".concat(e(dys(k)), "</b>").concat(m ? "<br>" + e(m.n[en()] + (m.a ? ", " + adr(m) : "")) : "") : e([m.n[0].indexOf(m.to) < 0 ? m.to : "", adr(m)].filter(Boolean).join(", ")), "</p>").concat(k && !m ? "<p>".concat(e(k.u[en()]), "</p>") : '<p class="sn">'.concat(dl(d), "</p>")).concat(!k && m.K.length ? "<p>".concat(l.gr, ": ").concat(m.K.map((q2) => e(q2.n + " (" + dys(q2).toLowerCase() + ")")).join(", "), "</p>") : "", '<div class="lib">').concat(m ? guz(m, pl) + pro(m) : "").concat(k ? str(k) : "", "</div>").concat(m ? SKOKI.miejsce(id(m), m.x, m.y, false, m.n[0]) : "", "</li>");
-      }).join(""), "</ul>").concat(A.length > ile ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(A.length - ile, ")</button>") : "", '<p class="att">© OpenStreetMap contributors, © Overture Maps Foundation</p></div>');
+        return WIERSZ({ k: kl(q), n: k ? k.n : m.n[en()], p: k ? "".concat(e(dys(k))).concat(m ? "<br>" + e(m.n[en()] + (m.a ? ", " + adr(m) : "")) : "") : e([m.n[0].indexOf(m.to) < 0 ? m.to : "", adr(m)].filter(Boolean).join(", ")), d: k && !m ? "" : dl(d), cel: !!m, q: m && m.q, la: m && m.y, lo: m && m.x, w: k && k.w, u: (k && !m ? "<p>".concat(e(k.u[en()]), "</p>") : "") + (!k && m.K.length ? "<p>".concat(l.gr, ": ").concat(m.K.map((q2) => e(q2.n + " (" + dys(q2).toLowerCase() + ")")).join(", "), "</p>") : ""), g: m ? guz(m, pl) : "", r: m ? SKOKI.miejsce(id(m), m.x, m.y, false, m.n[0]) : "" });
+      }).join(""), "</ul>").concat(A.length > ile ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(A.length - ile, ")</button>") : "").concat(g === "k" ? "" : '<p class="sn">'.concat(g === "o" ? l.or : l.sz, "</p>"), '<p class="att">© OpenStreetMap contributors, © Overture Maps Foundation</p></div>');
     },
     // warstwa mapy
     wczytaj: () => Promise.resolve(),
@@ -6172,7 +6205,7 @@ window.MUZYKA = {
     opis: (q) => gdz(q),
     wszystkie: D,
     ekran: (ile, kom) => {
-      const l = t(), pl = P.plan().map((q) => q.key), [tu, A] = wez(), ma = window.PLANM && PLANM.dla(P.S().miasto);
+      const l = t(), pl = P.stanP().moj ? P.plan().map((q) => q.key) : [], [tu, A] = wez(), ma = window.PLANM && PLANM.dla(P.S().miasto);
       return '<div class="wrap szu lgd">'.concat(ma ? '<button type="button" class="wodg lego" data-woda="e"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="'.concat(PI, '"/></svg><b>').concat(l.bt, "</b></button>") : "", '<p class="sn">').concat(l.op, '</p><p id="lim" role="status">').concat(kom || "", "</p>").concat(tu ? "" : '<p class="sn">'.concat(l.bl, "</p>"), "<ul>").concat(A.slice(0, ile).map(([d, q]) => {
         const j = pl.indexOf(id(q)) >= 0;
         return "<li><h3>".concat(e(q.n[en()]), '</h3><p class="sn">').concat(gdz(q), " · ").concat(dl(d), "</p>").concat(tresc(q), '<div class="lib"><button type="button" data-x="').concat(e(id(q)), '"').concat(j ? " disabled" : "", ">").concat(j ? l.jest : l.do, "</button>").concat(pro(q)).concat(zro(q), "</div>").concat(SKOKI.miejsce(id(q), q.x, q.y, false, q.w[0]), "</li>");
@@ -6543,6 +6576,8 @@ window.MUZYKA = {
     if (co) setTimeout(() => {
       const x = [].slice.call(document.querySelectorAll("#lis li")).filter((x2) => x2.querySelector("h3") && x2.querySelector("h3").textContent === co)[0];
       if (x) {
+        const r = x.querySelector("[aria-expanded=false][data-ro]");
+        if (r) r.click();
         x.tabIndex = -1;
         x.focus({ preventScroll: true });
         scrollTo(0, Math.max(0, x.getBoundingClientRect().top + scrollY - 90));
@@ -6640,7 +6675,18 @@ window.MUZYKA = {
     }
     return o;
   };
-  let kom = "";
+  let kom = "", rot = "";
+  const LIK = ["M3 11l18-8-8 18-2-8z", "M12 3a9 9 0 1 0 .1 0zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 6.500a2.500 2.500 0 1 0 .1 0z"], svgL = (i) => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.concat(LIK[i], '"/></svg>');
+  window.LIIKO = svgL;
+  const wpl = () => {
+    const n = P.plan().length;
+    return P.stanP().moj && n ? '<button type="button" data-pl class="nmp">'.concat(T[en()].wp(n), "</button>") : "";
+  };
+  window.WIERSZ = (o) => {
+    const l = T[en()], j = o.k === rot;
+    return '<li data-lk="'.concat(esc(o.k), '"').concat(j ? ' class="rzw"' : "", '><div class="lir"><div><h3><button type="button" data-ro aria-expanded="').concat(j, '">').concat(esc(o.n), "</button></h3>").concat(o.p ? "<p>".concat(o.p, "</p>") : "", "</div>").concat(o.d ? "<b>".concat(o.d, "</b>") : "", '</div><div class="lrz">').concat(o.u || "", '<div class="oi">').concat(o.cel === false ? "" : '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='.concat(o.q ? encodeURIComponent(o.q) : o.la + "," + o.lo, '">').concat(svgL(0)).concat(l.pr, "</a>")).concat(o.w ? '<a target="_blank" rel="noopener" href="'.concat(esc(o.w), '">').concat(svgL(1)).concat(o.wn || l.str, "</a>") : "", "</div>").concat(o.g || "").concat(j && kom ? '<p id="lim" role="status">'.concat(kom, "</p>").concat(wpl()) : "").concat(o.r || "", "</div></li>");
+  };
+  window.LIKOM = (L, p) => L.indexOf(rot) >= 0 && kom ? "" : '<p id="lim" role="status">'.concat(kom, "</p>").concat(p === void 0 ? wpl() : p);
   const nocl = () => {
     const l = T[en()], n = en(), C = P.C(), ku = t === "kul", at = t === "atr", je = t === "jed", no = t === "noc", dd = DZ[t] && dzi(t), dk = (x) => x === "w" && (t === "dro" || t === "bas") ? t[0] + "w" : t === "rel" && (x === "o" || x === "r") ? "r" + x : x, zl = ZT[t], bz = BT[t], c = P.S().miasto, m = +P.S().date.slice(5, 7), zi = m < 4 || m > 10, N = dd || (at ? atra(c) : (ku ? KULTURA : je ? JEDZENIE : zl ? ZIELEN : bz ? { [c]: { [bz]: zab(c, bz) } } : NOCLEGI)[c]), g = (dd ? DZ[t] : zl || bz ? [zl || bz] : ku ? ["m", "w", "k", "t"] : at ? zi ? ["n", "s", "l", "b", "q", "g", "p", "z", "w", "r", "k", "j"] : ["q", "p", "g", "z", "j", "w", "r", "k", "l", "n", "s", "b"] : je ? ["c", "r", "p", "m", "k", "l", "w"] : ["h", "s", "p", "m", "d", "a", "o", "k", "n"]).filter((x) => N[x]);
     if (g.indexOf(ng) < 0) ng = g[0];
@@ -6651,11 +6697,11 @@ window.MUZYKA = {
       const z2 = w[5] ? 0 : zna.filter((x) => TOSAMO(x[1], x[2], x[3], w[0], w[2], w[3], C.nazwa[0]))[0];
       return [Math.hypot((w[2] - C.lon) * kos, w[3] - C.lat) * 111.3, z2 ? [w[0], w[1], w[2], w[3], w[4], z2[0]] : w];
     }).sort((a, b) => a[0] - b[0]).filter((x, i, A) => !A.slice(0, i).some((y) => TOSAMO(y[1][0], y[1][2], y[1][3], x[1][0], x[1][2], x[1][3], C.nazwa[0])));
-    const pl = P.plan().map((x) => x.key), idx = (w) => w[5] || "@x/" + c + "/" + (ku ? "k" : at ? "a" : je ? "j" : zl ? "l" : bz ? "b" : "n") + ng + "/" + w[0], do1 = (w) => {
+    const pl = P.stanP().moj ? P.plan().map((x) => x.key) : [], idx = (w) => w[5] || "@x/" + c + "/" + (ku ? "k" : at ? "a" : je ? "j" : zl ? "l" : bz ? "b" : "n") + ng + "/" + w[0], do1 = (w) => {
       const i = idx(w), j = pl.indexOf(i) >= 0;
       return '<button type="button" data-x="'.concat(esc(i), '"').concat(j ? " disabled" : "", ">").concat(j ? l.jest : l.do, "</button>");
     };
-    $("lis").innerHTML = '<div class="wrap">'.concat(t === "wod" && window.WODA ? WODA.guzik(c) : "").concat(zl || bz ? "" : '<div class="lif">'.concat(g.map((x) => '<button type="button" data-n="'.concat(x, '" aria-pressed="').concat(x === ng, '">').concat(dd ? l.dk[dk(x)] : (ku ? l.ko : at ? l.ao : je ? l.jo : l.no)[x], "</button>")).join(""), "</div>")).concat(no ? '<p class="skp">'.concat(l.spt, "</p>") : '<div class="kuz"><p>'.concat((dd ? l.dz[dk(ng)] : (ku ? l.kz : je ? l.jz : zl ? l.zo : bz ? l.zb : l.az)[ng])[0], "</p><p><b>").concat(l.zad, "</b> ").concat((dd ? l.dz[dk(ng)] : (ku ? l.kz : je ? l.jz : zl ? l.zo : bz ? l.zb : l.az)[ng])[1], '</p></div><p class="skp"><b>').concat(l.sk, "</b></p>"), '<p id="lim" role="status">').concat(kom, "</p>").concat(pl.length && (!no || P.S().start[0] === "@") ? '<button type="button" data-pl class="liw">'.concat(l.wp(pl.length), "</button>") : "", '<p class="sn">').concat(ku ? l.kos : at ? l.as : je ? l.js : dd || zl || bz ? l.zs : l.nos + (/[kdn]/.test(ng) ? " " + l.nok : ""), "</p><ul>").concat(L.slice(0, ile).map(([d, w]) => "<li><h3>".concat(esc(dd && n ? PONAZ(w[0]) : w[0]), "</h3>").concat(w[1] ? "<p>".concat(esc(w[1]), "</p>") : "").concat(at && ng === "j" && /kaja|kayak|spływ/i.test(w[0]) && !w[6] && !((window.NADWODA || {})[c] || {})[w[0]] ? '<p class="sn">'.concat(n ? "This may be the company’s office. Ask where the trip starts." : "To może być adres firmy. Zapytaj, skąd rusza spływ.", "</p>") : "", '<p class="sn">').concat(d.toFixed(1).replace(".", n ? "." : ","), ' km</p><div class="lib">').concat(no ? '<button type="button" data-s="'.concat(esc(idx(w)), '" aria-pressed="').concat(P.S().start === idx(w), '">').concat(P.S().start === idx(w) ? l.sj : l.sp, "</button>") : do1(w), '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=').concat(w[3], ",").concat(w[2], '">').concat(l.pr, "</a>").concat(w[4] ? '<a target="_blank" rel="noopener" href="'.concat(esc(w[4]), '">').concat(ku ? l.kr[ng] : l.str, "</a>") : "", "</div>").concat(no ? '<p class="skk"><button type="button" class="nmp" data-dn="'.concat(esc(idx(w)), '">').concat(n ? "Build a day starting here" : "Zbuduj dzień z początkiem tutaj", "</button></p>") : SKOKI.miejsce(idx(w), w[2], w[3], je, w[0], je && /[crpm]/.test(ng)), "</li>")).join(""), "</ul>").concat(L.length > ile ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(L.length - ile, ")</button>") : "").concat(bz === "s" && window.KOSC && KOSC[c] && KOSC[c].length ? '<button type="button" data-ms class="liw">'.concat(l.msz, "</button>") : "", '<p class="att">© OpenStreetMap contributors, Overture Maps Foundation</p></div>');
+    $("lis").innerHTML = '<div class="wrap">'.concat(t === "wod" && window.WODA ? WODA.guzik(c) : "").concat(zl || bz ? "" : '<div class="lif">'.concat(g.map((x) => '<button type="button" data-n="'.concat(x, '" aria-pressed="').concat(x === ng, '">').concat(dd ? l.dk[dk(x)] : (ku ? l.ko : at ? l.ao : je ? l.jo : l.no)[x], "</button>")).join(""), "</div>")).concat(LIKOM(L.slice(0, ile).map((x) => idx(x[1])), pl.length || no && P.S().start[0] === "@" ? '<button type="button" data-pl class="nmp">'.concat(l.wp(P.plan().length), "</button>") : ""), '<ul class="lil">').concat(L.slice(0, ile).map(([d, w]) => WIERSZ({ k: idx(w), n: dd && n ? PONAZ(w[0]) : w[0], p: esc(w[1] || ""), d: d.toFixed(1).replace(".", n ? "." : ",") + " km", la: w[3], lo: w[2], w: w[4], wn: ku ? l.kr[ng] : "", u: at && ng === "j" && /kaja|kayak|spływ/i.test(w[0]) && !w[6] && !((window.NADWODA || {})[c] || {})[w[0]] ? "<p>".concat(n ? "This may be the company’s office. Ask where the trip starts." : "To może być adres firmy. Zapytaj, skąd rusza spływ.", "</p>") : "", g: no ? '<button type="button" data-s="'.concat(esc(idx(w)), '" aria-pressed="').concat(P.S().start === idx(w), '">').concat(P.S().start === idx(w) ? l.sj : l.sp, "</button>") : do1(w), r: no ? '<p class="skk"><button type="button" class="nmp" data-dn="'.concat(esc(idx(w)), '">').concat(n ? "Build a day starting here" : "Zbuduj dzień z początkiem tutaj", "</button></p>") : SKOKI.miejsce(idx(w), w[2], w[3], je, w[0], je && /[crpm]/.test(ng)) })).join(""), "</ul>").concat(L.length > ile ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(L.length - ile, ")</button>") : "").concat(bz === "s" && window.KOSC && KOSC[c] && KOSC[c].length ? '<button type="button" data-ms class="liw">'.concat(l.msz, "</button>") : "").concat(no ? '<p class="skp">'.concat(l.spt, "</p>") : '<div class="kuz"><p>'.concat((dd ? l.dz[dk(ng)] : (ku ? l.kz : je ? l.jz : zl ? l.zo : bz ? l.zb : l.az)[ng])[0], "</p><p><b>").concat(l.zad, "</b> ").concat((dd ? l.dz[dk(ng)] : (ku ? l.kz : je ? l.jz : zl ? l.zo : bz ? l.zb : l.az)[ng])[1], "</p></div>"), '<p class="sn">').concat(ku ? l.kos : at ? l.as : je ? l.js : dd || zl || bz ? l.zs : l.nos + (/[kdn]/.test(ng) ? " " + l.nok : ""), '</p><p class="att">© OpenStreetMap contributors, Overture Maps Foundation</p></div>');
   };
   const MIE = [["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"], ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]];
   const dzis = () => {
@@ -6719,19 +6765,19 @@ window.MUZYKA = {
       return;
     }
     if (t === "lgd") {
-      const k2 = P.plan().length;
+      const k2 = P.stanP().moj ? P.plan().length : 0;
       $("lis").innerHTML = LEGENDY.ekran(ile, kom + (k2 ? "".concat(kom ? "<br>" : "", '<button type="button" data-pl class="nmp">').concat(T[en()].wp(k2), "</button>") : ""));
       return;
     }
     if (t === "spo") {
       ng = SPORT.grupa(ng);
-      const k2 = P.plan().length;
+      const k2 = P.stanP().moj ? P.plan().length : 0;
       $("lis").innerHTML = SPORT.ekran(ng, ile, kom + (k2 ? "".concat(kom ? "<br>" : "", '<button type="button" data-pl class="nmp">').concat(T[en()].wp(k2), "</button>") : ""));
       return;
     }
     if (SZ.indexOf(t) >= 0) {
       ng = SZTUKA.grupa(t, ng);
-      const k2 = P.plan().length;
+      const k2 = P.stanP().moj ? P.plan().length : 0;
       $("lis").innerHTML = SZTUKA.ekran(t, ng, ile, kom + (k2 ? "".concat(kom ? "<br>" : "", '<button type="button" data-pl class="nmp">').concat(T[en()].wp(k2), "</button>") : ""));
       return;
     }
@@ -6769,10 +6815,10 @@ window.MUZYKA = {
     const pz = (i) => {
       const a = C.P[C.miejsca[i].pt || i];
       return Math.hypot((C.baza[0] + a[0] / 1e5 - C.lon) * kos, C.baza[1] + a[1] / 1e5 - C.lat) * 111.3 > prom() ? 1 : 0;
-    }, L = A.filter((i) => FI[cz](C.miejsca[i])).sort((a, b) => pz(a) - pz(b) || wa(C.miejsca[b]) - wa(C.miejsca[a]) || d(a) - d(b)), pl = P.plan().map((x) => x.key), by = P.Y().byl;
-    $("lis").innerHTML = '<div class="wrap">'.concat(fi.length > 1 ? '<div class="lif">'.concat(fi.map((x) => '<button type="button" data-c="'.concat(x, '" aria-pressed="').concat(x === cz, '">').concat(l.c[x], "</button>")).join(""), "</div>") : "", '<p class="sn">').concat(L.length ? l.od(esc(C.miejsca[P.S().start] ? C.miejsca[P.S().start].n[n] : C.nazwa[n])) : l.nic, "</p><ul>").concat(L.slice(0, ile).map((i) => {
+    }, L = A.filter((i) => FI[cz](C.miejsca[i])).sort((a, b) => pz(a) - pz(b) || wa(C.miejsca[b]) - wa(C.miejsca[a]) || d(a) - d(b)), pl = P.stanP().moj ? P.plan().map((x) => x.key) : [], by = P.Y().byl;
+    $("lis").innerHTML = '<div class="wrap">'.concat(fi.length > 1 ? '<div class="lif">'.concat(fi.map((x) => '<button type="button" data-c="'.concat(x, '" aria-pressed="').concat(x === cz, '">').concat(l.c[x], "</button>")).join(""), "</div>") : "", '<p class="sn">').concat(L.length ? l.od(esc(C.miejsca[P.S().start] ? C.miejsca[P.S().start].n[n] : C.nazwa[n])) : l.nic, "</p>").concat(LIKOM(L.slice(0, ile)), '<ul class="lil">').concat(L.slice(0, ile).map((i) => {
       const q = C.miejsca[i], a = C.P[q.pt || i], x = d(i), bl = by[c + "/" + i], la = (C.baza[1] + a[1] / 1e5).toFixed(5), lo = (C.baza[0] + a[0] / 1e5).toFixed(5), jp = pl.indexOf(i) >= 0;
-      return "<li><h3>".concat(esc(q.n[n]), "</h3><p>").concat(esc(q.d[n]), '</p><p class="sn">').concat(x < 950 ? Math.round(x / 50) * 50 + " m" : (x / 1e3).toFixed(1).replace(".", n ? "." : ",") + " km", "</p>").concat(window.PARKING ? window.PARKING(q, n) : "", '<div class="lib"><button type="button" data-a="').concat(esc(i), '"').concat(jp ? " disabled" : "", ">").concat(jp ? l.jest : l.do, '</button><button type="button" data-b="').concat(esc(i), '" aria-pressed="').concat(!!bl, '">').concat(bl ? "✓ " : "").concat(l.by, '</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=').concat(la, ",").concat(lo, '">').concat(l.pr, "</a></div>").concat(SKOKI.miejsce(i, +lo, +la, f === "z", q.n[0]), "</li>");
+      return WIERSZ({ k: i, n: q.n[n], p: esc(q.d[n]), d: x < 950 ? Math.round(x / 50) * 50 + " m" : (x / 1e3).toFixed(1).replace(".", n ? "." : ",") + " km", la, lo, g: '<button type="button" data-a="'.concat(esc(i), '"').concat(jp ? " disabled" : "", ">").concat(jp ? l.jest : l.do, "</button>"), r: (window.PARKING ? window.PARKING(q, n) : "") + SKOKI.miejsce(i, +lo, +la, f === "z", q.n[0]) + '<button type="button" class="nmp" data-b="'.concat(esc(i), '" aria-pressed="').concat(!!bl, '">').concat(bl ? "✓ " : "").concat(l.by, "</button>") });
     }).join(""), "</ul>").concat(L.length > ile ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(L.length - ile, ")</button>") : "").concat(mapa() ? '<button type="button" data-m class="liw">'.concat(l.nm, "</button>") : "", "</div>");
   };
   $("lis").onclick = (e) => {
@@ -6782,7 +6828,21 @@ window.MUZYKA = {
       const x = $("lis").querySelector(q);
       if (x) x.focus({ preventScroll: true });
     };
-    if ("ms" in d) {
+    if ("ro" in d) {
+      const li = b.closest("li"), o = li.classList.contains("rzw"), y = li.getBoundingClientRect().top, m = $("lim");
+      kom = "";
+      if (m) m.textContent = "";
+      $("lis").querySelectorAll(".lil>.rzw").forEach((x) => {
+        x.classList.remove("rzw");
+        x.querySelector("[data-ro]").setAttribute("aria-expanded", "false");
+      });
+      rot = o ? "" : li.dataset.lk;
+      if (!o) {
+        li.classList.add("rzw");
+        b.setAttribute("aria-expanded", "true");
+      }
+      scrollBy(0, li.getBoundingClientRect().top - y);
+    } else if ("ms" in d) {
       idz("o", "kos", 1);
       const x = $("fil").querySelector("[aria-pressed=true]");
       if (x) x.focus({ preventScroll: true });
@@ -6828,7 +6888,7 @@ window.MUZYKA = {
       kom = b2 ? l.spn : l.spi(esc(d.s.split("/").slice(3).join("/")));
       lista();
       const m = $("lim");
-      if (m) m.scrollIntoView({ block: "center" });
+      if (m) m.scrollIntoView({ block: "nearest" });
       setTimeout(() => {
         const m2 = $("lim");
         if (m2) {
@@ -6847,7 +6907,7 @@ window.MUZYKA = {
       }
       lista();
       const m = $("lim");
-      if (m) m.scrollIntoView({ block: "center" });
+      if (m) m.scrollIntoView({ block: "nearest" });
       setTimeout(() => {
         const m2 = $("lim");
         if (m2) {
@@ -6857,7 +6917,9 @@ window.MUZYKA = {
       }, 60);
     } else if (d.a) {
       P.dodaj(d.a);
+      kom = T[en()].poz("", "");
       lista();
+      wr("#lim");
     } else if (d.b) {
       window.BYLISMY(d.b);
       lista();

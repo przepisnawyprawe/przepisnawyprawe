@@ -1,132 +1,4 @@
-{
-  const AC = window.AudioContext || window.webkitAudioContext, KL = "pnw-dzwiek";
-  let wl = true, c = null, ost = 0;
-  try {
-    wl = localStorage.getItem(KL) !== "0";
-  } catch (e) {
-  }
-  const metal = (x, w, t, f, g, d, S) => S.forEach(([k, a, s]) => {
-    const o = x.createOscillator(), v = x.createGain();
-    o.frequency.value = f * k;
-    v.gain.setValueAtTime(0, t);
-    v.gain.linearRampToValueAtTime(g * a, t + 4e-3);
-    v.gain.exponentialRampToValueAtTime(1e-4, t + d * s);
-    o.connect(v);
-    v.connect(w);
-    o.start(t);
-    o.stop(t + d * s + 0.02);
-  });
-  const TR = [[1, 1, 1], [2.76, 0.45, 0.6], [4.1, 0.25, 0.4], [5.4, 0.16, 0.28]], DZ = [[1, 1, 1], [2, 0.5, 0.7], [3.01, 0.22, 0.45], [4.2, 0.12, 0.3]];
-  const trab = (x, w, t, f, d, g) => {
-    const o = x.createOscillator(), p = x.createOscillator(), n = x.createBiquadFilter(), v = x.createGain(), l = x.createOscillator(), lg = x.createGain();
-    o.type = "sawtooth";
-    p.type = "square";
-    o.frequency.setValueAtTime(f * 0.975, t);
-    o.frequency.linearRampToValueAtTime(f, t + 0.035);
-    p.frequency.value = f * 1.002;
-    n.type = "lowpass";
-    n.Q.value = 1.2;
-    n.frequency.setValueAtTime(f * 1.4, t);
-    n.frequency.linearRampToValueAtTime(f * 4.6, t + 0.05);
-    n.frequency.linearRampToValueAtTime(f * 3, t + d);
-    v.gain.setValueAtTime(0, t);
-    v.gain.linearRampToValueAtTime(g, t + 0.025);
-    v.gain.linearRampToValueAtTime(g * 0.78, t + 0.1);
-    v.gain.setValueAtTime(g * 0.78, t + Math.max(0.1, d - 0.05));
-    v.gain.linearRampToValueAtTime(1e-4, t + d + 0.06);
-    l.frequency.value = 5.6;
-    lg.gain.setValueAtTime(0, t);
-    lg.gain.linearRampToValueAtTime(d > 0.4 ? f * 9e-3 : 0, t + Math.min(d, 0.4));
-    l.connect(lg);
-    lg.connect(o.frequency);
-    const pg = x.createGain();
-    pg.gain.value = 0.22;
-    o.connect(n);
-    p.connect(pg);
-    pg.connect(n);
-    n.connect(v);
-    v.connect(w);
-    [o, p, l].forEach((q) => {
-      q.start(t);
-      q.stop(t + d + 0.1);
-    });
-  };
-  const G = {
-    cisza: () => {
-    },
-    stuk: (x, w, t) => metal(x, w, t, 2093, 0.028, 0.28, TR),
-    kompas: (x, w, t) => {
-      metal(x, w, t, 1568, 0.06, 0.8, TR);
-      metal(x, w, t + 0.09, 2093, 0.05, 1, TR);
-    },
-    dodaj: (x, w, t) => [1047, 1319, 1568].forEach((f, i) => metal(x, w, t + i * 0.085, f, 0.075, 0.8, DZ)),
-    zdejmij: (x, w, t) => [1319, 988].forEach((f, i) => metal(x, w, t + i * 0.09, f, 0.05, 0.5, DZ)),
-    gotowe: (x, w, t) => {
-      trab(x, w, t, 392, 0.13, 0.075);
-      trab(x, w, t + 0.17, 523.25, 0.42, 0.085);
-      metal(x, w, t + 0.17, 2093, 0.04, 1.2, TR);
-    },
-    ruszamy: (x, w, t) => {
-      [[392, 0, 0.13], [523.25, 0.16, 0.13], [659.25, 0.32, 0.13], [783.99, 0.48, 0.34], [659.25, 0.86, 0.13], [783.99, 1.02, 0.85]].forEach((n) => trab(x, w, t + n[1], n[0], n[2], 0.085));
-      [[523.25, 0.48, 0.34], [523.25, 0.86, 0.13], [659.25, 1.02, 0.85]].forEach((n) => trab(x, w, t + n[1], n[0], n[2], 0.045));
-      [1568, 2093, 2637].forEach((f, i) => metal(x, w, t + 1.05 + i * 0.1, f, 0.035, 1.4, TR));
-    },
-    pieczatka: (x, w, t) => {
-      const o = x.createOscillator(), v = x.createGain();
-      o.frequency.setValueAtTime(170, t);
-      o.frequency.exponentialRampToValueAtTime(55, t + 0.12);
-      v.gain.setValueAtTime(0.3, t);
-      v.gain.exponentialRampToValueAtTime(1e-4, t + 0.2);
-      o.connect(v);
-      v.connect(w);
-      o.start(t);
-      o.stop(t + 0.22);
-      [1319, 1760].forEach((f, i) => metal(x, w, t + 0.16 + i * 0.1, f, 0.07, 1, DZ));
-    },
-    meta: (x, w, t) => {
-      [784, 988, 1175, 1568, 1175, 1568].forEach((f, i) => metal(x, w, t + i * 0.12, f, 0.075, 1.1, DZ));
-      trab(x, w, t + 0.72, 783.99, 0.7, 0.05);
-      trab(x, w, t + 0.72, 523.25, 0.7, 0.04);
-    }
-  };
-  const mowi = () => window.LEKTOR && !window.LEKTOR.paused || [].some.call(document.querySelectorAll("audio,video"), (a) => !a.paused && !a.ended);
-  const gra = (n) => {
-    if (!wl || !AC || document.hidden || mowi()) return;
-    const teraz = Date.now();
-    if (n === "stuk" && teraz - ost < 90) return;
-    ost = teraz;
-    try {
-      c = c || new AC();
-      if (c.state !== "running" && c.resume) c.resume();
-      G[n](c, c.destination, c.currentTime + 0.01);
-    } catch (e) {
-    }
-  };
-  window.DZWIEK = { gra, G, wl: () => wl, przelacz: () => {
-    wl = !wl;
-    try {
-      localStorage.setItem(KL, wl ? "1" : "0");
-    } catch (e) {
-    }
-    if (wl) gra("dodaj");
-    return wl;
-  } };
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("button,summary");
-    if (!b || b.disabled || !wl || !AC) return;
-    try {
-      c = c || new AC();
-      if (c.state !== "running" && c.resume) c.resume();
-    } catch (x) {
-    }
-    const p = ost;
-    setTimeout(() => {
-      if (ost === p) gra("stuk");
-    }, 0);
-  }, true);
-}
-
-;var __defProp = Object.defineProperty;
+var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
 var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
 var __getOwnPropSymbols = Object.getOwnPropertySymbols;
@@ -578,6 +450,15 @@ var _a, _b;
       wol: (x) => "wolne ".concat(x),
       pwt: (g, m) => "Powrót: ".concat(m),
       dmi: "Dodaj miejsce",
+      mz: (a, b) => "Mój plan, miejsce ".concat(a, " z ").concat(b),
+      ik: ["Prowadź", "Zadzwoń", "Parking", "Na mapie"],
+      zam: "Zamień na inne miejsce",
+      nob: "Notatka i „Byliśmy tu”",
+      nos: "zapisana",
+      ops: "Opinie i strona",
+      gtw: "Gotowe",
+      kr: "Krócej o 15 minut",
+      dl: "Dłużej o 15 minut",
       undo: "Cofnij",
       again: "Ułóż od nowa",
       map: "Trasa",
@@ -726,6 +607,15 @@ var _a, _b;
       wol: (x) => "".concat(x, " free"),
       pwt: (g, m) => "Return: ".concat(m),
       dmi: "Add a place",
+      mz: (a, b) => "My plan, place ".concat(a, " of ").concat(b),
+      ik: ["Navigate", "Call", "Parking", "On the map"],
+      zam: "Swap for another place",
+      nob: "Note and “I’ve been here”",
+      nos: "saved",
+      ops: "Reviews and website",
+      gtw: "Done",
+      kr: "15 minutes shorter",
+      dl: "15 minutes longer",
       undo: "Undo",
       again: "Plan again",
       map: "Route",
@@ -1291,7 +1181,11 @@ var _a, _b;
   const shut = () => {
     const g = $("dlg");
     g.close ? g.close() : g.removeAttribute("open");
+    g.hidden = true;
   };
+  $("dlg").addEventListener("close", () => {
+    $("dlg").hidden = true;
+  });
   const notka = (i) => {
     const m = midy(i);
     return m && ((Y.ok || {}).not || {})[m] || Y.not[yk(i)] || "";
@@ -1308,28 +1202,42 @@ var _a, _b;
       else delete o.not[m];
     }
   };
+  const IKO = [['<path d="M3 11l18-8-8 18-2-8z"/>'], ['<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>'], ['<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>'], ['<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>']];
   const sheet = (u) => {
     var _a2, _b2;
-    const A = lay(S.items), o = A.r.find((o2) => o2.x.u === u);
+    const A = lay(S.items), nr = A.r.findIndex((o2) => o2.x.u === u), o = A.r[nr];
     if (!o) {
       shut();
       return;
     }
+    const g = $("dlg"), ten = openId === u && g.hasAttribute("open"), otw = ten ? [...$("db").querySelectorAll("details[data-k][open]")].map((d) => d.dataset.k) : [], fo = ten && document.activeElement && document.activeElement.dataset.d;
     openId = u;
-    const q = M[o.x.id], h = q && hrs(o.x.id), w = warn(o, sunset()), l = L();
-    $("db").innerHTML = '<h2 id="dt">'.concat(esc(nm(o.x)), "</h2>").concat(q ? "<p>".concat(q.d[I()], "</p>") : "").concat(krok(o.x.id) ? "<p><b>".concat(l.zad, "</b> ").concat(krok(o.x.id)[3][I()], "</p>") : "").concat(w.length ? "<p><b>".concat(esc(w.join(", ")), "</b></p>") : "").concat(q && (q.k === "z" || q.mapa || h !== void 0) ? "<p>".concat(h === null ? l.closed : h ? l.hours(hm(h[0]), hm(h[1])) : l.unk, " (").concat(l.src, ")</p>") : "").concat(window.PARKING ? window.PARKING(q, I()) : "").concat((q == null ? void 0 : q.t) ? "<p>".concat(l.tel, ' <a class="lnk" href="tel:+48').concat(q.t.replace(/ /g, ""), '">').concat(q.t, "</a></p>") : "", "\n").concat(q ? '<p class="att">'.concat(q.spr ? l.ver(esc(q.spr.kto), esc(q.spr.kiedy)) : l.unv, "</p>") : "", '<div class="row"><span>').concat(l.du, '</span><button type="button" data-d="-15">−15</button><strong>').concat(du(o.x.d), '</strong><button type="button" data-d="15">+15</button></div>\n').concat((q == null ? void 0 : q.fix) ? "" : '<div class="row"><label for="st">'.concat(l.st, '</label><input type="time" id="st" step="300" value="').concat(hm(o.s), '"></div>'), "\n").concat(q && (q.food || q.alt) ? "<p>".concat(l.swap, ':</p><div class="row" style="margin-top:6px">').concat(Object.keys(M).filter((i) => i[0] !== "@" && (M[i].food || M[i].alt) && !S.items.some((x) => x.id === i) && hrs(i) !== null).map((i) => '<button type="button" data-sw="'.concat(i, '">').concat(M[i].n[I()], "</button>")).join(""), "</div>") : "", '\n<div class="row">').concat(q ? '<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='.concat(encodeURIComponent(q.n[0].split(":")[0] + " " + (q.gdz || C.nazwa[0])), '">').concat(l.rev, "</a>") : "").concat(q ? '<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='.concat(geo(o.to), "&travelmode=").concat({ p: "walking", r: "bicycling", a: "driving", t: "transit" }[o.j]).concat(o.j === "r" && ((_b2 = (_a2 = przep()) == null ? void 0 : _a2.v) == null ? void 0 : _b2[o.x.id]) ? "&waypoints=" + encodeURIComponent(przep().v[o.x.id].join("|")) : "", '">').concat(l.nav, "</a>") : "").concat((q == null ? void 0 : q.u) ? '<a class="lnk" target="_blank" rel="noopener" href="'.concat(q.u, '">').concat(q.ul[I()], "</a>") : "", "</div>").concat(q ? '<div class="row"><button type="button" data-byl aria-pressed="'.concat(!!Y.byl[yk(o.x.id)], '">').concat(Y.byl[yk(o.x.id)] ? "✓ " + l.beenon((/* @__PURE__ */ new Date(Y.byl[yk(o.x.id)] + "T12:00")).toLocaleDateString(S.lang)) : l.beenb, '</button></div><label class="nt"><span>').concat(l.note, '</span><textarea id="nt" rows="2" maxlength="1500" placeholder="').concat(l.noteh, '">').concat(esc(notka(o.x.id)), "</textarea></label>") : "").concat(q ? ((p) => window.ZGLOS({ id: yk(o.x.id), n: nm(o.x), p: C.nazwa[I()], la: +p[0], lo: +p[1] }))(geo(o.to).split(",")) : "").concat(q && pin(o.x.id) ? '<p class="att">'.concat(l.wybr, "</p>") : "", '<div class="row">').concat(q && maMape() ? '<button type="button" data-mapa>'.concat(l.nmp, "</button>") : "", '<button type="button" class="del" data-rm>').concat(l.rem, "</button></div>");
-    const g = $("dlg");
+    const q = M[o.x.id], h = q && hrs(o.x.id), w = warn(o, sunset()), l = L(), kr = krok(o.x.id);
+    const ik = (n, a) => "<".concat(a, '><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">').concat(IKO[n], "</svg>").concat(l.ik[n], "</").concat(a.split(" ")[0], ">"), ze = 'target="_blank" rel="noopener"', G2 = "https://www.google.com/maps/", PK2 = (x) => window.PARKING ? window.PARKING(x, I()) : "", zw = (k, t, m, b) => '<details data-k="'.concat(k, '"').concat(otw.includes(k) ? " open" : "", "><summary><b>").concat(t, "</b><small>").concat(m, "</small></summary>").concat(b, "</details>");
+    const sw = q && (q.food || q.alt) ? Object.keys(M).filter((i) => i[0] !== "@" && (M[i].food || M[i].alt) && !S.items.some((x) => x.id === i) && hrs(i) !== null) : [], no = q ? notka(o.x.id) : "", byl = q && Y.byl[yk(o.x.id)];
+    $("db").innerHTML = '<div class="dg '.concat(q ? q.k : "x", '"><p class="dn">').concat(l.mz(nr + 1, A.r.length), '</p><h2 id="dt">').concat(esc(nm(o.x)), "</h2>").concat(q ? "<p>".concat(q.d[I()], "</p>") : "", '</div><div class="dt">').concat(w.length ? '<p class="du">'.concat(esc(w.join(", ")), "</p>") : "", '\n<div class="og"><label').concat((q == null ? void 0 : q.fix) ? "" : ' for="st"', "><small>").concat(l.st, "</small>").concat((q == null ? void 0 : q.fix) ? "<strong>".concat(hm(o.s), "</strong>") : '<input type="time" id="st" step="300" value="'.concat(hm(o.s), '">'), '</label><div role="group" aria-label="').concat(l.du, '"><button type="button" data-d="-15" aria-label="').concat(l.kr, '">−</button><strong aria-live="polite">').concat(du(o.x.d), '</strong><button type="button" data-d="15" aria-label="').concat(l.dl, '">+</button></div></div>\n').concat(kr ? "<p><b>".concat(l.zad, "</b> ").concat(kr[3][I()], "</p>") : "").concat(q && (q.k === "z" || q.mapa || h !== void 0) ? "<p>".concat(h === null ? l.closed : h ? l.hours(hm(h[0]), hm(h[1])) : l.unk, " <small>(").concat(l.src, ")</small></p>") : "").concat((q == null ? void 0 : q.pk) ? "<p>".concat(PK2({ pk: q.pk }).replace(/<b[^>]*>P<\/b>/, "").replace(/<[^>]+>/g, ""), "</p>") : "").concat((q == null ? void 0 : q.wc) ? PK2({ wc: q.wc }) : "", "\n").concat(q ? '<div class="oi">'.concat(ik(0, "a ".concat(ze, ' href="').concat(G2, "dir/?api=1&destination=").concat(geo(o.to), "&travelmode=").concat({ p: "walking", r: "bicycling", a: "driving", t: "transit" }[o.j]).concat(o.j === "r" && ((_b2 = (_a2 = przep()) == null ? void 0 : _a2.v) == null ? void 0 : _b2[o.x.id]) ? "&waypoints=" + encodeURIComponent(przep().v[o.x.id].join("|")) : "", '"'))).concat(q.t ? ik(1, 'a href="tel:+48'.concat(q.t.replace(/ /g, ""), '"')) : "").concat(q.pk ? ik(2, "a ".concat(ze, ' href="').concat(G2, "dir/?api=1&destination=").concat(q.pk[1], ",").concat(q.pk[0], '&travelmode=driving"')) : "").concat(maMape() ? ik(3, 'button type="button" data-mapa') : "", "</div>") : "", "\n").concat(sw.length ? zw("sw", l.zam, sw.length, '<div class="chips">'.concat(sw.map((i) => '<button type="button" data-sw="'.concat(i, '">').concat(M[i].n[I()], "</button>")).join(""), "</div>")) : "").concat(q ? zw("no", l.nob, no || byl ? l.nos : "", '<label class="nt"><span>'.concat(l.note, '</span><textarea id="nt" rows="2" maxlength="1500" placeholder="').concat(l.noteh, '">').concat(esc(no), '</textarea></label><div class="chips"><button type="button" data-byl aria-pressed="').concat(!!byl, '">').concat(byl ? "✓ " + l.beenon((/* @__PURE__ */ new Date(byl + "T12:00")).toLocaleDateString(S.lang)) : l.beenb, "</button></div>")) + zw("op", l.ops, "", '<p><a class="lnk" '.concat(ze, ' href="').concat(G2, "search/?api=1&query=").concat(encodeURIComponent(q.n[0].split(":")[0] + " " + (q.gdz || C.nazwa[0])), '">').concat(l.rev, "</a></p>").concat(q.u ? '<p><a class="lnk" '.concat(ze, ' href="').concat(q.u, '">').concat(q.ul[I()], "</a></p>") : "", '<p class="att">').concat(q.spr ? l.ver(esc(q.spr.kto), esc(q.spr.kiedy)) : l.unv, "</p>")) + ((p) => window.ZGLOS({ id: yk(o.x.id), n: nm(o.x), p: C.nazwa[I()], la: +p[0], lo: +p[1] }))(geo(o.to).split(",")) : "").concat(q && pin(o.x.id) ? '<p class="att">'.concat(l.wybr, "</p>") : "", '<div class="oe"><button type="button" data-ok>').concat(l.gtw, '</button><button type="button" data-rm>').concat(l.rem, "</button></div></div>");
+    $("x").setAttribute("aria-label", I() ? "Back to the plan" : "Wróć do planu");
+    if (fo) {
+      const b = $("db").querySelector('[data-d="'.concat(fo, '"]'));
+      if (b) b.focus({ preventScroll: true });
+    }
+    g.hidden = false;
     if (!g.hasAttribute("open")) {
       if (g.showModal) g.showModal();
       else {
         g.classList.add("old");
         g.setAttribute("open", "");
       }
+      g.scrollTop = 0;
     }
   };
   $("db").onclick = (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    if ("ok" in b.dataset) {
+      shut();
+      return;
+    }
     const i = S.items.findIndex((x) => x.u === openId);
     if (i < 0) {
       shut();
@@ -8343,7 +8251,7 @@ const LAD = [[-596, -800, -3, -5, -3, -5, -21, 1, -22, 0, -12, 3, 0, 1, -6, 2, 2
   const naMape = () => document.querySelectorAll('a[href*="destination="]:not([data-nmk])').forEach((a) => {
     a.setAttribute("data-nmk", "");
     const m = /destination=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/.exec(a.href);
-    if (!m || /[?&]origin=/.test(a.href) || a.closest("#plm,#kod") || a.parentNode.querySelector("[data-pw],[data-pt],[data-km]")) return;
+    if (!m || /[?&]origin=/.test(a.href) || a.closest("#plm,#kod,.oi") || a.parentNode.querySelector("[data-pw],[data-pt],[data-km]")) return;
     gdzieM(+m[1], +m[2], () => {
       if (!a.parentNode) return;
       const b = document.createElement("button");

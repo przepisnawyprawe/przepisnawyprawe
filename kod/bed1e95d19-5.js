@@ -355,4 +355,132 @@ POWIAT.kazimierz = {
   }
 });
 
+;{
+  const AC = window.AudioContext || window.webkitAudioContext, KL = "pnw-dzwiek";
+  let wl = true, c = null, ost = 0;
+  try {
+    wl = localStorage.getItem(KL) !== "0";
+  } catch (e) {
+  }
+  const metal = (x, w, t, f, g, d, S) => S.forEach(([k, a, s]) => {
+    const o = x.createOscillator(), v = x.createGain();
+    o.frequency.value = f * k;
+    v.gain.setValueAtTime(0, t);
+    v.gain.linearRampToValueAtTime(g * a, t + 4e-3);
+    v.gain.exponentialRampToValueAtTime(1e-4, t + d * s);
+    o.connect(v);
+    v.connect(w);
+    o.start(t);
+    o.stop(t + d * s + 0.02);
+  });
+  const TR = [[1, 1, 1], [2.76, 0.45, 0.6], [4.1, 0.25, 0.4], [5.4, 0.16, 0.28]], DZ = [[1, 1, 1], [2, 0.5, 0.7], [3.01, 0.22, 0.45], [4.2, 0.12, 0.3]];
+  const trab = (x, w, t, f, d, g) => {
+    const o = x.createOscillator(), p = x.createOscillator(), n = x.createBiquadFilter(), v = x.createGain(), l = x.createOscillator(), lg = x.createGain();
+    o.type = "sawtooth";
+    p.type = "square";
+    o.frequency.setValueAtTime(f * 0.975, t);
+    o.frequency.linearRampToValueAtTime(f, t + 0.035);
+    p.frequency.value = f * 1.002;
+    n.type = "lowpass";
+    n.Q.value = 1.2;
+    n.frequency.setValueAtTime(f * 1.4, t);
+    n.frequency.linearRampToValueAtTime(f * 4.6, t + 0.05);
+    n.frequency.linearRampToValueAtTime(f * 3, t + d);
+    v.gain.setValueAtTime(0, t);
+    v.gain.linearRampToValueAtTime(g, t + 0.025);
+    v.gain.linearRampToValueAtTime(g * 0.78, t + 0.1);
+    v.gain.setValueAtTime(g * 0.78, t + Math.max(0.1, d - 0.05));
+    v.gain.linearRampToValueAtTime(1e-4, t + d + 0.06);
+    l.frequency.value = 5.6;
+    lg.gain.setValueAtTime(0, t);
+    lg.gain.linearRampToValueAtTime(d > 0.4 ? f * 9e-3 : 0, t + Math.min(d, 0.4));
+    l.connect(lg);
+    lg.connect(o.frequency);
+    const pg = x.createGain();
+    pg.gain.value = 0.22;
+    o.connect(n);
+    p.connect(pg);
+    pg.connect(n);
+    n.connect(v);
+    v.connect(w);
+    [o, p, l].forEach((q) => {
+      q.start(t);
+      q.stop(t + d + 0.1);
+    });
+  };
+  const G = {
+    cisza: () => {
+    },
+    stuk: (x, w, t) => metal(x, w, t, 2093, 0.028, 0.28, TR),
+    kompas: (x, w, t) => {
+      metal(x, w, t, 1568, 0.06, 0.8, TR);
+      metal(x, w, t + 0.09, 2093, 0.05, 1, TR);
+    },
+    dodaj: (x, w, t) => [1047, 1319, 1568].forEach((f, i) => metal(x, w, t + i * 0.085, f, 0.075, 0.8, DZ)),
+    zdejmij: (x, w, t) => [1319, 988].forEach((f, i) => metal(x, w, t + i * 0.09, f, 0.05, 0.5, DZ)),
+    gotowe: (x, w, t) => {
+      trab(x, w, t, 392, 0.13, 0.075);
+      trab(x, w, t + 0.17, 523.25, 0.42, 0.085);
+      metal(x, w, t + 0.17, 2093, 0.04, 1.2, TR);
+    },
+    ruszamy: (x, w, t) => {
+      [[392, 0, 0.13], [523.25, 0.16, 0.13], [659.25, 0.32, 0.13], [783.99, 0.48, 0.34], [659.25, 0.86, 0.13], [783.99, 1.02, 0.85]].forEach((n) => trab(x, w, t + n[1], n[0], n[2], 0.085));
+      [[523.25, 0.48, 0.34], [523.25, 0.86, 0.13], [659.25, 1.02, 0.85]].forEach((n) => trab(x, w, t + n[1], n[0], n[2], 0.045));
+      [1568, 2093, 2637].forEach((f, i) => metal(x, w, t + 1.05 + i * 0.1, f, 0.035, 1.4, TR));
+    },
+    pieczatka: (x, w, t) => {
+      const o = x.createOscillator(), v = x.createGain();
+      o.frequency.setValueAtTime(170, t);
+      o.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+      v.gain.setValueAtTime(0.3, t);
+      v.gain.exponentialRampToValueAtTime(1e-4, t + 0.2);
+      o.connect(v);
+      v.connect(w);
+      o.start(t);
+      o.stop(t + 0.22);
+      [1319, 1760].forEach((f, i) => metal(x, w, t + 0.16 + i * 0.1, f, 0.07, 1, DZ));
+    },
+    meta: (x, w, t) => {
+      [784, 988, 1175, 1568, 1175, 1568].forEach((f, i) => metal(x, w, t + i * 0.12, f, 0.075, 1.1, DZ));
+      trab(x, w, t + 0.72, 783.99, 0.7, 0.05);
+      trab(x, w, t + 0.72, 523.25, 0.7, 0.04);
+    }
+  };
+  const mowi = () => window.LEKTOR && !window.LEKTOR.paused || [].some.call(document.querySelectorAll("audio,video"), (a) => !a.paused && !a.ended);
+  const gra = (n) => {
+    if (!wl || !AC || document.hidden || mowi()) return;
+    const teraz = Date.now();
+    if (n === "stuk" && teraz - ost < 90) return;
+    ost = teraz;
+    try {
+      c = c || new AC();
+      if (c.state !== "running" && c.resume) c.resume();
+      G[n](c, c.destination, c.currentTime + 0.01);
+    } catch (e) {
+    }
+  };
+  window.DZWIEK = { gra, G, wl: () => wl, przelacz: () => {
+    wl = !wl;
+    try {
+      localStorage.setItem(KL, wl ? "1" : "0");
+    } catch (e) {
+    }
+    if (wl) gra("dodaj");
+    return wl;
+  } };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("button,summary");
+    if (!b || b.disabled || !wl || !AC) return;
+    try {
+      c = c || new AC();
+      if (c.state !== "running" && c.resume) c.resume();
+    } catch (x) {
+    }
+    const p = ost;
+    setTimeout(() => {
+      if (ost === p) gra("stuk");
+    }, 0);
+  }, true);
+}
+
 ;window.PNWK=6;

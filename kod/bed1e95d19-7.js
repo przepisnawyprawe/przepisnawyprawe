@@ -2709,11 +2709,11 @@ var _a, _b;
 ;{
   const $ = (i) => document.getElementById(i), P = window.PNW, e = P.esc, en = () => +(P.S().lang === "en");
   const T = [
-    { h: "Co robimy teraz?", s: "Powiedz, ile macie czasu. Pokażemy, co jest blisko i zdążycie to zobaczyć.", cz: ["1 godzina", "2 godziny", "Pół dnia"], pa: "Pada", ma: "Z maluchem", gp: "Szukaj blisko mnie", gs: "Szukam Was na mapie…", gj: "Szukamy blisko Was", ge: "Telefon nie podał położenia. Pokazujemy miejsca od punktu startu.", gd: (n) => "Jesteście daleko od miast, które znamy. Pokazujemy: ".concat(n, "."), od: (n) => "Liczymy drogę od: ".concat(n), min: (m, j) => "".concat(m, " min ").concat(j ? "autem" : "pieszo"), do: (h) => "czynne do ".concat(h), zw: (h) => "zwykle do ".concat(h, ", dziś sprawdź"), od2: (h) => "otwarcie o ".concat(h), uk: "godziny do sprawdzenia", za: "zawsze dostępne", da: "pod dachem", wi: "Dziś święto albo dzień przedświąteczny. Sprawdź godziny, zanim ruszycie.", pr: "Prowadź", pl: "Ułóż z tego wyprawę na dziś", nic: "O tej porze nic pewnego nie znamy. Spróbuj z dłuższym czasem albo zajrzyj rano.", go: "Gotowe. Plan na dziś jest niżej. Poprzedni wróci po „Cofnij”.", nm: "W tym czasie nie udało się ułożyć planu. Wybierz jedno miejsce z listy." },
-    { h: "What shall we do now?", s: "Tell us how much time you have. We will show what is close and fits in.", cz: ["1 hour", "2 hours", "Half a day"], pa: "It’s raining", ma: "With a toddler", gp: "Search near me", gs: "Finding you on the map…", gj: "Searching near you", ge: "Your phone did not share a location. Showing places from the starting point.", gd: (n) => "You are far from the cities we know. Showing: ".concat(n, "."), od: (n) => "Distances from: ".concat(n), min: (m, j) => "".concat(m, " min ").concat(j ? "by car" : "on foot"), do: (h) => "open until ".concat(h), zw: (h) => "usually until ".concat(h, ", check today"), od2: (h) => "opens at ".concat(h), uk: "check opening hours", za: "always open", da: "indoors", wi: "Today is a public holiday or the day before one. Check the hours before you go.", pr: "Directions", pl: "Make a trip for today", nic: "We know nothing certain at this hour. Try a longer time or come back in the morning.", go: "Done. Today’s plan is below. “Undo” brings the previous one back.", nm: "We could not fit a plan into this time. Pick one place from the list." }
+    { h: "Ile masz czasu", jest: (h) => "Jest ".concat(h, ". Najlepiej teraz:"), tez: "Też zdążysz", inna: "Pokaż inną propozycję", zi: (a, b) => "".concat(a, " z ").concat(b), dod: "Dodaj do planu", wpl: "W planie. Usuń", cz: ["Godzina", "2 godziny", "4 godziny", "Pół dnia", "Cały dzień"], gp: "Licz ode mnie", gw: "Wyłącz", gs: "Szukam Cię na mapie…", gj: "Szukam blisko Ciebie.", ge: "Telefon nie podał położenia.", gd: (n) => "Daleko stąd do miast, które znamy. Pokazuję: ".concat(n, "."), od: (n) => "Droga liczona od: ".concat(n, "."), min: (m, j) => "".concat(m, " min ").concat(j ? "autem" : "pieszo"), do: (h) => "czynne do ".concat(h), zw: (h) => "zwykle do ".concat(h, ", dziś sprawdź"), od2: (h) => "otwarcie o ".concat(h), uk: "godziny do sprawdzenia", za: "zawsze dostępne", wi: "Dziś święto albo dzień przedświąteczny. Sprawdź godziny, zanim ruszysz.", pr: "Prowadź", pl: "Ułóż z tego plan na dziś", nic: "O tej porze nic pewnego nie znamy. Wybierz dłuższy czas albo zajrzyj rano.", go: "ok", nm: "W tym czasie nie udało się ułożyć planu. Wybierz jedno miejsce z listy." },
+    { h: "How much time do you have", jest: (h) => "It is ".concat(h, ". Best right now:"), tez: "You can also make it to", inna: "Show another idea", zi: (a, b) => "".concat(a, " of ").concat(b), dod: "Add to plan", wpl: "In your plan. Remove", cz: ["1 hour", "2 hours", "4 hours", "Half a day", "Whole day"], gp: "Start from me", gw: "Turn off", gs: "Finding you on the map…", gj: "Searching near you.", ge: "Your phone did not share a location.", gd: (n) => "You are far from the cities we know. Showing: ".concat(n, "."), od: (n) => "Distances from: ".concat(n, "."), min: (m, j) => "".concat(m, " min ").concat(j ? "by car" : "on foot"), do: (h) => "open until ".concat(h), zw: (h) => "usually until ".concat(h, ", check today"), od2: (h) => "opens at ".concat(h), uk: "check opening hours", za: "always open", wi: "Today is a public holiday or the day before one. Check the hours before you go.", pr: "Directions", pl: "Make a plan for today", nic: "We know nothing certain at this hour. Try a longer time or come back in the morning.", go: "ok", nm: "We could not fit a plan into this time. Pick one place from the list." }
   ];
-  const MI = [60, 120, 240];
-  let cz = -1, pa = false, ma = false, ja = null, gps = "", mow = "";
+  const MI = [60, 120, 240, 360, 600];
+  let cz = 1, ter = null, ja = null, gps = "", mow = "";
   const hm = (t) => String(t / 60 | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"), ymd = (d) => "".concat(d.getFullYear(), "-").concat(String(d.getMonth() + 1).padStart(2, "0"), "-").concat(String(d.getDate()).padStart(2, "0"));
   const pun = (C, la, lo) => [(lo - C.baza[0]) * 1e5, (la - C.baza[1]) * 1e5], met = (C, a, b) => Math.hypot((a[0] - b[0]) * Math.cos(C.lat * Math.PI / 180), a[1] - b[1]) * 1.1132 * 1.3;
   const szukaj = () => {
@@ -2722,9 +2722,9 @@ var _a, _b;
       const o = [];
       for (const i in C.miejsca) {
         const q = C.miejsca[i], a = C.P[q.pt || i];
-        if (!a || q.kosc || q.lok || q.fix || q.we || q.st || q.sez && !q.sez.includes(m) || pa && q.out || ma && (q.dor || (q.g || []).includes("pub"))) continue;
-        const d = met(C, skad, a), au = d > 1800 && S.jak !== "pieszo", w2 = Math.max(1, Math.round(au ? 7 + d / 500 : d / (ma ? 50 : 70))), h = hrs(i);
-        if (h === null || w2 > B / 3) continue;
+        if (!a || q.kosc || q.lok || q.fix || q.we || q.st || q.sez && !q.sez.includes(m)) continue;
+        const d = met(C, skad, a), au = d > 1800 && S.jak !== "pieszo", w2 = Math.max(1, Math.round(au ? 7 + d / 500 : d / 70)), h = hrs(i);
+        if (h === null || w2 > Math.min(B / 3, 60)) continue;
         let s = t + w2;
         if (h) {
           if (h[0] > s + 20) continue;
@@ -2735,9 +2735,7 @@ var _a, _b;
         if (!h && !q.out && (s < 540 || kon > 1080)) continue;
         if (q.out && !q.lit && kon > sun + 10) continue;
         if (q.out && s < 360) continue;
-        const g = q.g || [];
         let p = q.pr * 1.2 - w2 / 6 - (h || q.out ? 0 : 3) - (sw && h ? 4 : 0) - (q.mapa ? 2 : 0);
-        if (ma) p += (g.includes("kids") ? 6 : 0) + (g.includes("green") ? 2 : 0) + (q.wc ? 1 : 0) - (q.food ? 0 : g.includes("muz") ? 1 : 0);
         if (q.food && Math.abs(t - 810) > 120) p -= 2;
         o.push({ i, q, w: w2, au, h, s, p });
       }
@@ -2755,27 +2753,28 @@ var _a, _b;
   };
   const swieto = () => P.naDzis(ymd(/* @__PURE__ */ new Date()), (a, b, s) => s);
   const chip = (d, n, z) => '<button type="button" '.concat(d, ' aria-pressed="').concat(z, '">').concat(n, "</button>");
+  const mam = (i) => P.stanP().moj && P.S().items.some((q) => q.id === i), tr = () => document.body.dataset.zk === "ter";
   const rys = () => {
-    const l = T[en()], C = P.C(), n = en();
+    if (!tr()) return;
+    const l = T[en()], C = P.C(), n = en(), d = /* @__PURE__ */ new Date();
     $("teh").textContent = l.h;
-    $("tes").textContent = l.s;
-    $("tec").innerHTML = l.cz.map((x, k) => chip('data-c="'.concat(k, '"'), x, cz === k)).join("") + "<i></i>" + chip("data-p", l.pa, pa) + chip("data-m", l.ma, ma);
-    if (cz < 0) {
-      $("tel").innerHTML = "";
+    $("tec").innerHTML = l.cz.map((x2, k) => chip('data-c="'.concat(k, '"'), x2, cz === k)).join("");
+    const w = szukaj(), sw = swieto(), mia = $("miasto").selectedOptions[0].textContent, x = w.find((q) => q.i === ter) || w[0], nr = w.indexOf(x);
+    ter = x ? x.i : null;
+    $("teg").innerHTML = e(gps === "s" ? l.gs : ja ? l.gj : gps === "d" ? l.gd(mia) : (gps === "e" ? l.ge + " " : "") + l.od(C.miejsca[P.S().start].n[n])) + ' <button type="button" data-g aria-pressed="'.concat(!!ja || gps === "s", '">').concat(ja || gps === "s" ? l.gw : l.gp, "</button>");
+    const op = (x2) => [l.min(x2.w, x2.au), x2.h ? x2.h[0] > x2.s - x2.w && x2.s === x2.h[0] ? l.od2(hm(x2.h[0])) : (sw ? l.zw : l.do)(hm(x2.h[1])) : x2.q.out && x2.q.f ? l.za : l.uk].join(", ");
+    if (!x) {
+      $("tel").innerHTML = '<div class="tek"><p>'.concat(l.nic, "</p></div>");
       return;
     }
-    const w = szukaj(), sw = swieto(), mia = $("miasto").selectedOptions[0].textContent;
-    $("tel").innerHTML = '<p class="teg">'.concat(gps === "s" ? l.gs : ja ? l.gj : (gps === "e" ? l.ge + " " : gps === "d" ? l.gd(mia) + " " : "") + (gps === "d" ? "" : l.od(C.miejsca[P.S().start].n[n])), "</p>").concat(ja || gps === "s" ? "" : '<button type="button" data-g>'.concat(l.gp, "</button>")).concat(sw ? '<p class="tew">'.concat(l.wi, "</p>") : "") + (w.length ? "<ol>".concat(w.map((x) => {
-      const a = C.P[x.q.pt || x.i], la = (C.baza[1] + a[1] / 1e5).toFixed(5), lo = (C.baza[0] + a[0] / 1e5).toFixed(5), o = [l.min(x.w, x.au), x.h ? x.h[0] > x.s - x.w && x.s === x.h[0] ? l.od2(hm(x.h[0])) : (sw ? l.zw : l.do)(hm(x.h[1])) : x.q.out && x.q.f ? l.za : l.uk];
-      if (pa) o.push(l.da);
-      return '<li class="'.concat(x.q.k, '"><b>').concat(e(x.q.n[n]), "</b><p>").concat(o.join(", "), "</p><p>").concat(e(x.q.d[n]), "</p>").concat(window.PARKING && (x.au || x.q.wc) ? window.PARKING(x.au ? x.q : { wc: x.q.wc }, n) : "", '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=').concat(la, ",").concat(lo, "&travelmode=").concat(x.au ? "driving" : "walking", '">').concat(l.pr, "</a></li>");
-    }).join(""), "</ol>").concat(cz ? '<button type="button" data-u class="teu">'.concat(l.pl, "</button>") : "") : "<p>".concat(l.nic, "</p>")) + '<p role="status">'.concat(mow, "</p>");
+    const a = C.P[x.q.pt || x.i], la = (C.baza[1] + a[1] / 1e5).toFixed(5), lo = (C.baza[0] + a[0] / 1e5).toFixed(5), jp = mam(x.i);
+    $("tel").innerHTML = '<div class="nts"><p>'.concat(l.jest(hm(d.getHours() * 60 + d.getMinutes())), '</p><h2><span class="gn ').concat(x.q.k, '"></span>').concat(e(x.q.n[n]), '</h2><p class="teo">').concat(op(x), "</p><p>").concat(e(x.q.d[n]), "</p>").concat(window.PARKING && (x.au || x.q.wc) ? window.PARKING(x.au ? x.q : { wc: x.q.wc }, n) : "").concat(sw ? '<p class="tew">'.concat(l.wi, "</p>") : "", '<div class="tep"><a target="_blank" rel="noopener" data-nmk href="https://www.google.com/maps/dir/?api=1&destination=').concat(la, ",").concat(lo, "&travelmode=").concat(x.au ? "driving" : "walking", '">').concat(l.pr, '</a><button type="button" data-d aria-pressed="').concat(jp, '">').concat(jp ? l.wpl : l.dod, "</button></div>").concat(w.length > 1 ? '<button type="button" data-i>'.concat(l.inna, '</button><p class="ten">').concat(l.zi(nr + 1, w.length), "</p>") : "", "</div>").concat(w.length > 1 ? '<div class="tek"><h3>'.concat(l.tez, "</h3>").concat(w.filter((q) => q !== x).map((q) => '<button type="button" data-w="'.concat(e(q.i), '"><i class="gn ').concat(q.q.k, '"></i><span><b>').concat(e(q.q.n[n]), "</b><small>").concat(op(q), "</small></span></button>")).join(""), "</div>") : "").concat(cz && w.some((q) => q.q.k !== "z") ? '<button type="button" data-u class="teu">'.concat(l.pl, "</button>") : "", '<p role="status">').concat(mow, "</p>");
   };
   const uloz = () => {
-    const n = /* @__PURE__ */ new Date(), t = Math.ceil((n.getHours() * 60 + n.getMinutes() + 5) / 5) * 5, k = Math.min(1435, t + MI[cz]);
+    const n = /* @__PURE__ */ new Date(), t = Math.ceil((n.getHours() * 60 + n.getMinutes() + 5) / 5) * 5, k = Math.min(1435, t + MI[cz], Math.max(1320, t + 120));
     if (k - t < 45) return mow = T[en()].nm;
-    const w = szukaj().filter((x) => x.q.k !== "z").slice(0, cz === 1 ? 2 : 3).map((x) => x.i);
-    mow = P.naTeraz({ date: ymd(n), from: hm(t), to: hm(k), rain: pa, pace: ma ? "kid" : P.S().pace, need: ma ? ["near"] : [], who: ma ? "fam" : P.S().who, ok: ma ? "maluch" : P.S().ok, likes: ma ? ["kids", "green", "ice"] : P.S().likes.filter((x) => x !== "lunch") }, w) ? T[en()].go : T[en()].nm;
+    const w = szukaj().filter((x) => x.q.k !== "z").slice(0, cz + 1).map((x) => x.i);
+    mow = P.naTeraz({ date: ymd(n), from: hm(t), to: hm(k), rain: false, pace: P.S().pace, need: [], who: P.S().who, ok: P.S().ok, likes: P.S().likes.filter((x) => x !== "lunch" || cz > 2) }, w) ? T[en()].go : T[en()].nm;
   };
   const znajdz = () => {
     if (!navigator.geolocation) {
@@ -2807,33 +2806,66 @@ var _a, _b;
   $("ter").onclick = (x) => {
     const b = x.target.closest("button");
     if (!b) return;
-    const d = b.dataset;
+    const d = b.dataset, fo = (q) => {
+      const c = $("ter").querySelector(q);
+      if (c) c.focus({ preventScroll: true });
+    };
     mow = "";
-    if ("c" in d) cz = cz === +d.c ? -1 : +d.c;
-    else if ("p" in d) {
-      pa = !pa;
-      if (cz < 0) cz = 1;
-    } else if ("m" in d) {
-      ma = !ma;
-      if (cz < 0) cz = 1;
-    } else if ("g" in d) return znajdz();
-    else if ("u" in d) {
-      uloz();
+    if ("g" in d) {
+      if (ja || gps === "s") {
+        ja = null;
+        gps = "";
+        rys();
+      } else znajdz();
+      return fo("[data-g]");
+    }
+    if ("d" in d) {
+      if (mam(ter)) P.bezMapy(P.S().items.find((q) => q.id === ter).u);
+      else P.dodaj(ter);
       rys();
-      if (mow !== T[en()].go) return;
-      if (window.IDZ) IDZ("r", "plan");
-      $("sum").scrollIntoView({ block: "center" });
+      return fo("[data-d]");
+    }
+    if ("i" in d) {
+      const w = szukaj();
+      if (w.length) ter = w[(w.findIndex((q) => q.i === ter) + 1) % w.length].i;
+      rys();
+      return fo("[data-i]");
+    }
+    if ("w" in d) {
+      ter = d.w;
+      rys();
+      const k = $("tel").querySelector(".nts"), h = k.querySelector("h2");
+      k.scrollIntoView({ block: "center" });
+      h.tabIndex = -1;
+      h.focus({ preventScroll: true });
       return;
     }
-    const s = "c" in d ? '[data-c="'.concat(d.c, '"]') : "p" in d ? "[data-p]" : "[data-m]";
+    if ("u" in d) {
+      uloz();
+      if (mow !== T[en()].go) {
+        rys();
+        return;
+      }
+      mow = "";
+      IDZ("r", "plan");
+      dispatchEvent(new Event("pnw-gotowy"));
+      return;
+    }
+    if (!("c" in d)) return;
+    cz = +d.c;
+    ter = null;
     rys();
-    $("tec").querySelector(s).focus({ preventScroll: true });
+    fo('[data-c="'.concat(d.c, '"]'));
   };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && tr()) rys();
+  });
   let bm = P.S().miasto;
   addEventListener("pnw-plan", () => {
     if (P.S().miasto !== bm) {
       bm = P.S().miasto;
       mow = "";
+      ter = null;
       if (gps !== "s" && ja && met(P.C(), pun(P.C(), ja.la, ja.lo), P.C().P[P.C().start]) > 4e4) ja = null;
     }
     rys();
@@ -6953,7 +6985,7 @@ window.MUZYKA = {
       if (x) x.focus({ preventScroll: true });
     }, 60);
   };
-  const NAK = [["gdz", "#gdx"], ["big", "#bigx"], ["ksi", "#ksz"], ["plm", "#plz"], ["fov", "button"], ["adv", "[data-x]"], ["wyp", "[data-w=zwin],[data-w=zamknij]"], ["got", "#goz"], ["zmpo", "button"], ["pyd", "[data-p=x]"]], okna = () => NAK.filter((q) => {
+  const NAK = [["gdz", "#gdx"], ["big", "#bigx"], ["ksi", "#ksz"], ["plm", "#plz"], ["fov", "button"], ["adv", "[data-x]"], ["wyp", "[data-w=zwin],[data-w=zamknij]"], ["dlg", "#x"], ["got", "#goz"], ["zmpo", "button"], ["pyd", "[data-p=x]"]], okna = () => NAK.filter((q) => {
     const e = $(q[0]);
     return e && !e.hidden;
   }), gleb = () => okna().length + ($("duz") ? 1 : 0);

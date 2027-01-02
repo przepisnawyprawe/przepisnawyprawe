@@ -2099,11 +2099,16 @@ var _a, _b;
         }
       };
     }
-    e.innerHTML = "<div><span>".concat(N2.length > 1 ? l.nt(N2.length) : l.no(nz(N2[0])), '</span><button type="button">').concat(l.zo, "</button></div>");
+    e.innerHTML = "<div><span>".concat(!N2 ? en() ? "Saved. It counts towards your stamps." : "Zapisane. Liczy się do pieczątek." : N2.length > 1 ? l.nt(N2.length) : l.no(nz(N2[0])), '</span><button type="button">').concat(N2 ? l.zo : en() ? "Passport" : "Paszport", "</button></div>");
     clearTimeout(gas);
     gas = setTimeout(() => {
       e.innerHTML = "";
     }, 5e3);
+  };
+  window.ZAPISANE = () => {
+    const e = $("pnt");
+    if (e && e.innerHTML) return;
+    dym(0);
   };
   const rys = () => {
     const l = T[en()], n = en(), w = licz(), ok = K.filter((k) => w[k[0]].p), klu = ok.map((k) => k[0] + w[k[0]].p), now = klu.filter((x) => wid.indexOf(x) < 0), nn = ok.filter((k) => now.indexOf(k[0] + w[k[0]].p) >= 0), wida = $("tusz").offsetHeight > 0;
@@ -2198,7 +2203,10 @@ var _a, _b;
     rys();
   });
   addEventListener("pnw-kopia", rys);
-  addEventListener("pnw-widok", () => setTimeout(rys, 0));
+  addEventListener("pnw-widok", () => {
+    if (document.body.dataset.zk === "pas" && $("pnt")) $("pnt").innerHTML = "";
+    setTimeout(rys, 0);
+  });
   $("lang").addEventListener("click", () => setTimeout(rys, 0));
   rys();
 }
@@ -2286,12 +2294,14 @@ var _a, _b;
   };
   window.PELNE = () => Object.keys(MIASTA).filter((m) => DZIEL[m] && DZIEL[m].d.length && stan(m).d.length >= DZIEL[m].d.length);
   window.BYLISMY = (i) => {
-    const b = P.Y().byl, k = P.S().miasto + "/" + i, d = /* @__PURE__ */ new Date();
-    if (b[k]) delete b[k];
+    const b = P.Y().byl, k = P.S().miasto + "/" + i, d = /* @__PURE__ */ new Date(), jest = !!b[k];
+    if (jest) delete b[k];
     else b[k] = "".concat(d.getFullYear(), "-").concat(String(d.getMonth() + 1).padStart(2, "0"), "-").concat(String(d.getDate()).padStart(2, "0"));
     P.saveY();
     P.odswiez();
     dispatchEvent(new Event("pnw-plan"));
+    const pe = window.KOLEK && KOLEK.zMiejsca(P.S().miasto, i, !jest);
+    if (!jest && !pe && window.ZAPISANE) ZAPISANE();
   };
   addEventListener("pnw-plan", rys);
   addEventListener("pnw-widok", () => setTimeout(rys, 0));
@@ -2900,21 +2910,33 @@ var _a, _b;
     const l = T[en()], n = en(), C = P.C(), K = (window.KOSC || {})[P.S().miasto] || [];
     $("kos").hidden = !K.length;
     if (!K.length) return;
+    if (!window.WIERSZ) {
+      setTimeout(rys, 30);
+      return;
+    }
     $("koh").textContent = l.h;
     $("kos1").textContent = l.s;
     $("koq").placeholder = l.sz;
     $("koq").setAttribute("aria-label", l.sz);
     $("koc").innerHTML = l.d.map((x, i) => '<button type="button" data-d="'.concat(i, '" aria-pressed="').concat(dz === i, '">').concat(x, "</button>")).join("") + (K.some((k) => k[6]) ? '<i></i><button type="button" data-t aria-pressed="'.concat(tg, '">').concat(l.tg, "</button>") : "");
-    const d = dzien(), y = d.getDay(), mm = d.getMonth() + 1, L = lista(), t = /* @__PURE__ */ new Date(), te = t.getHours() * 60 + t.getMinutes(), sw = P.naDzis(ymd(d), (a, b, s) => s), wp = P.S().items.map((x) => x.id);
-    $("kol").innerHTML = "<p>".concat(gps === "s" ? l.gs : ja ? l.gj : (gps === "e" ? l.ge + " " : "") + l.od(e(C.miejsca[P.S().start].n[n])), "</p>").concat(ja || gps === "s" ? "" : '<button type="button" data-g>'.concat(l.gp, "</button>")).concat(sw ? '<p class="tew">'.concat(l.sw, "</p>") : "") + (L.length ? "<ul>".concat(L.slice(0, lim).map(({ k, m }) => {
+    const d = dzien(), y = d.getDay(), mm = d.getMonth() + 1, L = lista(), t = /* @__PURE__ */ new Date(), te = t.getHours() * 60 + t.getMinutes(), sw = P.naDzis(ymd(d), (a, b, s) => s), wp = P.stanP().moj ? P.S().items.map((x) => x.id) : [];
+    $("kol").innerHTML = "<p>".concat(gps === "s" ? l.gs : ja ? l.gj : (gps === "e" ? l.ge + " " : "") + l.od(e(C.miejsca[P.S().start].n[n])), "</p>").concat(ja || gps === "s" ? "" : '<button type="button" data-g>'.concat(l.gp, "</button>")).concat(sw ? '<p class="tew">'.concat(l.sw, "</p>") : "") + '<p role="status">'.concat(mow, "</p>") + (L.length ? '<ul class="lil">'.concat(L.slice(0, lim).map(({ k, m }) => {
       const g = k[6] && k[6][y] || [], ma = msza(k[4]), nx = dz ? null : g.find((x) => x > te);
-      return "<li><b>".concat(e(k[1]), "</b><p>").concat([W[k[4]][n], l.km(m)].filter(Boolean).join(", "), "</p>").concat(k[6] ? g.length ? '<p class="kog"><span>'.concat(ma ? l.ms : l.nb, "</span> ").concat(g.map((x) => "<time".concat(!dz && x <= te ? ' class="po"' : x === nx ? ' class="nx"' : "", ">").concat(hm(x), "</time>")).join(" "), "</p>").concat(nx != null ? "<p>".concat((ma ? l.nx : l.nn)(hm(nx), ile(nx - te)), "</p>") : "") : "<p>".concat(l.wt, "</p>") : "<p>".concat(l.br, "</p>")).concat((k[7] || []).filter((z) => z[2].includes(y) && (z[0] <= z[1] ? mm >= z[0] && mm <= z[1] : mm >= z[0] || mm <= z[1])).map((z) => "<p>".concat(l.ok(RZ[z[0]], RZ[z[1]]), " ").concat(z[3].map(hm).join(", "), "</p>")).join("")).concat(k[6] && k[8] ? '<p class="koz">'.concat(l.ch(k[8]), "</p>") : "", '<div class="kob">').concat(k[5] ? '<a target="_blank" rel="noopener" href="'.concat(e(k[5]), '">').concat(k[4] === "rk" ? l.st : l.st2, "</a>") : "", '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=').concat(k[3], ",").concat(k[2], '">').concat(l.pr, "</a>").concat(C.miejsca[k[0]] ? '<button type="button" data-a="'.concat(e(k[0]), '"').concat(wp.includes(k[0]) ? " disabled" : "", ">").concat(wp.includes(k[0]) ? l.jp : l.pl, "</button>") : "", "</div></li>");
-    }).join(""), "</ul>").concat(L.length > lim ? '<button type="button" data-w>'.concat(l.wi(L.length - lim), "</button>") : "") : "<p>".concat(l.nic, "</p>")) + '<p role="status">'.concat(mow, '</p><p class="koz">').concat(l.uw, '</p><p class="att">© OpenStreetMap contributors</p>');
+      const jp = wp.includes(k[0]), go = k[6] ? g.length ? '<span class="kog">'.concat(g.map((x) => "<time".concat(!dz && x <= te ? ' class="po"' : x === nx ? ' class="nx"' : "", ">").concat(hm(x), "</time>")).join(" "), "</span>") : l.wt : "";
+      return WIERSZ({ k: k[0], n: k[1], p: [W[k[4]][n], go].filter(Boolean).join("<br>"), d: l.km(m), la: k[3], lo: k[2], w: k[5], wn: k[4] === "rk" ? l.st : l.st2, u: (k[6] ? g.length ? "<p>".concat(ma ? l.ms : l.nb).concat(nx != null ? ". " + (ma ? l.nx : l.nn)(hm(nx), ile(nx - te)) : "", "</p>") : "" : "<p>".concat(l.br, "</p>")) + (k[7] || []).filter((z) => z[2].includes(y) && (z[0] <= z[1] ? mm >= z[0] && mm <= z[1] : mm >= z[0] || mm <= z[1])).map((z) => "<p>".concat(l.ok(RZ[z[0]], RZ[z[1]]), " ").concat(z[3].map(hm).join(", "), "</p>")).join("") + (k[6] && k[8] ? '<p class="koz">'.concat(l.ch(k[8]), "</p>") : ""), g: C.miejsca[k[0]] ? '<button type="button" data-a="'.concat(e(k[0]), '"').concat(jp ? " disabled" : "", ">").concat(jp ? l.jp : l.pl, "</button>") : "" });
+    }).join(""), "</ul>").concat(L.length > lim ? '<button type="button" data-w>'.concat(l.wi(L.length - lim), "</button>") : "") : "<p>".concat(l.nic, "</p>")) + '<p class="koz">'.concat(l.uw, '</p><p class="att">© OpenStreetMap contributors</p>');
   };
   $("kos").onclick = (x) => {
     const b = x.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if ("ro" in d) return ROZWIN(b);
+    if ("b" in d) {
+      BYLISMY(d.b);
+      return;
+    }
+    if ("pp" in d) return IDZ("o", "pas", d.pp);
+    if (!["d", "t", "w", "a", "g"].some((z) => z in d)) return;
     mow = "";
     if ("d" in d) {
       dz = +d.d;
@@ -5786,11 +5808,11 @@ window.MUZYKA = {
   };
   const wpis = (t, x, pl) => {
     const l = T[en()], n = en(), [d, w] = x, i = id(t, w), j = pl.indexOf(i) >= 0, op = n && w[2] || w[1], tx = w[9];
-    return "<li><h3>".concat(e(w[0]), "</h3>").concat(tx ? op === w[0] ? "" : "<p>".concat(e(op), "</p>") : op ? "<p>".concat(e(op), "</p>") : "").concat(w[3] ? '<p class="sn">'.concat(d < 0.95 ? Math.max(1, Math.round(d * 20)) * 50 + " m" : d.toFixed(1).replace(".", n ? "." : ",") + " km", "</p>") : "").concat(tx ? '<details class="szt"><summary>'.concat(l.cz, '</summary><p lang="pl" class="szw">').concat(e(tx), '</p><p class="sn">').concat(w[10] ? l.auc : l.aut, "</p></details>") : "", '<div class="lib">').concat(i ? '<button type="button" data-x="'.concat(e(i), '"').concat(j ? " disabled" : "", ">").concat(j ? l.jest : l.do, '</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=').concat(w[4], ",").concat(w[3], '">').concat(l.pr, "</a>") : "").concat(w[5] ? '<a target="_blank" rel="noopener" href="'.concat(e(w[5]), '">').concat(w[6] ? l.zr : l.st, "</a>") : "", "</div>").concat(i ? SKOKI.miejsce(i, w[3], w[4], false, w[0]) : "", "</li>");
+    return WIERSZ({ k: i || w[0], n: w[0], p: tx && op === w[0] ? "" : e(op || ""), d: w[3] ? d < 0.95 ? Math.max(1, Math.round(d * 20)) * 50 + " m" : d.toFixed(1).replace(".", n ? "." : ",") + " km" : "", cel: !!i, la: w[4], lo: w[3], w: w[5], wn: w[6] ? l.zr : l.st, u: tx ? '<details class="szt"><summary>'.concat(l.cz, '</summary><p lang="pl" class="szw">').concat(e(tx), '</p><p class="sn">').concat(w[10] ? l.auc : l.aut, "</p></details>") : "", g: i ? '<button type="button" data-x="'.concat(e(i), '"').concat(j ? " disabled" : "", ">").concat(j ? l.jest : l.do, "</button>") : "", r: i ? SKOKI.miejsce(i, w[3], w[4], false, w[0]) : "" });
   };
   const blok = (t, g, pl, ile) => {
     const [tu, L] = wez(t, g), l = T[en()];
-    return [tu, L, (tu || !L.length ? "" : '<p class="sn">'.concat(l.bl, "</p>")) + "<ul>".concat(L.slice(0, ile).map((x) => wpis(t, x, pl)).join(""), "</ul>")];
+    return [tu, L, (tu || !L.length ? "" : '<p class="sn">'.concat(l.bl, "</p>")) + '<ul class="lil">'.concat(L.slice(0, ile).map((x) => wpis(t, x, pl)).join(""), "</ul>")];
   };
   const zgl = () => {
     const l = T[en()];
@@ -5825,32 +5847,32 @@ window.MUZYKA = {
       TT = t;
       SP = [];
       LI = [];
-      const st = '<p id="lim" role="status">'.concat(kom || "", "</p>"), wi = (n) => n > 0 ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(n, ")</button>") : "", czer = (x, s) => SP.length > 1 ? '<button type="button" class="szr" data-szs>'.concat(s, "</button>") : "";
+      const st = (L2) => LIKOM(L2.map((x) => id(t, x[1]) || x[1][0])), wi = (n) => n > 0 ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(n, ")</button>") : "", czer = (x, s) => SP.length > 1 ? '<button type="button" class="szr" data-szs>'.concat(s, "</button>") : "";
       if (t === "mur") {
         const [tu2, L2, h2] = blok(t, "m", pl, ile);
         LI = L2;
         SP = tu2 ? petla(L2.map((x) => x[1]), 6) : [];
-        return '<div class="wrap szu">'.concat(tu2 ? pinezki(L2) : "").concat(st).concat(czer(0, l.sm)).concat(h2).concat(wi(L2.length - ile), '<p class="att">© OpenStreetMap contributors</p></div>');
+        return '<div class="wrap szu">'.concat(tu2 ? pinezki(L2) : "").concat(st(L2.slice(0, ile))).concat(czer(0, l.sm)).concat(h2).concat(wi(L2.length - ile), '<p class="att">© OpenStreetMap contributors</p></div>');
       }
       if (t === "muy") {
         const z = MZ(), n = en(), m = TM[n], q = z && z.os[g];
         if (q) {
           const A = wez(t, "p")[1];
-          return '<div class="wrap szu mzz">'.concat(st, '<div class="mzc mzo"><div class="mzt">').concat(im(q.i, " mzd"), "<h2>").concat(e(q.n), "</h2><p>").concat(e(q.o[n]), "</p></div><p>").concat(q.r[0][n], ' <b class="mzy">').concat(q.r[1], "</b>").concat(m.ro, "</p><p>").concat(e(q.h[n]), "</p>").concat(q.u.length ? "<h3>".concat(m.ut, "</h3>").concat(utw(q.u.map((i) => z.ut[i]))) : "", '<p class="lib"><a target="_blank" rel="noopener" href="').concat(e(q.z), '">').concat(l.zr, "</a></p></div><h2>").concat(m.g, "</h2><ul>").concat(q.p.map((i) => A.filter((x) => x[1] === D.muy.p[i])[0]).filter(Boolean).map((x) => wpis(t, x, pl)).join(""), "</ul></div>");
+          return '<div class="wrap szu mzz">'.concat(st(q.p.map((i) => A.filter((x) => x[1] === D.muy.p[i])[0]).filter(Boolean)), '<div class="mzc mzo"><div class="mzt">').concat(im(q.i, " mzd"), "<h2>").concat(e(q.n), "</h2><p>").concat(e(q.o[n]), "</p></div><p>").concat(q.r[0][n], ' <b class="mzy">').concat(q.r[1], "</b>").concat(m.ro, "</p><p>").concat(e(q.h[n]), "</p>").concat(q.u.length ? "<h3>".concat(m.ut, "</h3>").concat(utw(q.u.map((i) => z.ut[i]))) : "", '<p class="lib"><a target="_blank" rel="noopener" href="').concat(e(q.z), '">').concat(l.zr, "</a></p></div><h2>").concat(m.g, '</h2><ul class="lil">').concat(q.p.map((i) => A.filter((x) => x[1] === D.muy.p[i])[0]).filter(Boolean).map((x) => wpis(t, x, pl)).join(""), "</ul></div>");
         }
         const [tu2, L2, h2] = blok(t, "p", pl, ile);
         SP = tu2 ? petla(L2.map((x) => x[1]), 6, 2.2) : [];
-        return '<div class="wrap szu mzz">'.concat(st).concat(z ? "<h2>".concat(z.t ? z.t[n] : m.o, '</h2><div class="mzg">').concat(Object.keys(z.os).map((k) => '<button type="button" class="mzk" data-mz="'.concat(k, '">').concat(im(z.os[k].i), "<b>").concat(e(z.os[k].n), "</b><span>").concat(e(z.os[k].k[n]), "</span></button>")).join(""), "</div>") : "", "<h2>").concat(m.m, "</h2>").concat(h2).concat(wi(L2.length - ile)).concat(czer(0, m.s)).concat(z && z.ut.some((u) => u[4]) ? "<h2>".concat(e(P.C().nazwa[n]), " ").concat(m.u[0], '</h2><div class="mzc">').concat(utw(z.ut.filter((u) => u[4])), "</div>") : "", "</div>");
+        return '<div class="wrap szu mzz">'.concat(st(L2.slice(0, ile))).concat(z ? "<h2>".concat(z.t ? z.t[n] : m.o, '</h2><div class="mzg">').concat(Object.keys(z.os).map((k) => '<button type="button" class="mzk" data-mz="'.concat(k, '">').concat(im(z.os[k].i), "<b>").concat(e(z.os[k].n), "</b><span>").concat(e(z.os[k].k[n]), "</span></button>")).join(""), "</div>") : "", "<h2>").concat(m.m, "</h2>").concat(h2).concat(wi(L2.length - ile)).concat(czer(0, m.s)).concat(z && z.ut.some((u) => u[4]) ? "<h2>".concat(e(P.C().nazwa[n]), " ").concat(m.u[0], '</h2><div class="mzc">').concat(utw(z.ut.filter((u) => u[4])), "</div>") : "", "</div>");
       }
       const o = G[t].filter((g2) => wez(t, g2)[1].length);
       if (t === "wie") {
         const B = o.map((g2) => [g2].concat(blok(t, g2, pl, 99))), W = B.filter((b) => b[1]).reduce((a, b) => a.concat(b[2]), []).sort((a, b) => a[0] - b[0]).map((x) => x[1]), lu = P.S().miasto === "lublin";
         SP = petla(W, 6);
-        return '<div class="wrap szu">'.concat(st).concat(czer(0, l.sw)).concat(B.map((b, i) => "<h2>".concat(et(t, b[0]), "</h2>").concat(b[0] === "t" ? '<p class="sn">'.concat(l.ts, "</p>") : i === B.findIndex((q) => q[0] !== "t") ? '<p class="sn">'.concat(l.ss, "</p>") : "").concat(b[3])).join("")).concat(lu ? "<h2>".concat(l.bh, '</h2><p class="sn">').concat(l.bs, "</p><ul>").concat(D.bez.map((q) => "<li><h3>".concat(e(en() && q[0].indexOf("Wiersz bez") === 0 ? "A poem, title not given" : q[0]), "</h3><p>").concat(e(q[1]), ", ").concat(e(q[2 + en()]), ".</p></li>")).join(""), "</ul>") : "", "<h2>").concat(l.zh, "</h2>").concat(zgl(), "</div>");
+        return '<div class="wrap szu">'.concat(st(B.reduce((a, b) => a.concat(b[2]), []))).concat(czer(0, l.sw)).concat(B.map((b, i) => "<h2>".concat(et(t, b[0]), "</h2>").concat(b[0] === "t" ? '<p class="sn">'.concat(l.ts, "</p>") : i === B.findIndex((q) => q[0] !== "t") ? '<p class="sn">'.concat(l.ss, "</p>") : "").concat(b[3])).join("")).concat(lu ? "<h2>".concat(l.bh, '</h2><p class="sn">').concat(l.bs, "</p><ul>").concat(D.bez.map((q) => "<li><h3>".concat(e(en() && q[0].indexOf("Wiersz bez") === 0 ? "A poem, title not given" : q[0]), "</h3><p>").concat(e(q[1]), ", ").concat(e(q[2 + en()]), ".</p></li>")).join(""), "</ul>") : "", "<h2>").concat(l.zh, "</h2>").concat(zgl(), "</div>");
       }
       const [tu, L, h] = blok(t, g, pl, ile);
       if (t === "ksi" && tu) SP = petla(L.map((x) => x[1]), 3);
-      return '<div class="wrap szu"><div class="lif">'.concat(o.map((x) => '<button type="button" data-n="'.concat(x, '" aria-pressed="').concat(x === g, '">').concat(et(t, x), "</button>")).join(""), '</div><p class="sn">').concat(t === "wrs" ? l.ws : l.ks, "</p>").concat(st).concat(h).concat(wi(L.length - ile)).concat(czer(0, l.sk)).concat(t === "ksi" ? '<p class="att">© Overture Maps Foundation</p>' : "", "</div>");
+      return '<div class="wrap szu"><div class="lif">'.concat(o.map((x) => '<button type="button" data-n="'.concat(x, '" aria-pressed="').concat(x === g, '">').concat(et(t, x), "</button>")).join(""), '</div><p class="sn">').concat(t === "wrs" ? l.ws : l.ks, "</p>").concat(st(L.slice(0, ile))).concat(h).concat(wi(L.length - ile)).concat(czer(0, l.sk)).concat(t === "ksi" ? '<p class="att">© Overture Maps Foundation</p>' : "", "</div>");
     }
   };
   const doPin = (b) => {
@@ -5858,6 +5880,8 @@ window.MUZYKA = {
     window.SZTUKA.pokaz(i + 1);
     const x = document.querySelectorAll("#lis .szu>ul>li")[i];
     if (x) {
+      const r = x.querySelector("[aria-expanded=false][data-ro]");
+      if (r) r.click();
       x.tabIndex = -1;
       x.focus({ preventScroll: true });
       scrollTo(0, Math.max(0, x.getBoundingClientRect().top + scrollY - 90));
@@ -6160,8 +6184,8 @@ window.MUZYKA = {
     { n: ["Obraz spod siodła", "The picture under the saddle"], w: ["Modrzewiowy kościół Zwiastowania", "Larch Church of the Annunciation"], to: "Tomaszów Lubelski", x: 23.42236, y: 50.45198, m: 20, l: ["Był rok 1656, przez Tomaszów przechodzili Szwedzi. Jeden z żołnierzy zabrał z kaplicy obraz Matki Bożej i wsunął go pod siodło. Nie ujechał daleko, bo koń nagle padł. Żołnierz ze złości rozdarł obraz i porzucił go przy drodze. Znalazły go dwie szlachcianki z Tomaszowa i zawiozły aż do Lwowa. Dopiero po latach obraz wrócił do miasta.", "It was 1656 and the Swedes were passing through Tomaszów. A soldier took a picture of Our Lady from a chapel and pushed it under his saddle. He did not get far, because his horse suddenly fell dead. In anger he tore the picture and left it by the road. Two noblewomen from Tomaszów found it and took it all the way to Lviv. Only years later did the picture return to the town."], p: ["Obraz naprawdę jest w Tomaszowie, w drewnianym kościele z 1727 roku, a w 1994 roku został uroczyście ukoronowany. Opowieści różnią się szczegółami i datą jego powrotu.", "The picture really is in Tomaszów, in the wooden church from 1727, and it was ceremonially crowned in 1994. The stories differ on the details and on the date of its return."], z: ["Znajdźcie obraz w kościele i policzcie wieże i wieżyczki na zewnątrz.", "Find the picture inside the church and count the towers and turrets outside."], s: "https://lubelski.pl/perla-roztocza-zabytkowe-sanktuarium-w-tomaszowie-lubelskim/" }
   ].map((q) => Object.assign(q, { b: [q.x - 6e-3, q.y - 4e-3, q.x + 6e-3, q.y + 4e-3] }));
   const T = [
-    { w: "Legendy", c: "Cała mapa", e: "Legendy", pe: "Stuknij księgę, a przeczytasz legendę", bt: "Legendy na mapie", bl: "W tym mieście jeszcze żadnej nie znamy. Najbliżej stąd:", jak: "A jak było naprawdę?", za: "Zadanie:", do: "Dodaj do planu", jest: "Jest w planie", pr: "Prowadź", zr: "Źródło", wi: "Pokaż więcej", op: "To opowieści, nie historia. Dlatego pod każdą piszemy, co wiadomo naprawdę.", d: "legenda" },
-    { w: "Legends", c: "Whole map", e: "Legends", pe: "Tap a book to read the legend", bt: "Legends on the map", bl: "We do not know one in this town yet. Closest to here:", jak: "What really happened?", za: "Your task:", do: "Add to plan", jest: "In your plan", pr: "Directions", zr: "Source", wi: "Show more", op: "These are tales, not history. That is why below each one we write what is really known.", d: "legend" }
+    { w: "Legendy", c: "Cała mapa", e: "Legendy", pe: "Stuknij księgę i zobacz, gdzie czeka legenda", bt: "Legendy na mapie", bl: "W tym mieście jeszcze żadnej nie znamy. Najbliżej stąd:", jak: "A jak było naprawdę?", za: "Zadanie:", do: "Dodaj do planu", jest: "Jest w planie", pr: "Prowadź", zr: "Źródło", wi: "Pokaż więcej", op: "Każda legenda czeka w swoim miejscu. Idź tam, a wtedy się otworzy.", d: "legenda", cz: "Ta legenda czeka na miejscu", cz2: "Dojdź tam i stuknij „Jestem tu”.", tu: "Jestem tu, otwórz legendę", sz: "Sprawdzam, gdzie jesteś…", da: (m) => "Jeszcze nie jesteś na miejscu. Zostało około ".concat(m, "."), ni: "Telefon nie podał dokładnego położenia.", re: "Jestem na miejscu, pokaż", ot: "Legenda otwarta. Możesz do niej wracać.", pv: "Położenie sprawdza sam telefon. Nigdzie go nie wysyłamy." },
+    { w: "Legends", c: "Whole map", e: "Legends", pe: "Tap a book to see where a legend waits", bt: "Legends on the map", bl: "We do not know one in this town yet. Closest to here:", jak: "What really happened?", za: "Your task:", do: "Add to plan", jest: "In your plan", pr: "Directions", zr: "Source", wi: "Show more", op: "Every legend waits in its own place. Go there and it will open.", d: "legend", cz: "This legend waits on the spot", cz2: "Get there and tap “I am here”.", tu: "I am here, open the legend", sz: "Checking where you are…", da: (m) => "You are not there yet. About ".concat(m, " to go."), ni: "Your phone did not give an exact location.", re: "I am on the spot, show it", ot: "Legend opened. Come back to it any time.", pv: "Your phone checks the location itself. We never send it anywhere." }
   ];
   const t = () => T[en()], km = (q) => {
     const C = P.C();
@@ -6174,10 +6198,52 @@ window.MUZYKA = {
   const id = (q) => "@p/o/".concat(q.y, "/").concat(q.x, "/").concat(q.m, "/").concat(q.w[0]).concat(q.w[0].indexOf(q.to.slice(0, 5)) < 0 ? ", " + q.to : ""), dl = (d) => d < 0.95 ? Math.max(1, Math.round(d * 20)) * 50 + " m" : d.toFixed(1).replace(".", en() ? "." : ",") + " km";
   const gdz = (q) => e(q.w[en()] + (q.w[en()].indexOf(q.to.slice(0, 5)) < 0 ? ", " + q.to : ""));
   const pro = (q) => '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='.concat(q.y, ",").concat(q.x, '">').concat(t().pr, "</a>"), zro = (q) => '<a target="_blank" rel="noopener" href="'.concat(e(q.s), '">').concat(t().zr, "</a>");
-  const tresc = (q) => {
+  const pelna = (q) => {
     const l = t(), n = en();
-    return "<p>".concat(e(q.l[n]), "</p><p><b>").concat(l.jak, "</b> ").concat(e(q.p[n]), '</p><p class="lgz"><b>').concat(l.za, "</b> ").concat(e(q.z[n]), "</p>");
+    return '<p class="lgo">✓ '.concat(l.ot, "</p><p>").concat(e(q.l[n]), "</p><p><b>").concat(l.jak, "</b> ").concat(e(q.p[n]), '</p><p class="lgz"><b>').concat(l.za, "</b> ").concat(e(q.z[n]), "</p><p>").concat(zro(q), "</p>");
   };
+  const LK = "pnw-legendy-otwarte";
+  let ODK = [];
+  try {
+    ODK = JSON.parse(localStorage.getItem(LK)) || [];
+  } catch (_) {
+  }
+  if (!Array.isArray(ODK)) ODK = [];
+  const klu = (q) => q.y + "/" + q.x + "/" + q.n[0], zamk = (q) => {
+    const l = t();
+    return '<div class="lgk"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>'.concat(l.cz, "</b><br>").concat(l.cz2, '</p></div><button type="button" data-lj="t" class="lgj">').concat(l.tu, '</button><p class="lgs" role="status"></p><p class="lgp">').concat(l.pv, "</p>");
+  };
+  const tresc = (q) => '<div class="lgt" data-lg="'.concat(D.indexOf(q), '">').concat(ODK.indexOf(klu(q)) >= 0 ? pelna(q) : zamk(q), "</div>");
+  const otworz = (i) => {
+    const q = D[i], k = klu(q);
+    if (ODK.indexOf(k) < 0) ODK.push(k);
+    try {
+      localStorage.setItem(LK, JSON.stringify(ODK));
+    } catch (_) {
+    }
+    document.querySelectorAll('[data-lg="'.concat(i, '"]')).forEach((x) => {
+      x.innerHTML = pelna(q);
+      x.setAttribute("tabindex", "-1");
+      if (x.getClientRects().length) x.focus({ preventScroll: true });
+    });
+  };
+  document.addEventListener("click", (x) => {
+    const b = x.target.closest && x.target.closest("[data-lj]");
+    if (!b) return;
+    const w = b.closest("[data-lg]"), i = +w.dataset.lg, q = D[i], s = w.querySelector(".lgs"), l = t();
+    if (b.dataset.lj === "r") return otworz(i);
+    const nie = () => {
+      s.innerHTML = "".concat(l.ni, ' <button type="button" data-lj="r">').concat(l.re, "</button>");
+    };
+    if (!navigator.geolocation) return nie();
+    s.textContent = l.sz;
+    navigator.geolocation.getCurrentPosition((p) => {
+      const c = p.coords, a = c.accuracy || 0, o = Math.hypot((c.longitude - q.x) * Math.cos(q.y / 57.3), c.latitude - q.y) * 111320;
+      if (o - Math.min(100, a) <= 150) otworz(i);
+      else if (a > 300 && o < a + 150) nie();
+      else s.textContent = l.da(o < 950 ? Math.ceil(o / 50) * 50 + " m" : (o / 1e3).toFixed(1).replace(".", en() ? "." : ",") + " km");
+    }, nie, { enableHighAccuracy: true, timeout: 12e3, maximumAge: 1e4 });
+  });
   const PI = "M12 6.500C9.500 4.700 6.500 4.300 3 4.500v13.500c3.500-.2 6.500.2 9 2 2.500-1.800 5.500-2.200 9-2V4.500c-3.500-.2-6.500.2-9 2zM12 6.500V20";
   let wyb = null, PD = null;
   const ksiega = (c, x, y, r, wy) => {
@@ -6206,9 +6272,9 @@ window.MUZYKA = {
     wszystkie: D,
     ekran: (ile, kom) => {
       const l = t(), pl = P.stanP().moj ? P.plan().map((q) => q.key) : [], [tu, A] = wez(), ma = window.PLANM && PLANM.dla(P.S().miasto);
-      return '<div class="wrap szu lgd">'.concat(ma ? '<button type="button" class="wodg lego" data-woda="e"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="'.concat(PI, '"/></svg><b>').concat(l.bt, "</b></button>") : "", '<p class="sn">').concat(l.op, '</p><p id="lim" role="status">').concat(kom || "", "</p>").concat(tu ? "" : '<p class="sn">'.concat(l.bl, "</p>"), "<ul>").concat(A.slice(0, ile).map(([d, q]) => {
+      return '<div class="wrap szu lgd">'.concat(ma ? '<button type="button" class="wodg lego" data-woda="e"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="'.concat(PI, '"/></svg><b>').concat(l.bt, "</b></button>") : "", '<p class="sn">').concat(l.op, "</p>").concat(LIKOM(A.slice(0, ile).map((x) => id(x[1])))).concat(tu ? "" : '<p class="sn">'.concat(l.bl, "</p>"), '<ul class="lil">').concat(A.slice(0, ile).map(([d, q]) => {
         const j = pl.indexOf(id(q)) >= 0;
-        return "<li><h3>".concat(e(q.n[en()]), '</h3><p class="sn">').concat(gdz(q), " · ").concat(dl(d), "</p>").concat(tresc(q), '<div class="lib"><button type="button" data-x="').concat(e(id(q)), '"').concat(j ? " disabled" : "", ">").concat(j ? l.jest : l.do, "</button>").concat(pro(q)).concat(zro(q), "</div>").concat(SKOKI.miejsce(id(q), q.x, q.y, false, q.w[0]), "</li>");
+        return WIERSZ({ k: id(q), n: q.n[en()], p: gdz(q), d: dl(d), la: q.y, lo: q.x, u: tresc(q), g: '<button type="button" data-x="'.concat(e(id(q)), '"').concat(j ? " disabled" : "", ">").concat(j ? l.jest : l.do, "</button>"), r: SKOKI.miejsce(id(q), q.x, q.y, false, q.w[0]) });
       }).join(""), "</ul>").concat(A.length > ile ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(A.length - ile, ")</button>") : "", "</div>");
     },
     // warstwa mapy
@@ -6239,7 +6305,7 @@ window.MUZYKA = {
       });
       return pk;
     },
-    karta: (q) => ({ h: "<h3>".concat(e(q.n[en()]), "</h3><p>").concat(gdz(q), "</p>__GUZ__").concat(tresc(q), "<p>").concat(pro(q), " ").concat(zro(q), "</p>"), q: { c: mia(q.x, q.y), n: id(q).split("/").slice(5).join("/"), la: q.y, lo: q.x, k: "o", m: q.m } }),
+    karta: (q) => ({ h: "<h3>".concat(e(q.n[en()]), "</h3><p>").concat(gdz(q), "</p>__GUZ__").concat(tresc(q), "<p>").concat(pro(q), "</p>"), q: { c: mia(q.x, q.y), n: id(q).split("/").slice(5).join("/"), la: q.y, lo: q.x, k: "o", m: q.m } }),
     szukaj: (q, bo) => D.filter((m) => m.n.concat(m.w, t().w).some((n) => {
       const b = bo(n);
       return b.startsWith(q) || b.split(" ").some((s) => s.startsWith(q) && q.length > 3);
@@ -6680,7 +6746,7 @@ window.MUZYKA = {
     const dl = g.length > 5, o = lfo === t;
     return '<div class="lif">'.concat(g.map((x, i) => '<button type="button" data-'.concat(d, '="').concat(x, '" aria-pressed="').concat(x === w, '"').concat(dl && !o && i > 3 && x !== w ? " hidden" : "", ">").concat(n(x), "</button>")).join("")).concat(dl ? '<button type="button" class="lfw" data-lf aria-expanded="'.concat(o, '">').concat(o ? en() ? "Less" : "Zwiń" : en() ? "More" : "Więcej", "</button>") : "", "</div>");
   };
-  const LIK = ["M3 11l18-8-8 18-2-8z", "M12 3a9 9 0 1 0 .1 0zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 6.500a2.500 2.500 0 1 0 .1 0z"], svgL = (i) => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.concat(LIK[i], '"/></svg>');
+  const LIK = ["M3 11l18-8-8 18-2-8z", "M12 3a9 9 0 1 0 .1 0zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", "M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 6.500a2.500 2.500 0 1 0 .1 0z", "M4 5.500h16v15H4zM4 10h16M8 3v4M16 3v4"], svgL = (i) => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.concat(LIK[i], '"/></svg>');
   window.LIIKO = svgL;
   const wpl = () => {
     const n = P.plan().length;
@@ -6688,7 +6754,29 @@ window.MUZYKA = {
   };
   window.WIERSZ = (o) => {
     const l = T[en()], j = o.k === rot;
-    return '<li data-lk="'.concat(esc(o.k), '"').concat(j ? ' class="rzw"' : "", '><div class="lir"><div><h3><button type="button" data-ro aria-expanded="').concat(j, '">').concat(esc(o.n), "</button></h3>").concat(o.p ? "<p>".concat(o.p, "</p>") : "", "</div>").concat(o.d ? "<b>".concat(o.d, "</b>") : "", '</div><div class="lrz">').concat(o.u || "", '<div class="oi">').concat(o.cel === false ? "" : '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='.concat(o.q ? encodeURIComponent(o.q) : o.la + "," + o.lo, '">').concat(svgL(0)).concat(l.pr, "</a>")).concat(o.w ? '<a target="_blank" rel="noopener" href="'.concat(esc(o.w), '">').concat(svgL(1)).concat(o.wn || l.str, "</a>") : "", "</div>").concat(o.g || "").concat(j && kom ? '<p id="lim" role="status">'.concat(kom, "</p>").concat(wpl()) : "").concat(o.r || "", "</div></li>");
+    return '<li data-lk="'.concat(esc(o.k), '"').concat(j ? ' class="rzw"' : "", '><div class="lir"><div><h3><button type="button" data-ro aria-expanded="').concat(j, '">').concat(esc(o.n), "</button></h3>").concat(o.p ? "<p>".concat(o.p, "</p>") : "", "</div>").concat(o.d ? "<b>".concat(o.d, "</b>") : "", '</div><div class="lrz">').concat(o.u || "", '<div class="oi">').concat(o.cel === false ? "" : '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='.concat(o.q ? encodeURIComponent(o.q) : o.la + "," + o.lo, '">').concat(svgL(0)).concat(l.pr, "</a>")).concat(o.w ? '<a target="_blank" rel="noopener" href="'.concat(esc(o.w), '">').concat(svgL(1)).concat(o.wn || l.str, "</a>") : "").concat(o.ik || "", "</div>").concat(o.g || "").concat(KP(o.k)).concat(j && kom ? '<p id="lim" role="status">'.concat(kom, "</p>").concat(wpl()) : "").concat(o.r || "", "</div></li>");
+  };
+  const KP = (k) => {
+    const c = P.S().miasto, q = P.C().miejsca[k];
+    if (!q || k[0] === "@") return "";
+    const l = T[en()], n = en(), b = P.Y().byl[c + "/" + k], p = window.KOLEK && KOLEK.dla(c, k);
+    return '<button type="button" class="lby" data-b="'.concat(esc(k), '" aria-pressed="').concat(!!b, '">').concat(b ? "✓ " : "").concat(l.by, "</button>").concat(p || b ? '<button type="button" class="nmp" data-pp="'.concat(p ? "oko" : "tusz", '">').concat(p ? b ? n ? "Stamp in PNW Passport" : "Pieczątka w Paszporcie PNW" : n ? "There is a stamp to collect here" : "Tu czeka pieczątka do zdobycia" : n ? "See PNW Passport" : "Zobacz Paszport PNW", "</button>") : "");
+  };
+  window.ROZWIN = (b) => {
+    const li = b.closest("li"), o = li.classList.contains("rzw"), y = li.getBoundingClientRect().top, m = $("lim");
+    kom = "";
+    if (m) m.textContent = "";
+    document.querySelectorAll(".lil>.rzw").forEach((x) => {
+      x.classList.remove("rzw", "rza");
+      x.querySelector("[data-ro]").setAttribute("aria-expanded", "false");
+    });
+    rot = o ? "" : li.dataset.lk;
+    if (!o) {
+      li.classList.add("rzw", "rza");
+      b.setAttribute("aria-expanded", "true");
+      setTimeout(() => li.classList.remove("rza"), 400);
+    }
+    scrollBy(0, li.getBoundingClientRect().top - y);
   };
   window.LIKOM = (L, p) => L.indexOf(rot) >= 0 && kom ? "" : '<p id="lim" role="status">'.concat(kom, "</p>").concat(p === void 0 ? wpl() : p);
   const nocl = () => {
@@ -6715,10 +6803,10 @@ window.MUZYKA = {
   const IMP = () => {
     const n = en(), m = (/* @__PURE__ */ new Date()).getMonth() + 1, r = (/* @__PURE__ */ new Date()).getFullYear(), za = (w) => Math.min(...w[5].map((x) => (x - m + 12) % 12)), L = imps().sort((a, b) => za(a[1]) - za(b[1]) || a[0] - b[0]);
     let po = "";
-    return '<div class="wrap"><h2>'.concat(n ? "Every year nearby" : "Co roku w okolicy", '</h2><p class="sn">').concat(n ? "We give the month of past editions. The organiser announces the exact date and may change it." : "Podajemy miesiąc z ostatnich edycji. Dokładną datę ogłasza organizator i może ją zmienić.", "</p><ul>").concat(L.map(([d, w]) => {
-      const y = (m + za(w) - 1) % 12, h = y === po ? "" : '<h2 class="imh">'.concat(MIE[n][y], "</h2>");
+    return '<div class="wrap"><h2>'.concat(n ? "Every year nearby" : "Co roku w okolicy", '</h2><p class="sn">').concat(n ? "We give the month of past editions. The organiser announces the exact date and may change it." : "Podajemy miesiąc z ostatnich edycji. Dokładną datę ogłasza organizator i może ją zmienić.", "</p>").concat(L.map(([d, w], ix) => {
+      const y = (m + za(w) - 1) % 12, h = y === po ? "" : "".concat(ix ? "</ul>" : "", '<h2 class="imh">').concat(MIE[n][y], '</h2><ul class="lil">');
       po = y;
-      return "<li>".concat(h, "<h3>").concat(esc(w[n]), "</h3><p>").concat(esc(w[8 + n]), '</p><p class="sn">').concat(esc(w[2]), ", ").concat(d < 1 ? n ? "here" : "na miejscu" : Math.round(d) + " km", ". ").concat(n ? "Usually" : "Zwykle", " ").concat(esc(w[6 + n]), '.</p><div class="lib"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=').concat(encodeURIComponent(w[0] + " " + w[2] + " " + (y + 1 < m ? r + 1 : r) + " termin"), '">').concat(n ? "Check the date" : "Sprawdź termin", '</a><a target="_blank" rel="noopener" href="').concat(esc(w[10]), '">').concat(n ? "Source" : "Źródło", '</a></div><div><button type="button" class="nmp" data-di aria-expanded="false">').concat(n ? "I know the date, plan this day" : "Znam termin, zaplanuj ten dzień", '</button><div class="dii" hidden><label>').concat(n ? "When are you going?" : "Kiedy jedziecie?", ' <input type="date" min="').concat(dzis(), '"></label><button type="button" data-dt="').concat(IMPREZY.indexOf(w), '">').concat(n ? "Make a day recipe" : "Zrób przepis na dzień", '</button><p role="status"></p></div></div></li>');
+      return h + WIERSZ({ k: "i/" + w[0], n: w[n], p: esc(w[2]) + ", " + esc(w[6 + n]), d: d < 1 ? n ? "here" : "tutaj" : Math.round(d) + " km", cel: false, u: "<p>".concat(esc(w[8 + n]), "</p>"), ik: '<a target="_blank" rel="noopener" href="https://www.google.com/search?q='.concat(encodeURIComponent(w[0] + " " + w[2] + " " + (y + 1 < m ? r + 1 : r) + " termin"), '">').concat(svgL(3)).concat(n ? "Check the date" : "Sprawdź termin", '</a><a target="_blank" rel="noopener" href="').concat(esc(w[10]), '">').concat(svgL(1)).concat(n ? "Source" : "Źródło", "</a>"), r: '<div><button type="button" class="nmp" data-di aria-expanded="false">'.concat(n ? "I know the date, plan this day" : "Znam termin, zaplanuj ten dzień", '</button><div class="dii" hidden><label>').concat(n ? "When are you going?" : "Kiedy jedziecie?", ' <input type="date" min="').concat(dzis(), '"></label><button type="button" data-dt="').concat(IMPREZY.indexOf(w), '">').concat(n ? "Make a day recipe" : "Zrób przepis na dzień", '</button><p role="status"></p></div></div>') });
     }).join(""), "</ul></div>");
   };
   const lista = () => {
@@ -6822,7 +6910,7 @@ window.MUZYKA = {
     }, L = A.filter((i) => FI[cz](C.miejsca[i])).sort((a, b) => pz(a) - pz(b) || wa(C.miejsca[b]) - wa(C.miejsca[a]) || d(a) - d(b)), pl = P.stanP().moj ? P.plan().map((x) => x.key) : [], by = P.Y().byl;
     $("lis").innerHTML = '<div class="wrap">'.concat(fi.length > 1 ? "".concat(LIF(fi, cz, "c", (x) => l.c[x])) : "", '<p class="sn">').concat(L.length ? l.od(esc(C.miejsca[P.S().start] ? C.miejsca[P.S().start].n[n] : C.nazwa[n])) : l.nic, "</p>").concat(LIKOM(L.slice(0, ile)), '<ul class="lil">').concat(L.slice(0, ile).map((i) => {
       const q = C.miejsca[i], a = C.P[q.pt || i], x = d(i), bl = by[c + "/" + i], la = (C.baza[1] + a[1] / 1e5).toFixed(5), lo = (C.baza[0] + a[0] / 1e5).toFixed(5), jp = pl.indexOf(i) >= 0;
-      return WIERSZ({ k: i, n: q.n[n], p: esc(q.d[n]), d: x < 950 ? Math.round(x / 50) * 50 + " m" : (x / 1e3).toFixed(1).replace(".", n ? "." : ",") + " km", la, lo, g: '<button type="button" data-a="'.concat(esc(i), '"').concat(jp ? " disabled" : "", ">").concat(jp ? l.jest : l.do, "</button>"), r: (window.PARKING ? window.PARKING(q, n) : "") + SKOKI.miejsce(i, +lo, +la, f === "z", q.n[0]) + '<button type="button" class="nmp" data-b="'.concat(esc(i), '" aria-pressed="').concat(!!bl, '">').concat(bl ? "✓ " : "").concat(l.by, "</button>") });
+      return WIERSZ({ k: i, n: q.n[n], p: esc(q.d[n]), d: x < 950 ? Math.round(x / 50) * 50 + " m" : (x / 1e3).toFixed(1).replace(".", n ? "." : ",") + " km", la, lo, g: '<button type="button" data-a="'.concat(esc(i), '"').concat(jp ? " disabled" : "", ">").concat(jp ? l.jest : l.do, "</button>"), r: (window.PARKING ? window.PARKING(q, n) : "") + SKOKI.miejsce(i, +lo, +la, f === "z", q.n[0]) });
     }).join(""), "</ul>").concat(L.length > ile ? '<button type="button" data-w class="liw">'.concat(l.wi, " (").concat(L.length - ile, ")</button>") : "").concat(mapa() ? '<button type="button" data-m class="liw">'.concat(l.nm, "</button>") : "", "</div>");
   };
   $("lis").onclick = (e) => {
@@ -6832,24 +6920,14 @@ window.MUZYKA = {
       const x = $("lis").querySelector(q);
       if (x) x.focus({ preventScroll: true });
     };
-    if ("lf" in d) {
+    if ("pp" in d) {
+      IDZ("o", "pas", d.pp);
+    } else if ("lf" in d) {
       lfo = lfo === t ? "" : t;
       lista();
       wr("[data-lf]");
     } else if ("ro" in d) {
-      const li = b.closest("li"), o = li.classList.contains("rzw"), y = li.getBoundingClientRect().top, m = $("lim");
-      kom = "";
-      if (m) m.textContent = "";
-      $("lis").querySelectorAll(".lil>.rzw").forEach((x) => {
-        x.classList.remove("rzw");
-        x.querySelector("[data-ro]").setAttribute("aria-expanded", "false");
-      });
-      rot = o ? "" : li.dataset.lk;
-      if (!o) {
-        li.classList.add("rzw");
-        b.setAttribute("aria-expanded", "true");
-      }
-      scrollBy(0, li.getBoundingClientRect().top - y);
+      ROZWIN(b);
     } else if ("ms" in d) {
       idz("o", "kos", 1);
       const x = $("fil").querySelector("[aria-pressed=true]");
